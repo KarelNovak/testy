@@ -18,7 +18,7 @@ Komunikace s Karlem je česky, stručně. V textech nikdy nepoužívat dlouhou p
 - `log.js` pošle POST na adresu Apps Scriptu s `Content-Type: text/plain` (kvůli CORS) a JSONem:
   `{child, subject, test, start, end, durationSec, score, total, wrong}`. `start` a `end` jsou v ISO formátu, `wrong` je text s čísly a zněním chybných otázek.
 - Selhání zápisu nesmí test rozbít. Nepovedený zápis se uloží do localStorage a odešle se při příštím otevření webu.
-- Adresa Apps Scriptu bude v `assets/config.js`, Karel ji dodá. Skript je v `apps-script/vysledky-testu.gs`, v Google tabulce ho nasadil Karel.
+- Adresa Apps Scriptu je v `assets/config.js`. Skript je v `apps-script/vysledky-testu.gs`, v Google tabulce ho nasadil Karel.
 
 ## Zapojení testu do webu
 Vzor je v kterémkoli souboru v `tests/`:
