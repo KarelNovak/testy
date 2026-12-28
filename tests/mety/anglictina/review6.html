@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review 6: Material world</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2F4; --card:#FFFFFF; --ink:#22161C; --muted:#6B5A62; --brand:#8E1F2F; --brand-soft:#F3DDE1;
+  --line:#E2D3D8; --ok:#1E7A46; --ok-bg:#E2F3E8; --bad:#C0262D; --bad-bg:#FCE6E7; --sel:#F3DDE1;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1216; --card:#251A1F; --ink:#F4ECEF; --muted:#B9A6AE; --brand:#F08A98; --brand-soft:#3A2129;
+    --line:#3B2C33; --ok:#5ED394; --ok-bg:#163326; --bad:#FF7F86; --bad-bg:#3B1A1E; --sel:#3A2129; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1216; --card:#251A1F; --ink:#F4ECEF; --muted:#B9A6AE; --brand:#F08A98; --brand-soft:#3A2129;
+  --line:#3B2C33; --ok:#5ED394; --ok-bg:#163326; --bad:#FF7F86; --bad-bg:#3B1A1E; --sel:#3A2129; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+main{max-width:620px;margin:0 auto;padding:18px 16px 48px}
+.disp{font-family:"Bricolage Grotesque","Nunito",sans-serif;font-weight:800;letter-spacing:-.01em}
+.hero{display:flex;gap:14px;align-items:center;margin:8px 0 18px}
+.badge{flex:none;width:72px;height:72px;border-radius:16px;background:var(--brand);color:var(--bg);
+  display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:52px;line-height:1}
+.hero h1{margin:0;font-size:30px;line-height:1.05}
+.hero p{margin:4px 0 0;color:var(--muted);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.secnum{color:var(--brand)}
+h2{font-size:23px;margin:0 0 2px;line-height:1.2}
+.task{margin:0 0 14px;color:var(--muted);font-weight:700}
+.top{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;height:100%;background:var(--brand)}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.n{font-weight:800;color:var(--brand);margin-right:6px}
+.prompt{margin:0 0 8px;font-weight:700}
+.gap{display:inline-block;min-width:56px;border-bottom:2px solid var(--brand);margin:0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.chip.sel{background:var(--sel);border-color:var(--brand)}
+.chip:focus-visible,.primary:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text]{font:inherit;font-weight:700;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text]:focus{border-color:var(--brand)}
+.hint{color:var(--muted);font-size:15px;margin:4px 0 0}
+.primary{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--brand);color:var(--bg);font:inherit;font-weight:800;font-size:18px;cursor:pointer;margin-top:8px}
+.ghost{display:block;width:100%;padding:13px;border:2px solid var(--brand);border-radius:14px;background:transparent;color:var(--brand);font:inherit;font-weight:800;font-size:17px;cursor:pointer;margin-top:10px}
+.big{font-size:64px;line-height:1;margin:6px 0 2px;color:var(--brand)}
+.grade{font-weight:800;font-size:19px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:6px 0;border-top:1px solid var(--line)} td:last-child{text-align:right;font-weight:800}
+.mis{border-left:4px solid var(--bad);background:var(--bad-bg);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 10px}
+.mis p{margin:2px 0}
+.mis .sec{font-size:13px;color:var(--muted);font-weight:800}
+.you{color:var(--bad);font-weight:700}
+.right{color:var(--ok);font-weight:800}
+.why{font-size:15px}
+ul.rules{margin:0;padding-left:20px} ul.rules li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav style="max-width:560px;margin:0 auto;padding:14px 16px 0"><a href="../../../mety/" style="color:var(--ink);font-weight:700;text-decoration:none">← Mety: všechny testy</a></nav>
+<main id="app"></main>
+<script src="../../../assets/config.js"></script>
+<script src="../../../assets/log.js" data-child="mety" data-subject="Angličtina" data-test="Review 6: Material world"></script>
+<script>
+/* ---------- Question banks (Unit 6: Material world) ---------- */
+// type: mc = choose one option; tx = type the answer
+const SECTIONS = [
+{ id:"odd", title:"Vocabulary: odd one out", task:"Choose the word that is NOT correct.", take:8, type:"mc", bank:[
+  ["You listen to music on ___.",["a calculator","an MP3 player","a radio"],"a calculator","You can't listen to music on a calculator."],
+  ["You wear ___ on your feet.",["scarves","boots","trainers"],"scarves","A scarf (šála) goes around your neck, not on your feet."],
+  ["You use ___ to tell the time.",["an e-reader","an alarm clock","a watch"],"an e-reader","An e-reader is for reading books."],
+  ["You wear a ___ to keep warm.",["necklace","cardigan","jumper"],"necklace","A necklace (náhrdelník) is jewellery, it doesn't keep you warm."],
+  ["You can write a document on a ___.",["games console","laptop","tablet"],"games console","A games console is for playing games."],
+  ["You wear ___ in the summer.",["tights","sandals","shorts"],"tights","Tights (punčocháče) are for cold weather."],
+  ["You can take a photo with a ___.",["DVD player","camera","smartphone"],"DVD player","A DVD player plays films, it can't take photos."],
+  ["You wear ___ on your legs.",["shirts","jeans","trousers"],"shirts","A shirt (košile) is for the top of your body."],
+  ["You wear a ___ on your head.",["rucksack","cap","hat"],"rucksack","A rucksack (batoh) goes on your back."],
+  ["You carry your things in a ___.",["skirt","rucksack","handbag"],"skirt","A skirt (sukně) is clothes, not a bag."],
+  ["These are accessories: ___.",["jeans","necklace","scarf"],"jeans","Jeans are clothes, not an accessory."],
+  ["These are winter clothes: ___.",["sandals","boots","coat"],"sandals","Sandals are summer shoes."],
+  ["These are positive adjectives: ___.",["fuzzy","excellent","perfect"],"fuzzy","Fuzzy (rozmazaný) is negative."],
+  ["These are negative adjectives: ___.",["clear","inconvenient","unattractive"],"clear","Clear (jasný, čistý) is positive."],
+  ["An e-reader has a ___.",["cardigan","screen","keyboard"],"cardigan","A cardigan is clothes. Parts of an e-reader: screen, keyboard, home button, clip-on light."],
+  ["You can pay with ___.",["a wallet","a credit card","cash"],"a wallet","You keep money in a wallet (peněženka), you don't pay with it."],
+  ["You put ___ on your face.",["socks","make-up","a cap"],"socks","Socks go on your feet."]
+]},
+{ id:"pre", title:"Vocabulary: negative prefixes", task:"Make the adjective negative with un- or in-. Write the whole word.", take:7, type:"tx", bank:[
+  ["Those shoes are quite cheap. They're ___ .","expensive",["inexpensive"]],
+  ["Your answer is wrong. It's ___ .","correct",["incorrect"]],
+  ["My sister is very sad. She's ___ .","happy",["unhappy"]],
+  ["Our new house isn't finished. It's ___ .","complete",["incomplete"]],
+  ["Her clothes aren't very modern. They're ___ .","fashionable",["unfashionable"]],
+  ["William never says hello. He's ___ .","friendly",["unfriendly"]],
+  ["The price doesn't matter. It's ___ .","important",["unimportant"]],
+  ["He got a bigger piece of cake than me! It's ___ .","fair",["unfair"]],
+  ["You can wear jeans to the party. It's ___ .","formal",["informal"]],
+  ["Don't say bad things about people. It's ___ .","kind",["unkind"]],
+  ["I lost my wallet and my phone today. I'm very ___ .","lucky",["unlucky"]],
+  ["My dad gets angry when people are different. He's ___ .","tolerant",["intolerant"]],
+  ["The clip-on light is big and ___ .","attractive",["unattractive"]],
+  ["The page buttons are on the right. It's ___ for left-handed readers.","convenient",["inconvenient"]]
+]},
+{ id:"shop", title:"Vocabulary: shopping words", task:"Complete the word. The first letter is there to help you.", take:7, type:"tx", bank:[
+  ["These shoes were only £5! What a ___ !","bargain",["bargain"]],
+  ["The shop gives customers a 5% ___ on a new purchase.","discount",["discount"]],
+  ["This skirt isn't £50 now, it's £25. That's ___ !","half price",["half price","half-price"]],
+  ["I don't have any cash, but I can pay with my ___ .","credit card",["credit card"]],
+  ["In the USA, people pay in ___ .","dollars",["dollars"]],
+  ["This store is closing. Please pay for your ___ now.","purchases",["purchases"]],
+  ["People spend too much money and then they have problems with ___ .","debt",["debt"]],
+  ["When a shop has a ___ , the prices are lower.","sale",["sale"]],
+  ["Oh no, I can't find my ___ ! All my money is in it.","wallet",["wallet"]],
+  ["___ are people who buy things.","consumers",["consumers"]],
+  ["Tim gets a £5 ___ for every six kilos of clothes he gives. (a card you exchange for a product)","voucher",["voucher"]],
+  ["Meena has a ___ for her favourite shop. (a card for regular customers)","loyalty card",["loyalty card"]],
+  ["I'm going to ___ my old clothes to Oxfam. (give)","donate",["donate"]],
+  ["The shop will ___ the old trainers. (use again)","recycle",["recycle","reuse"]],
+  ["These jeans don't ___ . I need a bigger size. (be the right size)","fit",["fit"]],
+  ["My brother's jumpers are very ___ . (opposite of tight)","baggy",["baggy"]],
+  ["Mum's old coat is very ___ . (opposite of tidy)","scruffy",["scruffy"]],
+  ["Leather, cotton, silk and nylon are types of ___ .","material",["material","materials"]],
+  ["Her new jacket is very ___ . (stylish and modern)","fashionable",["fashionable"]],
+  ["Designer trainers are very ___ . (opposite of cheap)","expensive",["expensive"]]
+]},
+{ id:"comp", title:"Grammar: comparatives", task:"Choose the correct comparative.", take:8, type:"mc", bank:[
+  ["A coat is ___ a jacket. (heavy / light)",["heavier than","heavyer than","more heavy than","lighter than"],"heavier than","Adjective ending in -y: change y to i and add -er. heavy → heavier."],
+  ["Golf is ___ skiing. (dangerous / safe)",["safer than","more safe than","safeer than","more dangerous than"],"safer than","Short adjective ending in -e: add -r. safe → safer."],
+  ["CDs are ___ DVDs. (cheap / expensive)",["cheaper than","more cheap than","cheapper than","more expensive than"],"cheaper than","Short adjective: add -er. cheap → cheaper."],
+  ["Cities are ___ villages. (noisy / quiet)",["noisier than","noisyer than","more noisy than","quieter than"],"noisier than","-y → -ier: noisy → noisier."],
+  ["Fridays are ___ Mondays. (bad / good)",["better than","gooder than","more good than","worse than"],"better than","Irregular: good → better, bad → worse."],
+  ["Cars are ___ planes. (big / small)",["smaller than","smaler than","more small than","bigger than"],"smaller than","Short adjective: add -er. small → smaller."],
+  ["Europe is ___ Africa. (dry / wet)",["wetter than","weter than","more wet than","drier than"],"wetter than","One vowel + one consonant: double the last letter. wet → wetter."],
+  ["Online shopping is ___ the high street. (convenient)",["more convenient than","convenienter than","most convenient than","more convenienter than"],"more convenient than","Long adjective: use more. more convenient."],
+  ["The high street is often ___ online stores. (expensive)",["more expensive than","expensiver than","the most expensive","more expensiver than"],"more expensive than","Long adjective: more expensive."],
+  ["Lunchtime is ___ other times of the day. (busy)",["busier than","busyer than","more busy than","busiest than"],"busier than","-y → -ier: busy → busier."],
+  ["Shopping with friends is ___ shopping with parents. (interesting)",["more interesting than","interestinger than","most interesting than","more interestinger than"],"more interesting than","Long adjective: more interesting."],
+  ["The shops in the big centre are much ___ . (big)",["bigger","biger","more big","biggest"],"bigger","One vowel + one consonant: double the last letter. big → bigger."],
+  ["The new shopping centre is ___ from my house than the old one. (far)",["further","farer","more far","furthest"],"further","Irregular: far → further."],
+  ["Getting to the shops is ___ by car. (easy)",["easier","easyer","more easy","easiest"],"easier","-y → -ier: easy → easier."],
+  ["The weather is ___ at this time of year. (wet)",["wetter","weter","more wet","wettest"],"wetter","Double the last letter: wet → wetter."],
+  ["My shoes are ___ than yours. (large)",["larger","largeer","more large","largest"],"larger","Ending in -e: add -r. large → larger."],
+  ["Online shopping is ___ than going to the shops. (quick)",["quicker","quickker","more quick","quickest"],"quicker","Short adjective: add -er. quick → quicker."],
+  ["My exam was ___ than yours. I got a 4! (bad)",["worse","badder","more bad","worst"],"worse","Irregular: bad → worse."]
+]},
+{ id:"sup", title:"Grammar: superlatives", task:"Write the superlative form of the adjective in brackets.", take:9, type:"tx", bank:[
+  ["New York is the ___ city in the USA. (large)","large",["largest"]],
+  ["Central Park is the ___ park in the city. (beautiful)","beautiful",["most beautiful"]],
+  ["Broadway is the ___ street in the city. (long)","long",["longest"]],
+  ["The Subway is the ___ way to travel. (fast)","fast",["fastest"]],
+  ["FAO Schwarz is the ___ toy store. (famous)","famous",["most famous"]],
+  ["The Four Seasons Hotel has the ___ rooms. (expensive)","expensive",["most expensive"]],
+  ["The ___ weather is in December and January. (bad)","bad",["worst"]],
+  ["The ___ district is Brownsville. (dangerous)","dangerous",["most dangerous"]],
+  ["The Aqueduct Bridge (1848) is the ___ bridge. (old)","old",["oldest"]],
+  ["Black Friday is the ___ shopping day in the year. (busy)","busy",["busiest"]],
+  ["Thanksgiving is the ___ national holiday in the USA. (important)","important",["most important"]],
+  ["I can get the ___ bargains today. (good)","good",["best"]],
+  ["It is also the ___ shopping mall in the world. (empty)","empty",["emptiest"]],
+  ["The West Edmonton Mall has the world's ___ waterpark. (big)","big",["biggest"]],
+  ["We want to have the ___ car on the street. (fast)","fast",["fastest"]],
+  ["The ___ perfume in the world costs £650 for 50 ml. (expensive)","expensive",["most expensive"]],
+  ["August is the ___ month of the year. (hot)","hot",["hottest"]],
+  ["This is the ___ T-shirt in the shop. (cheap)","cheap",["cheapest"]],
+  ["Antarctica is the ___ place on Earth. (dry)","dry",["driest"]],
+  ["The ___ store in my town is near the station. (near)","near",["nearest"]]
+]},
+{ id:"one", title:"Grammar: one word", task:"Write ONE word in each space.", take:6, type:"tx", bank:[
+  ["Foyles is the ___ famous bookstore in the UK.","",["most"],"Superlative of a long adjective: the most famous."],
+  ["People say that it is the ___ place to buy books.","",["best"],"Superlative of good: the best."],
+  ["In the past, Foyles was ___ largest bookstore in the world.","",["the"],"Before a superlative we use the: the largest."],
+  ["It was the largest bookstore ___ the world.","",["in"],"We say the biggest ... in the world."],
+  ["Now it is ___ popular with tourists than with consumers.","",["more","less"],"Comparative of a long adjective: more popular."],
+  ["Now it is more popular with tourists ___ with consumers.","",["than"],"After a comparative we use than."],
+  ["Online shopping is quicker ___ the high street.","",["than"],"After a comparative we use than."],
+  ["Paris is ___ expensive than Prague.","",["more"],"Comparative of a long adjective: more expensive."],
+  ["This is ___ worst film I've ever seen.","",["the"],"Before a superlative we use the: the worst."],
+  ["Who is the ___ player in your team? (opposite of the worst)","",["best"],"good → better → the best."],
+  ["Mount Everest is the highest mountain ___ the world.","",["in"],"We say the highest ... in the world."],
+  ["My new phone is ___ than my old one. (good)","",["better"],"good → better."],
+  ["Which is the ___ expensive shop in Prague?","",["most","least"],"Superlative of a long adjective: the most expensive."]
+]},
+{ id:"dlg", title:"Buying clothes", task:"Complete the phrases from the shop dialogue.", take:5, type:"mc", bank:[
+  ["Sales assistant: Do you need ___ help?",["any","some","many","a"],"any","Do you need any help? (question → any)"],
+  ["Sales assistant: What ___ are you?",["size","big","number","colour"],"size","What size are you? (velikost)"],
+  ["Sales assistant: The changing room is over ___ .",["there","here","that","them"],"there","The changing room is over there."],
+  ["Sales assistant: I'm ___ not.",["afraid","sorry","sad","scared"],"afraid","I'm afraid not. = Bohužel ne."],
+  ["Customer: I'm looking ___ some black jeans.",["for","at","after","on"],"for","look for = hledat"],
+  ["Customer: How much ___ they?",["are","is","do","cost"],"are","How much are they? (jeans = plural)"],
+  ["Customer: Can I try them ___ , please?",["on","in","up","at"],"on","try on = vyzkoušet si (oblečení)"],
+  ["Customer: Have you got a ___ size?",["bigger","biggest","more big","big"],"bigger","Have you got a bigger size?"],
+  ["Woman: Does this scarf ___ in a different colour?",["come","go","have","make"],"come","Does it come in blue? = Je to i v modré?"],
+  ["Woman: Great. I'll ___ it.",["take","get on","have got","make"],"take","I'll take it. = Vezmu si to."],
+  ["Sales assistant: Here you ___ .",["are","is","go on","have"],"are","Here you are. = Tady to je."],
+  ["Sales assistant: It's half ___ this week, so it's only £12.",["price","cost","money","sale"],"price","half price = za polovic"]
+]},
+{ id:"read", title:"Reading: do you remember?", task:"Choose the correct answer from the texts in Unit 6.", take:5, type:"mc", bank:[
+  ["What is 'shwopping'?",["returning used clothes when you buy something new","shopping online","shopping on Black Friday","selling clothes on a website"],"returning used clothes when you buy something new","Shwopping: you return used items to the shop when you buy something new."],
+  ["How much discount does the shop give Aftab?",["5%","10%","50%","£5"],"5%","Aftab gets 5% discount on a new purchase."],
+  ["What happens to Aftab's old trainers?",["they make floors of tennis courts","they go to Oxfam","they are sold online","they go to a company in London"],"they make floors of tennis courts","Machines cut the shoes and the material is used for tennis court floors."],
+  ["What does Tim receive for his donation?",["a £5 voucher for every 6 kg","a loyalty card","5% discount","new trainers"],"a £5 voucher for every 6 kg","Tim gets a £5 voucher for every six kilograms of clothes."],
+  ["Where does Rosa send the used clothes?",["to a company in London","to Oxfam","to a sports shop","to her friends"],"to a company in London","Rosa sends a bag of clothes to a company in London."],
+  ["How many points does Meena have?",["nine","ten","five","six"],"nine","Meena has nine points. With ten points she gets a new product."],
+  ["When is Cyber Monday?",["the first Monday in December","the last Monday in November","the Monday after Christmas","every Monday"],"the first Monday in December","Cyber Monday is the first Monday in December."],
+  ["Why is online shopping popular when the weather is bad?",["it's easier to wait for your delivery at home","it's cheaper in winter","shops are closed","the warehouse is near"],"it's easier to wait for your delivery at home","Stephen says it's easier to wait at home than go shopping in the rain."],
+  ["When is Black Friday?",["the day after Thanksgiving","the first Friday in December","the Friday before Christmas","the fourth Friday in October"],"the day after Thanksgiving","Black Friday is the fourth Friday in November, the day after Thanksgiving."],
+  ["What does Chantelle buy at Macy's?",["two mobile phones and designer clothes","a TV and shoes","nothing","books and music"],"two mobile phones and designer clothes","She buys two half-price mobile phones and designer clothes for her boyfriend."],
+  ["What is Brad doing on Buy Nothing Day?",["talking to people about Buy Nothing Day","buying a fast car","working at Macy's","shopping online"],"talking to people about Buy Nothing Day","Brad and his friends talk to people about Buy Nothing Day."],
+  ["How much does the e-slate cost?",["£65","£650","£6.50","£35"],"£65","The e-slate costs only £65."],
+  ["How many books can you store on the e-slate?",["3,500","350","35,000","65"],"3,500","It has memory space for 3,500 books."],
+  ["What is a problem for left-handed readers?",["the page buttons are on the right side","the screen is small","the keyboard is not clear","it is heavy"],"the page buttons are on the right side","The page buttons are on the right side, which is inconvenient for left-handed readers."]
+]}
+];
+
+/* ---------- Helpers ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim().replace(/^the /,"");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function makeItem(sec, raw){
+  if(sec.type==="mc"){
+    const [q,opts,ans,why]=raw;
+    return {sec:sec.id,type:"mc",q,opts:shuffle(opts),ans,accept:[ans],why};
+  }
+  // typed
+  if(sec.id==="pre"){
+    const [q,base,acc]=raw;
+    const pfx=acc[0].startsWith("in")?"in-":"un-";
+    return {sec:sec.id,type:"tx",q,hint:`(${base})`,ans:acc[0],accept:acc,why:`${base} → ${acc[0]} (prefix ${pfx})`};
+  }
+  if(sec.id==="shop"){
+    const [q,ans,acc]=raw;
+    const hint=ans.split(" ").map(w=>w[0]+"_".repeat(w.length-1).split("").join(" ")).join("   ");
+    return {sec:sec.id,type:"tx",q,hint,ans,accept:acc,why:`The word is: ${ans}.`};
+  }
+  if(sec.id==="sup"){
+    const [q,base,acc]=raw;
+    const r=acc[0];
+    let rule = r.startsWith("most")?"Long adjective: the most + adjective."
+      : ["best","worst"].includes(r)?"Irregular: good → the best, bad → the worst."
+      : /iest$/.test(r)?"Adjective ending in -y: change y to i and add -est."
+      : /(\w)\1est$/.test(r)?"One vowel + one consonant: double the last letter and add -est."
+      : /est$/.test(r)&&base.endsWith("e")?"Adjective ending in -e: add -st."
+      : "Short adjective: add -est.";
+    return {sec:sec.id,type:"tx",q,hint:"",ans:r,accept:acc,why:`${base} → the ${r}. ${rule}`};
+  }
+  // one word
+  const [q,,acc,why]=raw;
+  return {sec:sec.id,type:"tx",q,hint:"",ans:acc[0],accept:acc,why};
+}
+
+/* ---------- App ---------- */
+const app=document.getElementById("app");
+let plan, si, answers, practiceMode=false;
+
+function intro(){
+  const total=SECTIONS.reduce((s,x)=>s+x.take,0);
+  app.innerHTML=`
+  <div class="hero"><div class="badge">6</div><div><h1 class="disp">Review 6: Material world</h1><p>English practice test, ${total} points</p></div></div>
+  <div class="card">
+    <ul class="rules">
+      <li>${SECTIONS.length} parts: vocabulary, grammar, shop dialogue and reading.</li>
+      <li>Every test is different. Questions are random from the whole unit.</li>
+      <li>1 point for every correct answer. Check your spelling!</li>
+      <li>At the end you see your score and all mistakes with the right answer.</li>
+      <li>Then you can practise only your mistakes again.</li>
+    </ul>
+  </div>
+  <button class="primary" id="go">Start the test</button>`;
+  document.getElementById("go").onclick=()=>startTest(null);
+}
+
+function startTest(onlyItems){
+  practiceMode=!!onlyItems; if(!onlyItems)window.TestLog&&TestLog.start(); 
+  if(onlyItems){
+    plan=SECTIONS.map(s=>({sec:s,items:shuffle(onlyItems.filter(i=>i.sec===s.id)).map(i=>({...i,opts:i.opts?shuffle(i.opts):i.opts}))})).filter(p=>p.items.length);
+  } else {
+    plan=SECTIONS.map(s=>({sec:s,items:shuffle(s.bank).slice(0,s.take).map(r=>makeItem(s,r))}));
+  }
+  si=0; answers=plan.map(p=>p.items.map(()=>""));
+  renderSection();
+}
+
+function renderSection(){
+  const {sec,items}=plan[si];
+  app.innerHTML=`
+  <div class="top"><span>Part ${si+1} of ${plan.length}${practiceMode?", mistakes only":""}</span><span>${items.length} points</span></div>
+  <div class="bar"><span style="width:${si/plan.length*100}%"></span></div>
+  <div class="card">
+    <h2 class="disp"><span class="secnum">${si+1}</span> ${sec.title}</h2>
+    <p class="task">${sec.task}</p>
+    ${items.map((it,k)=>`
+      <div class="item">
+        <p class="prompt"><span class="n">${k+1}</span>${esc(it.q).replace("___",'<span class="gap"></span>')}</p>
+        ${it.type==="mc"
+          ? `<div class="chips" data-k="${k}">${it.opts.map(o=>`<button class="chip${answers[si][k]===o?" sel":""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`
+          : `<input type="text" data-k="${k}" value="${esc(answers[si][k])}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-label="Answer ${k+1}">
+             ${it.hint?`<p class="hint">${esc(it.hint)}</p>`:""}`}
+      </div>`).join("")}
+  </div>
+  <button class="primary" id="next">${si+1<plan.length?"Next part":"Finish and see my score"}</button>
+  ${si>0?`<button class="ghost" id="back">Back</button>`:""}`;
+  app.querySelectorAll(".chips").forEach(box=>{
+    box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+      box.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); answers[si][+box.dataset.k]=b.dataset.v;
+    });
+  });
+  const inputs=[...app.querySelectorAll("input")];
+  inputs.forEach((inp,ix)=>{
+    inp.oninput=()=>answers[si][+inp.dataset.k]=inp.value;
+    inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); inputs[ix+1]?inputs[ix+1].focus():inp.blur(); } };
+  });
+  document.getElementById("next").onclick=()=>{
+    const empty=answers[si].filter(a=>!a.trim()).length;
+    if(empty && !confirm(`You have ${empty} empty answer${empty>1?"s":""}. Continue anyway?`)) return;
+    si++; si<plan.length?renderSection():results();
+  };
+  const back=document.getElementById("back"); if(back) back.onclick=()=>{si--;renderSection();};
+  window.scrollTo(0,0);
+}
+
+function results(){
+  let score=0,total=0; const wrong=[]; const rows=[];
+  plan.forEach((p,i)=>{
+    let s=0;
+    p.items.forEach((it,k)=>{
+      const a=answers[i][k]; total++;
+      const ok = it.type==="mc" ? a===it.ans : it.accept.some(x=>norm(x)===norm(a));
+      if(ok){s++;score++;} else wrong.push({it,a,title:p.sec.title});
+    });
+    rows.push(`<tr><td>${p.sec.title}</td><td>${s} / ${p.items.length}</td></tr>`);
+  });
+  const pct=score/total;
+  if(!practiceMode)window.TestLog&&TestLog.finish({score,total,wrong:wrong.map(w=>({n:plan.flatMap(p=>p.items).indexOf(w.it)+1,q:w.it.q}))});
+  const grade=pct>=0.9?"Excellent! Grade 1.":pct>=0.75?"Very good. Grade 2.":pct>=0.5?"Good. Grade 3. Practise your mistakes.":pct>=0.3?"Grade 4. Read the unit again and practise your mistakes.":"Grade 5. Study the unit and try again.";
+  app.innerHTML=`
+  <div class="card">
+    <h2 class="disp">${practiceMode?"Mistakes practice":"Your score"}</h2>
+    <p class="big disp">${score} / ${total}</p>
+    <p class="grade">${Math.round(pct*100)} %. ${grade}</p>
+    <table>${rows.join("")}</table>
+  </div>
+  ${wrong.length?`
+    <h2 class="disp" style="margin:20px 0 10px">Learn from your mistakes (${wrong.length})</h2>
+    ${wrong.map(w=>`
+      <div class="mis">
+        <p class="sec">${w.title}</p>
+        <p><b>${esc(w.it.q).replace("___","____")}</b></p>
+        <p class="you">Your answer: ${w.a.trim()?esc(w.a):"(empty)"}</p>
+        <p class="right">Correct: ${esc(w.it.ans)}</p>
+        <p class="why">${esc(w.it.why)}</p>
+      </div>`).join("")}
+    <button class="primary" id="redo">Practise my mistakes</button>`
+  :`<p class="grade" style="color:var(--ok)">No mistakes. Well done!</p>`}
+  <button class="ghost" id="new">New test</button>`;
+  const redo=document.getElementById("redo"); if(redo) redo.onclick=()=>startTest(wrong.map(w=>w.it));
+  document.getElementById("new").onclick=()=>startTest(null);
+  window.scrollTo(0,0);
+}
+
+intro();
+</script>
+</body>
+</html>

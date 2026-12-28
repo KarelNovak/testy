@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Měkkýši: test z biologie</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Test z biologie na kmen měkkýšů: stavba těla, soustavy, plži, mlži a hlavonožci se zástupci. Obsahuje přehled učiva s obrázky hlemýždě a sépie a test na 30 náhodných otázek s vysvětlením chyb a opakováním. Vypadá jako školní sešit na linkovaném papíře.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm school workbook, encouraging
+   IDEA: a lined chemistry notebook with Bohr models drawn in ink
+   PICTURE: an atom model drawn per question, electron shells and nucleus
+   COLOUR and TYPE: paper white, deep teal ink, orange accent; Caveat titles, Nunito text
+   LAYOUT: one column, 560px, big tap targets */
+:root{color-scheme:light;--paper:#F5FAF9;--line:#D2E6E2;--ink:#0F5E57;--text:#18282A;--muted:#566A6C;--accent:#C2410C;--red:#C8202A;--green:#1F7A45;--green-bg:#E3F5EA;--red-bg:#FDE7E8;--btn:#fff;--btn-border:#B5D3CE;--sel:#D7EEEA;--card:#fff;--nuc:#F59F00;--el:#1C7ED6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#10191A;--line:#1F2E30;--ink:#7FD9CC;--text:#E6EFEE;--muted:#97A9AA;--accent:#FF8A50;--red:#FF7A80;--green:#5BD48E;--green-bg:#16352A;--red-bg:#3E1C22;--btn:#182426;--btn-border:#2C4245;--sel:#1F3A37;--card:#152022;--nuc:#FFB940;--el:#74C0FC}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#10191A;--line:#1F2E30;--ink:#7FD9CC;--text:#E6EFEE;--muted:#97A9AA;--accent:#FF8A50;--red:#FF7A80;--green:#5BD48E;--green-bg:#16352A;--red-bg:#3E1C22;--btn:#182426;--btn-border:#2C4245;--sel:#1F3A37;--card:#152022;--nuc:#FFB940;--el:#74C0FC}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);color:var(--text);
+ font:17px/1.45 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;color:var(--accent);font-size:46px;line-height:1;margin:8px 0 4px;transform:rotate(-1.5deg);transform-origin:left}
+h2{font-family:"Caveat",cursive;font-size:34px;color:var(--accent);margin:18px 0 6px;line-height:1}
+h3{font-size:19px;color:var(--ink);margin:14px 0 4px}
+.sub{color:var(--ink);margin:0 0 18px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
+.primary{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:800;font-size:19px;margin-top:14px;min-height:54px}
+.primary:disabled{opacity:.35;cursor:default}
+.ghost{display:block;width:100%;padding:14px;border:2px solid var(--ink);border-radius:14px;background:transparent;color:var(--ink);font-weight:800;font-size:18px;margin-top:10px;min-height:52px}
+.back{background:none;border:0;color:var(--ink);font-weight:800;padding:8px 0;min-height:44px}
+.rules{padding-left:18px;margin:0} .rules li{margin:4px 0}
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.hero svg{width:150px;height:150px}
+@media(max-width:420px){.hero{grid-template-columns:1fr;justify-items:center}}
+</style>
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-weight:700;font-size:15px}
+.score{font-family:"Caveat",cursive;font-size:28px;color:var(--green)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .3s}
+.q{font-size:20px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+.fig{display:block;margin:4px auto 12px;width:190px;height:190px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt{text-align:left;padding:13px 14px;border:2px solid var(--btn-border);border-radius:12px;background:var(--btn);font-weight:700;min-height:52px}
+.opt.sel{background:var(--sel);border-color:var(--ink)}
+.opt.ok{background:var(--green-bg);border-color:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.ok::after{content:" ✓";color:var(--green)} .opt.bad::after{content:" ✗";color:var(--red)}
+.feedback{font-family:"Caveat",cursive;font-size:30px;margin:12px 0 0}
+.feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)}
+.big{font-family:"Caveat",cursive;font-size:84px;line-height:1;color:var(--accent);margin:10px 0 0;display:inline-block;transform:rotate(-3deg)}
+.grade{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink)}
+.en{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0}
+.en div{background:var(--paper);border-radius:8px;text-align:center;padding:4px 0;font-weight:800;font-size:14px}
+.en small{display:block;font-weight:700;color:var(--muted)}
+.note{border-left:4px solid var(--accent);padding:6px 10px;margin:8px 0;background:var(--paper);border-radius:0 10px 10px 0}
+.mistake{border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 12px}
+.mistake p{margin:2px 0}
+.you{color:var(--red)} .right{color:var(--green);font-weight:800}
+svg .sh{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+svg .sh.v{stroke:var(--accent);stroke-width:2;stroke-dasharray:none}
+svg .nu{fill:var(--nuc)} svg .nt{fill:#2b1d00;font:800 15px Nunito,sans-serif;text-anchor:middle;dominant-baseline:central}
+svg .e{fill:var(--el)}
+svg .bd{fill:var(--accent)} svg .bt{fill:#fff;font:800 14px Nunito,sans-serif;text-anchor:middle;dominant-baseline:central}
+svg .bo{fill:var(--sel);stroke:var(--ink);stroke-width:2} svg .se{fill:var(--nuc);stroke:var(--ink);stroke-width:2} svg .sp{fill:none;stroke:var(--ink);stroke-width:2}
+svg .tk{stroke:var(--ink);stroke-width:4;stroke-linecap:round;fill:none} svg .ey{fill:var(--ink)} svg .lm{fill:var(--btn-border)}
+svg .ar{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round} svg .ar.thin{stroke-width:2} svg .cl{fill:var(--ink)} svg .fu{fill:var(--nuc);stroke:var(--ink);stroke-width:1.5}
+.fig.wide{width:100%;max-width:340px;height:auto}
+</style>
+<nav style="max-width:560px;margin:0 auto;padding:14px 16px 0"><a href="../../../mety/" style="color:var(--ink);font-weight:700;text-decoration:none">← Mety: všechny testy</a></nav>
+<main id="app"><h1>Měkkýši</h1><p class="sub">Načítám…</p><noscript><p style="font-weight:800">Tento náhled nespouští JavaScript. Otevři stránku v prohlížeči (Safari, Chrome).</p></noscript></main>
+<script src="../../../assets/config.js"></script>
+<script src="../../../assets/log.js" data-child="mety" data-subject="Biologie" data-test="Měkkýši"></script>
+
+<script>
+window.onerror=function(msg,src,line){var a=document.getElementById("app");if(a){var d=document.createElement("p");d.style.cssText="color:#c8202a;font-weight:800";d.textContent="Chyba skriptu: "+msg+" (řádek "+line+")";a.appendChild(d);}};
+(function(){var p=document.querySelector("#app .sub");if(p)p.textContent="JavaScript běží, načítám test…";})();
+</script>
+<script>
+(function(){
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const app=document.getElementById("app");
+const dec=x=>x.toFixed(1).replace(".",",");
+
+/* ---------- obrázky ---------- */
+const badge=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="12" class="bd"/><text x="${x}" y="${y}" class="bt">${n}</text>`;
+function snailSvg(nums=true){
+  let s=`<svg class="fig wide" viewBox="0 0 300 190" role="img" aria-label="hlemýžď zahradní">`;
+  s+=`<path d="M30 150 Q40 128 80 128 L215 122 Q232 120 238 106 Q246 92 258 100 Q270 110 262 128 Q256 148 220 152 L60 158 Q34 160 30 150Z" class="bo"/>`;
+  s+=`<path d="M236 104 L248 52" class="tk"/><path d="M246 104 L266 58" class="tk"/><circle cx="248" cy="50" r="5" class="ey"/><circle cx="267" cy="56" r="5" class="ey"/>`;
+  s+=`<path d="M258 118 L280 108" class="tk"/><path d="M260 124 L282 122" class="tk"/>`;
+  s+=`<circle cx="130" cy="82" r="56" class="se"/><path d="M130 82 m0 -8 a8 8 0 1 1 -8 8 a16 16 0 1 1 16 16 a26 26 0 1 1 -26 -26 a38 38 0 1 1 38 38" class="sp"/>`;
+  if(nums) s+=badge(130,14,1)+badge(238,36,2)+badge(292,100,3)+badge(70,176,4);
+  return s+"</svg>";
+}
+function sepiaSvg(nums=true){
+  let s=`<svg class="fig wide" viewBox="0 0 300 210" role="img" aria-label="sépie">`;
+  s+=`<ellipse cx="95" cy="100" rx="78" ry="40" class="lm"/><ellipse cx="95" cy="100" rx="70" ry="32" class="bo"/>`;
+  s+=`<circle cx="182" cy="100" r="24" class="bo"/><circle cx="186" cy="88" r="6" class="ey"/>`;
+  for(let i=0;i<8;i++){const y=86+i*4;s+=`<path d="M200 ${y} Q235 ${y-6+i*1.5} 262 ${74+i*7}" class="ar"/>`;}
+  s+=`<path d="M204 92 Q250 60 290 44" class="ar thin"/><path d="M204 108 Q252 140 292 160" class="ar thin"/><ellipse cx="290" cy="44" rx="7" ry="4" class="cl"/><ellipse cx="292" cy="160" rx="7" ry="4" class="cl"/>`;
+  s+=`<path d="M160 118 L176 126 L170 134 L156 124Z" class="fu"/>`;
+  if(nums) s+=badge(40,58,1)+badge(186,64,2)+badge(262,108,3)+badge(276,186,4)+badge(150,150,5);
+  return s+"</svg>";
+}
+const SNAIL=[["ulita (pravotočivá)","Ulita je schránka plžů. U hlemýždě je většinou pravotočivá."],["dlouhá tykadla s očima","Oči má hlemýžď na koncích dlouhých tykadel."],["krátká hmatová tykadla","Krátká tykadla slouží k hmatu (a čichu)."],["svalnatá noha","Svalnatá noha je orgán pohybu, plž po ní klouže po slizu."]];
+const SEPIA=[["ploutevní lem","Lem kolem těla pomáhá sépii v pohybu."],["oko (komorové)","Hlavonožci mají komorové oko podobné lidskému."],["ramena (8 krátkých)","Sépie má 8 krátkých ramen s přísavkami."],["chapadla (2 dlouhá, lapací)","2 dlouhá lapací chapadla sépie vymrští na kořist."],["nálevka (sifon)","Nálevka vznikla přeměnou nohy, vypuzuje se jí voda při reaktivním pohybu."]];
+
+/* ---------- banka otázek ---------- */
+const S=(q,c,w,e,svg="")=>({q,c,w,e,svg});
+const M=(q,right,wrong,e)=>({m:true,q,right,wrong,e});
+const ZAST=[["hlemýžď zahradní","plži"],["plzák","plži"],["slimák","plži"],["páskovka","plži"],["plovatka bahenní","plži"],["bahnatka malá","plži"],["okružák ploský","plži"],["bahenka živorodá","plži"],["zavinutec","plži"],["ušeň","plži"],
+ ["škeble rybničná","mlži"],["velevrub malířský","mlži"],["perlorodka říční","mlži"],["srdcovka jedlá","mlži"],["ústřice","mlži"],["slávka jedlá","mlži"],["hřebenatka","mlži"],["sášeň lodní","mlži"],["zéva obrovská","mlži"],
+ ["sépie obecná","hlavonožci"],["chobotnice pobřežní","hlavonožci"],["loděnka hlubinná","hlavonožci"],["oliheň","hlavonožci"],["krakatice","hlavonožci"],["argonaut","hlavonožci"],["amoniti","hlavonožci"]];
+const SEC={
+ obec:{n:"Měkkýši obecně",take:8,b:[
+  S("Jaké tělo mají měkkýši?","měkké, nečlánkované",["tvrdé, článkované","ploché, s háčky","válcovité se zúženými konci"],"Měkkýši (Mollusca) mají měkké nečlánkované tělo."),
+  S("Jakou tělní dutinu mají měkkýši?","pravou tělní dutinu (coelom)",["pseudocoel","schizocoel","jen láčku"],"Měkkýši mají pravou (druhotnou) tělní dutinu, coelom."),
+  M("Ze kterých 3 částí se skládá tělo měkkýšů?",["hlava","útrobní vak","svalnatá noha"],["hrudník","zadeček","ocas"],"Tělo měkkýšů: hlava, útrobní vak (s vnitřními orgány) a svalnatá noha."),
+  S("Co je plášť měkkýšů?","kožní řasa kryjící útrobní vak, vylučuje schránku",["druhá ulita","trávicí žláza","žaberní lupínek"],"Plášť zvenku kryje útrobní vak a vylučuje schránku."),
+  S("Co je plášťová dutina?","prostor mezi pláštěm a útrobním vakem",["dutina v ulitě bez živočicha","trávicí trubice","srdeční komora"],"Mezi pláštěm a útrobním vakem je plášťová dutina. Ústí do ní řitní otvor a jsou v ní žábry (nebo plicní vak)."),
+  S("Z čeho je vnější, barevná vrstva schránky?","z bílkoviny konchiolinu",["z vápence CaCO<sub>3</sub>","z chitinu","z perleti"],"Vnější tenká barevná vrstva je bílkovinná (konchiolin)."),
+  S("Z čeho je hlavní (prostřední) vrstva schránky?","z uhličitanu vápenatého CaCO<sub>3</sub> (vápence)",["z konchiolinu","z oxidu křemičitého","z chrupavky"],"Pod bílkovinnou vrstvou je pevná vápenitá vrstva CaCO<sub>3</sub>, uvnitř bývá ještě lesklá perleťová vrstva."),
+  S("Co vylučuje jednovrstevná pokožka měkkýšů?","sliz",["jed","inkoust","perly"],"Na povrchu těla je jednovrstevná pokožka, ze které vychází sliz."),
+  S("Jakou trávicí soustavu mají měkkýši?","dvouotvorou: ústní a řitní otvor",["jednootvorou (láčku)","nemají žádnou","jen ústní otvor"],"Trávicí soustava je dvouotvorá (průchozí). Řitní otvor ústí do plášťové dutiny."),
+  S("Co je radula?","drsný jazýček v ústech, kterým měkkýš strouhá a drtí potravu",["orgán rovnováhy","larva mlžů","část schránky"],"Radula (struhadélko) je drsný jazýček, nahrazuje zuby."),
+  S("Co je hepatopankreas?","slinivko-jaterní žláza, vyrábí trávicí enzymy",["srdce měkkýšů","dýchací orgán","vylučovací orgán"],"Hepatopankreas = slinivko-jaterní žláza. Produkuje enzymy, které tráví potravu."),
+  S("Jakou cévní soustavu mají plži a mlži?","otevřenou",["uzavřenou","nemají žádnou","stejnou jako člověk"],"Srdce pumpuje krvomízu (hemolymfu) do cév, které se otevírají do dutin těla."),
+  S("Kde je uloženo srdce měkkýšů?","v osrdečníku",["v ulitě mimo tělo","v noze","v hlavě"],"Srdce (komora a síně) je uloženo v osrdečníku."),
+  S("Jak se jmenuje tělní tekutina měkkýšů?","hemolymfa (krvomíza)",["míza","sliz","hemoglobin"],"Měkkýši mají hemolymfu (krvomízu)."),
+  S("Proč mají měkkýši modrou krev?","barvivo hemocyanin obsahuje měď",["obsahuje železo","je v ní inkoust","kvůli mořské vodě"],"Krevní barvivo hemocyanin obsahuje měď, a proto je okysličená krev modrá."),
+  S("Jakou nervovou soustavu mají měkkýši (plži a mlži)?","gangliovou",["trubicovou s míchou","difúzní (rozptýlenou)","nemají žádnou"],"Nervová soustava je gangliová: nervové uzliny (ganglia) spojené nervy."),
+  S("Jakou vylučovací soustavu mají měkkýši?","metanefridie",["protonefridie (plaménkové buňky)","ledviny jako člověk","nemají žádnou"],"Metanefridie: obrvená nálevka a odvodné kanálky."),
+  S("Z čeho se skládá metanefridie?","z obrvené nálevky a odvodného kanálku",["z plaménkové buňky","z ganglií","ze žaber"],"Metanefridie = obrvená nálevka + odvodné kanálky."),
+  S("Kolik druhů měkkýšů přibližně známe?","přes 100 000",["asi 100","asi 1 000","přes 10 milionů"],"Měkkýši jsou velmi různorodá skupina, uvádí se kolem 130 000 druhů."),
+  M("Které 3 třídy patří do kmene měkkýšů?",["plži","mlži","hlavonožci"],["žahavci","hlísti","ploštěnky"],"Kmen měkkýši: plži, mlži, hlavonožci.")
+ ]},
+ plzi:{n:"Plži",take:8,b:[
+  S("Jak se nazývá schránka plžů?","ulita",["lastura","sépiová kost","operkulum"],"Plži mají ulitu, mlži lasturu."),
+  S("Čím dýchají vodní plži?","žábrami",["plicním vakem","vzdušnicemi","jen kůží"],"Většina plžů žije ve vodě a dýchá žábrami."),
+  S("Čím dýchají suchozemští plži (hlemýžď)?","plicním vakem",["žábrami","vzdušnicemi","plícemi jako člověk"],"Suchozemští plži dýchají plicním vakem (z plášťové dutiny)."),
+  S("Kde má hlemýžď oči?","na koncích dlouhých tykadel",["na krátkých tykadlech","na noze","na ulitě"],"Oči jsou na dlouhých tykadlech, krátká tykadla jsou hmatová."),
+  S("Kolik párů ganglií mají plži?","5",["3","1","10"],"Plži mají 5 párů ganglií."),
+  S("Kde je u plžů statocysta (orgán rovnováhy)?","v noze",["v hlavě","v ulitě","v tykadlech"],"Statocysta je u plžů umístěná v noze."),
+  S("Proč se musí 2 hlemýždi spářit, i když jsou hermafrodité?","spermie dozrávají dříve než vajíčka",["nemají pohlavní orgány","jsou gonochoristé","vajíčka se tvoří jen v zimě"],"Spermie dozrávají dřív než vajíčka, proto je nutné spojení 2 jedinců a vnitřní oplození."),
+  S("Jaký vývoj mají suchozemští a sladkovodní plži?","přímý",["nepřímý přes larvu glochidium","nepřímý přes planulu","nemají vývoj"],"Vývoj je přímý. Nepřímý vývoj (přes larvu) mají jen mořští plži."),
+  S("Jaké oplození mají plži?","vnitřní",["vnější ve vodě","žádné, rozmnožují se pučením","jen samooplození"],"Plži mají vnitřní oplození."),
+  S("Co mají společného plzáci a slimáci?","nemají vnější ulitu",["mají lasturu","žijí v moři","mají 10 ramen"],"Plzáci i slimáci nemají vnější ulitu (jen její zbytek pod pláštěm)."),
+  S("Čím se odliší plzák od slimáka?","plzák má dýchací otvor v přední části štítu, slimák v zadní",["plzák má ulitu, slimák ne","slimák žije ve vodě","plzák má žábry"],"Dýchací otvor je u plzáka v přední polovině štítu, u slimáka v zadní."),
+  S("Kde se nadechuje plovatka bahenní?","u vodní hladiny",["pod kamenem na dně","na břehu","nenadechuje se, má žábry"],"Plovatka dýchá plicním vakem, proto musí vyplouvat k hladině a nadechnout se vzduchu."),
+  S("Který plž je mezihostitelem motolice jaterní?","bahnatka malá",["plovatka bahenní","okružák ploský","hlemýžď zahradní"],"Bahnatka malá je mezihostitelem motolice jaterní."),
+  S("Který plž má placatou ulitu a pohybuje se zespodu po vodní hladině?","okružák ploský",["bahnatka malá","zavinutec","hlemýžď zahradní"],"Okružák ploský leze zespodu po povrchové blance hladiny."),
+  S("Čím je výjimečná bahenka živorodá?","rodí živá mláďata",["žije na souši","nemá ulitu","má 8 ramen"],"Bahenka živorodá: vajíčka se vyvíjejí v těle a rodí živá mláďata."),
+  S("Jak se jmenuje víčko, kterým mořští plži uzavírají ulitu?","operkulum",["konchiolin","radula","glochidium"],"Trvalé víčko ulity = operkulum."),
+  S("Jaké pohlaví mají mořští plži?","jsou gonochoristé (odděleného pohlaví)",["jsou hermafrodité","nemají pohlaví","mění pohlaví každý rok"],"Mořští plži jsou gonochoristé, suchozemští plži většinou hermafrodité."),
+  S("Jak se nazývá mořský plž zvaný „mořský zajíc“?","zej",["ušeň","zavinutec","homolice"],"Mořský zajíc = zej."),
+  ()=>{const i=Math.floor(Math.random()*4);return S(`Hlemýžď zahradní: co je na obrázku číslo ${i+1}?`,SNAIL[i][0],SNAIL.map(x=>x[0]).filter((x,k)=>k!==i),SNAIL[i][1],snailSvg());}
+ ]},
+ mlzi:{n:"Mlži",take:7,b:[
+  S("Jak se nazývá schránka mlžů?","lastura",["ulita","sépiová kost","krunýř"],"Mlži mají lasturu ze 2 částí."),
+  S("Co drží obě poloviny lastury u sebe?","svalové svěrače",["zámek","sliz","radula"],"Lastury drží pohromadě svalové svěrače. Zámek jen brání posunu lastur."),
+  S("Co je zámek lastury?","zoubky a lišty na okraji, které brání posunu lastur",["sval, který lasturu zavírá","víčko ulity","perleťová vrstva"],"Zámek = soustava zoubků a lišt na okrajích lastury, znemožňuje posun lastur."),
+  S("Co mlžům chybí?","zřetelná hlava",["noha","žábry","srdce"],"Mlži nemají zřetelnou hlavu."),
+  S("Čím dýchají mlži?","žábrami",["plicním vakem","vzdušnicemi","plícemi"],"Mlži dýchají žábrami."),
+  S("Jak se mlži živí?","filtrují z vody plankton a drobné částice",["loví ryby rameny","strouhají řasy radulou na souši","parazitují v člověku"],"Mlži filtrují vodu přes žábry a zachytávají plankton a drobné částice."),
+  S("Co znamená zápis srdce 2S + 1K u mlžů?","srdce má 2 síně a 1 komoru",["2 srdce a 1 krev","2 komory a 1 síň","2 žábry a 1 srdce"],"S = síň, K = komora. Srdce mlžů má 2 síně a 1 komoru."),
+  S("Kolik párů ganglií mají mlži?","3",["5","1","8"],"Mlži mají 3 páry ganglií (plži 5)."),
+  S("Co je osfradium?","čichové ústrojí",["orgán rovnováhy","larva","část lastury"],"Osfradium je čichové ústrojí. Mlži mají také statocystu a hmatové buňky, oči většinou ne."),
+  S("Jak se rozmnožují mlži?","gonochoristé, vnější oplození, nepřímý vývoj",["hermafrodité, vnitřní oplození, přímý vývoj","pučením","jen samooplozením"],"Mlži jsou gonochoristé, oplození je vnější (ve vodě), vývoj nepřímý."),
+  S("Jak se jmenuje larva mlžů, která parazituje na rybách?","glochidium",["planula","onkosféra","boubel"],"Larva glochidium se přichytí na žábry a pokožku ryb a parazituje na nich."),
+  S("Který mlž žije ve stojatých vodách a nemá zámek?","škeble rybničná",["velevrub malířský","perlorodka říční","hřebenatka"],"Škeble rybničná: stojaté vody, lastura bez zámku."),
+  S("Který sladkovodní mlž má na lastuře zámek a žije v potocích a říčkách?","velevrub malířský",["škeble rybničná","srdcovka jedlá","ústřice"],"Velevrub malířský žije v potocích a říčkách a má zámek."),
+  S("Kde u nás žije perlorodka říční?","v šumavských potocích a řekách",["v rybnících na Moravě","v Krkonoších na souši","v Labi u Hamburku"],"Perlorodka říční žije v čistých šumavských potocích a řekách a je kriticky ohrožená."),
+  S("Jak vzniká perla?","cizí tělísko v mlži obalí plášť vrstvami perleti",["mlž ji sní na dně","vznikne z písku na slunci","je to vajíčko mlže"],"Cizí tělísko (zrnko, parazit) se dostane pod plášť a ten ho obaluje vrstvami perleti."),
+  S("Proč se pravá perla rozpustí v kyselině?","je z uhličitanu vápenatého (vápence)",["je ze skla","je z bílkoviny","je z plastu"],"Perla je z CaCO<sub>3</sub>, který kyselina rozpouští."),
+  S("Který mlž má oči a pohybuje se „tleskáním“ lastur?","hřebenatka",["škeble rybničná","ústřice","sášeň lodní"],"Hřebenatka má oči a lastury se liší, plave rychlým zavíráním lastur."),
+  S("Který mlž se živí dřevem a ničí lodě a mola?","sášeň lodní",["slávka jedlá","perlotvorka","zéva obrovská"],"Sášeň lodní vrtá do dřeva a živí se jím."),
+  S("Který mlž je největší, ohrožený a může prý utopit potápěče?","zéva obrovská",["ústřice","srdcovka jedlá","velevrub malířský"],"Zéva je největší mlž, je ohrožená."),
+  S("Který mořský mlž žije v dospělosti přisedle a mrtvý může obsahovat jed?","ústřice",["hřebenatka","sášeň lodní","škeble rybničná"],"Ústřice žije přisedle. Mrtvé ústřice mohou být jedovaté.")
+ ]},
+ hlav:{n:"Hlavonožci",take:7,b:[
+  S("Kteří měkkýši jsou vývojově nejdokonalejší?","hlavonožci",["plži","mlži","všichni stejně"],"Hlavonožci jsou vývojově nejdokonalejší měkkýši."),
+  S("Kde žijí hlavonožci a čím se živí?","v moři, jsou dravci",["ve sladké vodě, filtrují plankton","na souši, jedí listí","v půdě, parazitují"],"Hlavonožci jsou mořští dravci."),
+  S("Co zbylo sépii ze schránky?","sépiová kost uvnitř těla",["ulita na zádech","dvě lastury","nic"],"Hlavonožci (kromě loděnky) nemají vnější schránku, sépie má jen vnitřní sépiovou kost."),
+  S("V co se u hlavonožců přeměnila noha?","ve svalnatou nálevku (sifon)",["v ulitu","v žábry","v hlavu"],"Noha se přeměnila ve svalnatou nálevku, která slouží k pohybu."),
+  S("Jak se hlavonožci pohybují v nebezpečí?","reaktivně: nasají vodu do plášťové dutiny a prudce ji vypudí nálevkou",["plavou ploutvemi jako ryby","kloužou po slizu","skáčou po dně"],"Voda se nasaje do plášťové dutiny a prudce vypudí nálevkou, živočich vyrazí dozadu."),
+  S("Jakým směrem se hlavonožec pohybuje při reaktivním pohybu?","dozadu",["dopředu","jen nahoru","do strany"],"Proud vody míří dopředu, proto hlavonožec vyrazí dozadu."),
+  S("Čím dýchají hlavonožci?","žábrami",["plicním vakem","kůží","vzdušnicemi"],"Hlavonožci dýchají žábrami."),
+  S("Čemu se podobají čelisti hlavonožců?","ptačímu zobáku",["lidským zubům","kleštím raka","nemají čelisti"],"Ústa mají čelisti podobné ptačímu zobáku, dále radulu a slinné žlázy."),
+  S("Co má srdce hlavonožců podle zápisu?","1 komoru a 2 až 4 síně",["2 síně a 1 komoru vždy","jen 1 síň","nemají srdce"],"Srdce hlavonožců: 1 komora a 2 až 4 síně (loděnka 4)."),
+  S("Co je u hlavonožců mozek?","velká mozková zauzlina chráněná chrupavčitým pouzdrem",["5 párů ganglií","rozptýlené nervové buňky","mícha v páteři"],"Hlavonožci mají mozek: 1 velkou zauzlinu v chrupavčitém pouzdře."),
+  S("Jaké oko mají hlavonožci?","komorové, podobné lidskému",["složené jako hmyz","jen skvrnu na světlo","nemají oči"],"Hlavonožci velmi dobře vidí, komorové oko je podobné lidskému."),
+  S("Jakou vylučovací soustavu mají hlavonožci?","metanefridie",["protonefridie","ledviny","nemají"],"Vylučovací soustava hlavonožců: metanefridie."),
+  S("Jak se rozmnožují hlavonožci?","gonochoristé, vnitřní oplození, přímý vývoj",["hermafrodité, vnější oplození","přes larvu glochidium","pučením"],"Hlavonožci: gonochoristé, pohlavní dimorfismus, vnitřní oplození, přímý vývoj."),
+  S("Co je hektokotylové rameno?","rameno samečka, které přenáší spermatofory do samice",["rameno na lov kořisti","nálevka","zbytek schránky"],"U samečka je jedno rameno přeměněné v hektokotyl. Přenáší schránky se spermiemi (spermatofory) do pohlavního otvoru samice."),
+  S("Co jsou spermatofory?","schránky se spermiemi",["vajíčka chobotnice","přísavky","larvy"],"Spermatofory = schránky se spermiemi."),
+  S("Který hlavonožec má schránku a je „živoucí zkamenělina“?","loděnka hlubinná",["sépie obecná","chobotnice pobřežní","oliheň"],"Loděnka hlubinná má schránku a žije v Tichém oceánu."),
+  S("Kolik ramen má chobotnice?","8",["10","6","12"],"Chobotnice a argonaut mají 8 ramen. Sépie, oliheň a krakatice 10 (8 ramen + 2 chapadla)."),
+  S("Kolik ramen má sépie obecná?","8 krátkých a 2 dlouhá",["8 stejných","10 stejných","6 krátkých a 4 dlouhá"],"Sépie: 8 krátkých ramen a 2 dlouhá lapací chapadla, kolem těla lem."),
+  S("Který hlavonožec může dorůst až kolem 20 m a má 10 ramen?","krakatice",["oliheň","sépie","argonaut"],"Krakatice je největší hlavonožec."),
+  S("Kdo byli amoniti?","vyhynulí hlavonožci se schránkou z druhohor",["dnešní mořští plži","sladkovodní mlži","druh korálu"],"Amoniti žili v druhohorách. Jejich zkameněliny jsou častým nálezem."),
+  M("Které z těchto živočichů jsou hlavonožci?",["sépie","oliheň","chobotnice"],["zavinutec","slávka","bahnatka"],"Hlavonožci: sépie, oliheň, chobotnice, krakatice, loděnka, argonaut."),
+  ()=>{const i=Math.floor(Math.random()*5);return S(`Sépie: co je na obrázku číslo ${i+1}?`,SEPIA[i][0],SEPIA.map(x=>x[0]).filter((x,k)=>k!==i),SEPIA[i][1],sepiaSvg());},
+  ()=>{const z=ZAST[Math.floor(Math.random()*ZAST.length)];return S(`Do které třídy patří ${z[0]}?`,z[1],["plži","mlži","hlavonožci"].filter(x=>x!==z[1]),`${z[0].charAt(0).toUpperCase()+z[0].slice(1)} patří mezi ${z[1]}.`);}
+ ]}
+};
+
+function build(item){
+  const b=typeof item==="function"?item():item;
+  if(b.m){const opts=shuffle([...b.right,...b.wrong]);return {q:b.q,opts,correct:b.right.map(r=>opts.indexOf(r)),multi:true,expl:b.e,svg:""};}
+  const opts=shuffle([b.c,...shuffle([...new Set(b.w)].filter(x=>x!==b.c)).slice(0,3)]);return {q:b.q,opts,correct:[opts.indexOf(b.c)],multi:false,expl:b.e,svg:b.svg||""};
+}
+
+/* ---------- přehled učiva ---------- */
+function summary(){
+  app.innerHTML=`<button class="back" id="bk">← Zpět</button><h1>Přehled učiva</h1><p class="sub">Opravený a doplněný zápis</p>
+  <div class="card"><h2>Měkkýši (Mollusca)</h2>
+   <p>Velmi různorodá skupina, asi 130 000 druhů. <b>Měkké, nečlánkované tělo</b>, <b>pravá tělní dutina (coelom)</b>.<br>Tělo má 3 části: <b>hlava</b>, <b>útrobní vak</b> (vnitřní orgány) a <b>svalnatá noha</b> (pohyb).</p>
+   <p><b>Plášť</b> kryje útrobní vak a vylučuje schránku. Mezi pláštěm a útrobním vakem je <b>plášťová dutina</b>. Pokožka je jednovrstevná a vylučuje <b>sliz</b>.</p>
+   <table class="tbl"><tr><th>Vrstva schránky</th><th>Z čeho je</th></tr><tr><td>vnější, barevná</td><td>bílkovina konchiolin</td></tr><tr><td>prostřední, pevná</td><td>vápenec CaCO<sub>3</sub></td></tr><tr><td>vnitřní, lesklá</td><td>perleť</td></tr></table>
+   <table class="tbl"><tr><th>Soustava</th><th>Měkkýši</th></tr>
+    <tr><td>trávicí</td><td>dvouotvorá; v ústech <b>radula</b> (drsný jazýček, strouhá potravu, nahrazuje zuby); <b>hepatopankreas</b> (slinivko-jaterní žláza, enzymy); řitní otvor ústí do plášťové dutiny</td></tr>
+    <tr><td>dýchací</td><td>žábry, suchozemští plži plicní vak</td></tr>
+    <tr><td>cévní</td><td>otevřená; srdce (komora + síně) v osrdečníku pumpuje <b>hemolymfu</b> (krvomízu); okysličení v žábrách / plicním vaku; <b>hemocyanin</b> s mědí = modrá krev</td></tr>
+    <tr><td>nervová</td><td>gangliová (hlavonožci mozek)</td></tr>
+    <tr><td>vylučovací</td><td><b>metanefridie</b>: obrvená nálevka + odvodné kanálky</td></tr></table>
+   <p>Kmen má 3 třídy: <b>plži, mlži, hlavonožci</b>.</p></div>
+  <div class="card"><h2>Plži</h2>${snailSvg()}
+   <p style="font-size:15px">1 ulita, 2 dlouhá tykadla s očima, 3 krátká hmatová tykadla, 4 svalnatá noha. Na těle je ještě ústní otvor, dýchací otvor a vyústění pohlavních orgánů.</p>
+   <p>Schránka = <b>ulita</b> (u hlemýždě většinou pravotočivá). Vodní plži dýchají <b>žábrami</b>, suchozemští <b>plicním vakem</b>.<br>NS: <b>5 párů ganglií</b>. Smysly: oči na dlouhých tykadlech, hmatová tykadla, <b>statocysta</b> (rovnováha) v noze.<br>RS: většinou hermafrodité, ale spermie dozrávají dřív než vajíčka, proto se páří 2 jedinci (vnitřní oplození). Vývoj přímý, jen mořští nepřímý (přes larvu). Mořští plži jsou gonochoristé a ulitu zavírají víčkem <b>operkulum</b>.</p>
+   <table class="tbl"><tr><th>Skupina</th><th>Zástupci</th></tr>
+    <tr><td>suchozemští</td><td>hlemýžď zahradní, páskovky, plzáci a slimáci (nemají vnější ulitu; dýchací otvor má plzák v přední části štítu, slimák v zadní)</td></tr>
+    <tr><td>sladkovodní</td><td>plovatka bahenní (plicní vak, nadechuje se <b>u hladiny</b>), bahnatka malá (mezihostitel motolice jaterní), okružák ploský (placatá ulita, leze zespodu po hladině), bahenka živorodá (rodí živá mláďata)</td></tr>
+    <tr><td>mořští</td><td>ušeň, zavinutec, ostranka, homolice, zej (mořský zajíc)</td></tr></table></div>
+  <div class="card"><h2>Mlži</h2>
+   <p>Schránka = <b>lastura</b> ze 2 částí, drží ji <b>svalové svěrače</b>. <b>Zámek</b> = zoubky a lišty na okraji, brání posunu lastur. Nemají zřetelnou <b>hlavu</b>.<br>DS: žábry. TS: <b>filtrují</b> z vody plankton a drobné částice. CS: otevřená, srdce <b>2S + 1K</b> = 2 síně a 1 komora. NS: <b>3 páry ganglií</b>.<br>Smysly: většinou bez očí, statocysta, čichové <b>osfradium</b>, hmatové buňky.<br>RS: gonochoristé, vnější oplození, nepřímý vývoj přes larvu <b>glochidium</b> (parazituje na žábrách a pokožce ryb).</p>
+   <div class="note"><b>Perla:</b> cizí tělísko se dostane pod plášť a ten ho obaluje vrstvami perleti. Pravá perla je z CaCO<sub>3</sub>, proto se v kyselině rozpustí.</div>
+   <table class="tbl"><tr><th>Skupina</th><th>Zástupci</th></tr>
+    <tr><td>sladkovodní</td><td>škeble rybničná (stojaté vody, nemá zámek), velevrub malířský (potoky, má zámek), perlorodka říční (šumavské potoky, kriticky ohrožená)</td></tr>
+    <tr><td>mořští</td><td>srdcovka jedlá, ústřice (přisedlá), slávka, hřebenatka (má oči, plave tleskáním lastur), perlotvorka (perly), sášeň lodní (vrtá do dřeva), zéva obrovská (největší, ohrožená)</td></tr></table></div>
+  <div class="card"><h2>Hlavonožci</h2>${sepiaSvg()}
+   <p style="font-size:15px">1 ploutevní lem, 2 oko, 3 ramena (8 krátkých), 4 chapadla (2 dlouhá lapací), 5 nálevka.</p>
+   <p>Vývojově nejdokonalejší měkkýši, <b>mořští dravci</b>. Nemají vnější schránku, sépie jen vnitřní <b>sépiovou kost</b>. Noha se přeměnila ve <b>svalnatou nálevku</b> (sifon).<br><b>Reaktivní pohyb:</b> nasají vodu do plášťové dutiny a prudce ji vypudí nálevkou, vyrazí dozadu.<br>DS: žábry. TS: čelisti jako ptačí zobák, radula, slinné žlázy. CS: srdce 1 komora + 2 až 4 síně. VS: metanefridie.<br>NS: <b>mozek</b> (velká zauzlina v chrupavčitém pouzdře). Smysly: <b>komorové oko</b> podobné lidskému.<br>RS: gonochoristé, pohlavní dimorfismus, vnitřní oplození, přímý vývoj. Sameček má <b>hektokotylové rameno</b>, kterým předá <b>spermatofory</b> (schránky se spermiemi) samici.</p>
+   <table class="tbl"><tr><th>Zástupce</th><th>Poznávací znak</th></tr>
+    <tr><td>loděnka hlubinná</td><td>má schránku, živoucí zkamenělina, Tichý oceán</td></tr>
+    <tr><td>sépie obecná</td><td>8 krátkých ramen + 2 dlouhá chapadla, lem, sépiová kost</td></tr>
+    <tr><td>chobotnice pobřežní</td><td>8 ramen</td></tr><tr><td>argonaut</td><td>8 ramen, samice má tenkou skořápku</td></tr>
+    <tr><td>krakatice</td><td>10 ramen, největší (udává se až 20 m)</td></tr><tr><td>oliheň</td><td>10 ramen, žije v hejnech</td></tr>
+    <tr><td>amoniti</td><td>vyhynulí, se schránkou, druhohory</td></tr></table></div>
+  <button class="primary" id="go">Začít test</button>`;
+  bk.onclick=intro; go.onclick=()=>start(); window.scrollTo(0,0);
+}
+
+/* ---------- test ---------- */
+const TOTAL=Object.values(SEC).reduce((s,x)=>s+x.take,0);
+let test,idx,score,mistakes,chosen,answered,retry=false;
+function start(list){
+  retry=!!list;
+  test=list||Object.values(SEC).flatMap(s=>shuffle(s.b).slice(0,s.take).map(b=>({...build(b),sec:s.n})));
+  if(!list) test=shuffle(test);
+  idx=0;score=0;mistakes=[];renderQ(); if(!list)window.TestLog&&TestLog.start(); 
+}
+function intro(){
+  app.innerHTML=`<h1>Měkkýši</h1><p class="sub">Test z biologie</p>
+  <div class="card">${snailSvg(false)}<div><ul class="rules">
+   <li>${TOTAL} náhodných otázek, každý test je jiný.</li>
+   <li>Stavba měkkýšů, soustavy, plži, mlži, hlavonožci a jejich zástupci.</li>
+   <li>Když je správných odpovědí víc, je to napsané. Označ všechny a potvrď.</li>
+   <li>Na konci skóre, vysvětlení a opakování chyb.</li></ul></div></div>
+  <button class="ghost" id="sum">Nejdřív projít přehled učiva</button>
+  <button class="primary" id="go">Začít test</button>`;
+  sum.onclick=summary; go.onclick=()=>start(); window.scrollTo(0,0);
+}
+function renderQ(){
+  const t=test[idx],N=test.length;answered=false;chosen=new Set();
+  const two=!t.multi&&t.opts.length===4&&t.opts.every(o=>o.replace(/<[^>]+>/g,"").length<=14);
+  app.innerHTML=`<div class="top"><span>${retry?"Oprava chyb: ":""}Otázka ${idx+1} / ${N}</span><span class="score">${score} b.</span></div>
+  <div class="bar"><span style="width:${idx/N*100}%"></span></div>
+  <div class="card"><p class="q">${t.q}</p><p class="hint">${t.multi?"Více správných odpovědí. Označ všechny správné.":"Vyber jednu odpověď."}</p>${t.svg}
+  <div class="opts ${two?"two":""}">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+  <div id="fb"></div>${t.multi?`<button class="primary" id="confirm" disabled>Potvrdit odpověď</button>`:""}</div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+  if(t.multi) document.getElementById("confirm").onclick=evaluate;
+  window.scrollTo(0,0);
+}
+function choose(i,btn){
+  if(answered) return; const t=test[idx];
+  if(t.multi){chosen.has(i)?chosen.delete(i):chosen.add(i);btn.classList.toggle("sel");document.getElementById("confirm").disabled=!chosen.size;}
+  else{chosen=new Set([i]);evaluate();}
+}
+function evaluate(){
+  answered=true;const t=test[idx],r=new Set(t.correct);
+  const ok=r.size===chosen.size&&[...chosen].every(i=>r.has(i));
+  if(ok) score++; else mistakes.push({t,chosen:[...chosen]});
+  app.querySelectorAll(".opt").forEach((b,i)=>{b.classList.remove("sel");if(r.has(i))b.classList.add("ok");else if(chosen.has(i))b.classList.add("bad");b.disabled=true;});
+  app.querySelector(".score").textContent=`${score} b.`;
+  fb.innerHTML=`<p class="feedback ${ok?"ok":"bad"}">${ok?pick(["Správně!","Výborně!","Přesně tak!"]):"Tohle není správně."}</p><p style="margin:2px 0 0">${t.expl}</p>`;
+  const c=document.getElementById("confirm"); if(c) c.remove();
+  const n=document.createElement("button");n.className="primary";n.textContent=idx+1<test.length?"Další otázka":"Zobrazit výsledek";
+  n.onclick=()=>{idx++;idx<test.length?renderQ():results();};fb.after(n);n.focus({preventScroll:true});
+}
+function results(){
+  const N=test.length,p=score/N;
+  if(!retry)window.TestLog&&TestLog.finish({score,total:N,wrong:mistakes.map(m=>({n:test.indexOf(m.t)+1,q:m.t.q}))});
+  const g=retry?(mistakes.length?"Ještě pár chyb, zkus je znovu.":"Všechny chyby opravené!"):p>=0.9?"Výborně, jednička!":p>=0.75?"Chvalitebně, dvojka.":p>=0.5?"Dobře, trojka. Projdi si chyby.":p>=0.3?"Dostatečně, čtyřka. Zopakuj přehled učiva.":"Nedostatečně. Projdi přehled učiva a zkus to znovu.";
+  app.innerHTML=`<h1>${retry?"Oprava chyb":"Výsledek"}</h1><span class="big">${score} / ${N}</span><p class="grade">${g}</p>
+  ${mistakes.length?`<p class="q">Chyby a vysvětlení</p>`+mistakes.map(m=>`<div class="mistake"><p style="color:var(--muted);font-size:14px;font-weight:700">${m.t.sec}</p><p style="font-weight:800">${m.t.q}</p>${m.t.svg}
+   <p class="you">Tvoje odpověď: ${m.chosen.map(i=>m.t.opts[i]).join(", ")}</p><p class="right">Správně: ${m.t.correct.map(i=>m.t.opts[i]).join(", ")}</p><p>${m.t.expl}</p></div>`).join("")
+   +`<button class="primary" id="redo">Procvičit jen chyby (${mistakes.length})</button>`:`<p class="grade" style="color:var(--green)">Bez jediné chyby!</p>`}
+  <button class="ghost" id="again">Nový test</button><button class="ghost" id="sum">Přehled učiva</button>`;
+  const rd=document.getElementById("redo");
+  if(rd) rd.onclick=()=>{const opts=mistakes.map(m=>{const o=m.t.opts.map((x,i)=>({x,c:m.t.correct.includes(i)}));const s=shuffle(o);return {...m.t,opts:s.map(y=>y.x),correct:s.map((y,i)=>y.c?i:-1).filter(i=>i>=0)};});start(opts);};
+  again.onclick=()=>start(); sum.onclick=summary; window.scrollTo(0,0);
+}
+intro();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atom a chemická vazba</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Test z chemie na stavbu atomu, chemickou vazbu, elektronegativitu, ionty a periodickou soustavu prvků. Obsahuje přehled učiva s tabulkami a test na 30 náhodných otázek s obrázky atomů, vysvětlením chyb a opakováním chybných otázek. Vypadá jako školní sešit na linkovaném papíře.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm school workbook, encouraging
+   IDEA: a lined chemistry notebook with Bohr models drawn in ink
+   PICTURE: an atom model drawn per question, electron shells and nucleus
+   COLOUR and TYPE: paper white, deep teal ink, orange accent; Caveat titles, Nunito text
+   LAYOUT: one column, 560px, big tap targets */
+:root{color-scheme:light;--paper:#F5FAF9;--line:#D2E6E2;--ink:#0F5E57;--text:#18282A;--muted:#566A6C;--accent:#C2410C;--red:#C8202A;--green:#1F7A45;--green-bg:#E3F5EA;--red-bg:#FDE7E8;--btn:#fff;--btn-border:#B5D3CE;--sel:#D7EEEA;--card:#fff;--nuc:#F59F00;--el:#1C7ED6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#10191A;--line:#1F2E30;--ink:#7FD9CC;--text:#E6EFEE;--muted:#97A9AA;--accent:#FF8A50;--red:#FF7A80;--green:#5BD48E;--green-bg:#16352A;--red-bg:#3E1C22;--btn:#182426;--btn-border:#2C4245;--sel:#1F3A37;--card:#152022;--nuc:#FFB940;--el:#74C0FC}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#10191A;--line:#1F2E30;--ink:#7FD9CC;--text:#E6EFEE;--muted:#97A9AA;--accent:#FF8A50;--red:#FF7A80;--green:#5BD48E;--green-bg:#16352A;--red-bg:#3E1C22;--btn:#182426;--btn-border:#2C4245;--sel:#1F3A37;--card:#152022;--nuc:#FFB940;--el:#74C0FC}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);color:var(--text);
+ font:17px/1.45 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;color:var(--accent);font-size:46px;line-height:1;margin:8px 0 4px;transform:rotate(-1.5deg);transform-origin:left}
+h2{font-family:"Caveat",cursive;font-size:34px;color:var(--accent);margin:18px 0 6px;line-height:1}
+h3{font-size:19px;color:var(--ink);margin:14px 0 4px}
+.sub{color:var(--ink);margin:0 0 18px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
+.primary{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:800;font-size:19px;margin-top:14px;min-height:54px}
+.primary:disabled{opacity:.35;cursor:default}
+.ghost{display:block;width:100%;padding:14px;border:2px solid var(--ink);border-radius:14px;background:transparent;color:var(--ink);font-weight:800;font-size:18px;margin-top:10px;min-height:52px}
+.back{background:none;border:0;color:var(--ink);font-weight:800;padding:8px 0;min-height:44px}
+.rules{padding-left:18px;margin:0} .rules li{margin:4px 0}
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.hero svg{width:150px;height:150px}
+@media(max-width:420px){.hero{grid-template-columns:1fr;justify-items:center}}
+</style>
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-weight:700;font-size:15px}
+.score{font-family:"Caveat",cursive;font-size:28px;color:var(--green)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .3s}
+.q{font-size:20px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+.fig{display:block;margin:4px auto 12px;width:190px;height:190px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt{text-align:left;padding:13px 14px;border:2px solid var(--btn-border);border-radius:12px;background:var(--btn);font-weight:700;min-height:52px}
+.opt.sel{background:var(--sel);border-color:var(--ink)}
+.opt.ok{background:var(--green-bg);border-color:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.ok::after{content:" ✓";color:var(--green)} .opt.bad::after{content:" ✗";color:var(--red)}
+.feedback{font-family:"Caveat",cursive;font-size:30px;margin:12px 0 0}
+.feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)}
+.big{font-family:"Caveat",cursive;font-size:84px;line-height:1;color:var(--accent);margin:10px 0 0;display:inline-block;transform:rotate(-3deg)}
+.grade{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink)}
+.en{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0}
+.en div{background:var(--paper);border-radius:8px;text-align:center;padding:4px 0;font-weight:800;font-size:14px}
+.en small{display:block;font-weight:700;color:var(--muted)}
+.note{border-left:4px solid var(--accent);padding:6px 10px;margin:8px 0;background:var(--paper);border-radius:0 10px 10px 0}
+.mistake{border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 12px}
+.mistake p{margin:2px 0}
+.you{color:var(--red)} .right{color:var(--green);font-weight:800}
+svg .sh{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+svg .sh.v{stroke:var(--accent);stroke-width:2;stroke-dasharray:none}
+svg .nu{fill:var(--nuc)} svg .nt{fill:#2b1d00;font:800 15px Nunito,sans-serif;text-anchor:middle;dominant-baseline:central}
+svg .e{fill:var(--el)}
+</style>
+<nav style="max-width:560px;margin:0 auto;padding:14px 16px 0"><a href="../../../mety/" style="color:var(--ink);font-weight:700;text-decoration:none">← Mety: všechny testy</a></nav>
+<main id="app"><h1>Atom a chemická vazba</h1><p class="sub">Načítám…</p></main>
+<script src="../../../assets/config.js"></script>
+<script src="../../../assets/log.js" data-child="mety" data-subject="Chemie" data-test="Atom a chemická vazba"></script>
+
+<script>
+{
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const app=document.getElementById("app");
+const dec=x=>x.toFixed(1).replace(".",",");
+
+/* ---------- prvky (Z ≤ 18) ---------- */
+const EL={1:["H","vodík"],2:["He","helium"],3:["Li","lithium"],4:["Be","beryllium"],5:["B","bor"],6:["C","uhlík"],7:["N","dusík"],8:["O","kyslík"],9:["F","fluor"],10:["Ne","neon"],
+ 11:["Na","sodík"],12:["Mg","hořčík"],13:["Al","hliník"],14:["Si","křemík"],15:["P","fosfor"],16:["S","síra"],17:["Cl","chlor"],18:["Ar","argon"]};
+const shells=Z=>{const s=[];let r=Z;for(const c of [2,8,8]){if(r<=0)break;s.push(Math.min(c,r));r-=c;}return s;};
+function atomSvg(Z,label=false){
+  const s=shells(Z),R=[34,58,82];
+  let o=`<svg class="fig" viewBox="0 0 200 200" role="img" aria-label="model atomu se ${Z} elektrony">`;
+  s.forEach((n,i)=>{o+=`<circle cx="100" cy="100" r="${R[i]}" class="sh ${i===s.length-1?"v":""}"/>`;
+    for(let k=0;k<n;k++){const a=(k/n)*2*Math.PI+(i*0.4)-Math.PI/2;o+=`<circle cx="${100+R[i]*Math.cos(a)}" cy="${100+R[i]*Math.sin(a)}" r="5.5" class="e"/>`;}});
+  o+=`<circle cx="100" cy="100" r="17" class="nu"/><text x="100" y="100" class="nt">${label?EL[Z][0]:Z+"+"}</text></svg>`;
+  return o;
+}
+const valE=Z=>shells(Z)[shells(Z).length-1];
+
+/* ---------- elektronegativita (Paulingova stupnice, zaokrouhleno) ---------- */
+const X={H:2.2,Li:1.0,C:2.5,N:3.0,O:3.5,F:4.0,Na:0.9,Mg:1.2,S:2.5,Cl:3.0,K:0.8,Ca:1.0,Br:2.8,Cs:0.7};
+const PAIRS=[["H","Cl","HCl"],["O","H","H<sub>2</sub>O"],["N","H","NH<sub>3</sub>"],["Na","Cl","NaCl"],["K","Cl","KCl"],["Mg","O","MgO"],["Na","F","NaF"],["Li","F","LiF"],["Ca","O","CaO"],
+ ["C","O","CO"],["C","Cl","CCl<sub>4</sub>"],["H","Br","HBr"],["K","Br","KBr"],["Cl","Cl","Cl<sub>2</sub>"],["H","H","H<sub>2</sub>"],["O","O","O<sub>2</sub>"],["N","N","N<sub>2</sub>"],["Br","Br","Br<sub>2</sub>"],["C","H","CH<sub>4</sub>"],["C","S","CS<sub>2</sub>"]];
+const kind=d=>d<=0.4?"nepolární kovalentní":d<=1.7?"polární kovalentní":"iontová";
+
+/* ---------- banka otázek ---------- */
+const S=(q,c,w,e,svg="")=>({q,c,w,e,svg});
+const M=(q,right,wrong,e)=>({m:true,q,right,wrong,e});
+const SEC={
+ atom:{n:"Stavba atomu",take:6,b:[
+  S("Co je atom?","základní stavební částice hmoty",["nejmenší částice vody","částice s kladným nábojem v jádře","směs několika prvků"],"Atom je základní stavební částice hmoty (látek)."),
+  S("Z jakých dvou částí se atom skládá?","z jádra a elektronového obalu",["z protonů a molekul","z obalu a valenčního páru","z kationtu a aniontu"],"Atom = jádro (uprostřed) + elektronový obal kolem."),
+  M("Které částice najdeme v jádře atomu?",["protony","neutrony"],["elektrony","ionty","molekuly"],"V jádře jsou protony a neutrony (dohromady nukleony). Elektrony jsou v obalu."),
+  S("Jaký náboj má elektron?","záporný (−)",["kladný (+)","žádný (0)","někdy kladný, někdy záporný"],"Elektron má záporný náboj."),
+  S("Jaký náboj má proton?","kladný (+)",["záporný (−)","žádný (0)","dvojnásobný záporný"],"Proton má kladný náboj."),
+  S("Jaký náboj má neutron?","žádný, je neutrální",["kladný","záporný","stejný jako elektron"],"Neutron nemá náboj (neutrální)."),
+  S("Kde se v atomu nacházejí elektrony?","v elektronovém obalu",["v jádře","mezi protony a neutrony","jen ve valenčním jádře"],"Elektrony obíhají v elektronovém obalu, ve vrstvách (slupkách)."),
+  S("Jak se společně nazývají protony a neutrony?","nukleony",["elektrony","ionty","valenční částice"],"Částice v jádře (protony + neutrony) = nukleony."),
+  S("Co udává protonové číslo Z?","počet protonů v jádře",["počet neutronů","počet vrstev","počet molekul"],"Protonové číslo Z = počet protonů. V neutrálním atomu je stejný i počet elektronů."),
+  S("Proč je atom navenek elektricky neutrální?","má stejně protonů jako elektronů",["nemá žádné elektrony","neutrony ruší náboj protonů","elektrony jsou v jádře"],"Kladných protonů je stejně jako záporných elektronů, náboje se vyruší."),
+  S("Co udává nukleonové číslo A?","počet protonů + neutronů",["počet elektronů","počet valenčních elektronů","počet vrstev"],"Nukleonové číslo A = protony + neutrony. Neutrony spočítáme jako A − Z."),
+  S("Jak velký je přibližně atom?","asi 10<sup>−10</sup> m",["asi 1 mm","asi 1 cm","asi 10<sup>10</sup> m"],"Atom má velikost řádově 10<sup>−10</sup> m (desetimiliardtina metru)."),
+  S("Co je valenční vrstva?","poslední (vnější) vrstva elektronového obalu",["vrstva nejblíž jádru","jádro atomu","vrstva neutronů"],"Valenční vrstva je nejvzdálenější vrstva od jádra. Její elektrony tvoří vazby."),
+  S("Kolik elektronů se vejde do první (nejbližší) vrstvy?","2",["8","1","18"],"První vrstva pojme 2 elektrony, druhá 8."),
+  ()=>{const Z=pick([3,5,6,7,8,9,11,12,13,14,15,16,17]);return S(`Kolik elektronů má neutrální atom s protonovým číslem Z = ${Z}?`,String(Z),[String(Z+1),String(Z*2),String(Math.max(1,Z-2))],`V neutrálním atomu je elektronů stejně jako protonů: ${Z} (${EL[Z][1]}).`);},
+  ()=>{const t=pick([[11,23],[6,12],[8,16],[17,35],[12,24],[9,19],[13,27],[7,14]]);const n=t[1]-t[0];return S(`Atom prvku ${EL[t[0]][1]} má Z = ${t[0]} a A = ${t[1]}. Kolik má neutronů?`,String(n),[String(t[1]),String(t[0]),String(t[1]+t[0]),String(n+1),String(n-1)],`Neutrony = A − Z = ${t[1]} − ${t[0]} = ${n}.`);},
+  ()=>{const Z=pick([3,4,5,6,7,8,9,11,12,13,14,15,16,17]);const v=valE(Z);return S("Kolik valenčních elektronů má atom na obrázku?",String(v),[String(Z),String(shells(Z).length),String(v===8?7:v+1),String(v>1?v-1:v+2),"8"],`Valenční elektrony jsou na poslední (oranžové) vrstvě: ${v}. Celkem má atom ${Z} elektronů (${shells(Z).join(" + ")}).`,atomSvg(Z));}
+ ]},
+ latky:{n:"Prvek, molekula, sloučenina",take:4,b:[
+  S("Co je chemický prvek?","látka složená z atomů se stejným protonovým číslem",["látka složená z více různých atomů","směs dvou látek","částice se záporným nábojem"],"Prvek tvoří atomy se stejným protonovým číslem, chemicky ho už nerozložíme."),
+  S("Co je molekula?","částice ze 2 a více atomů spojených chemickou vazbou",["jeden samostatný atom","jádro atomu","kladně nabitý ion"],"Molekula = 2 a více atomů spojených vazbou."),
+  S("Co je sloučenina?","látka složená z atomů dvou a více různých prvků",["látka z atomů jednoho prvku","jeden atom","směs prvků bez vazby"],"Sloučenina obsahuje atomy alespoň dvou různých prvků, např. H<sub>2</sub>O."),
+  S("Je každá molekula sloučeninou?","ne, např. O<sub>2</sub> je molekula prvku",["ano, vždy","ne, molekula je vždy jen jeden atom","ano, kromě vody"],"O<sub>2</sub>, H<sub>2</sub> nebo Cl<sub>2</sub> jsou molekuly, ale jen z jednoho prvku, takže to nejsou sloučeniny."),
+  ()=>{const t=pick([["O<sub>2</sub>",0],["H<sub>2</sub>O",1],["NaCl",1],["Fe",0],["CH<sub>4</sub>",1],["Cl<sub>2</sub>",0],["CO<sub>2</sub>",1],["N<sub>2</sub>",0],["NH<sub>3</sub>",1],["He",0]]);
+    return S(`Je ${t[0]} prvek, nebo sloučenina?`,t[1]?"sloučenina":"prvek",[t[1]?"prvek":"sloučenina","směs"],t[1]?`${t[0]} obsahuje atomy různých prvků, je to sloučenina.`:`${t[0]} obsahuje atomy jediného prvku, je to prvek.`);},
+  M("Které z těchto látek jsou sloučeniny?",["H<sub>2</sub>O","CH<sub>4</sub>","NaCl","CO<sub>2</sub>"],["O<sub>2</sub>","H<sub>2</sub>","Cl<sub>2</sub>"],"Sloučeniny mají atomy různých prvků. O<sub>2</sub>, H<sub>2</sub>, Cl<sub>2</sub> jsou molekuly prvků."),
+  S("Z kolika atomů se skládá molekula CH<sub>4</sub>?","5",["4","2","1"],"1 atom uhlíku + 4 atomy vodíku = 5 atomů.")
+ ]},
+ vazba:{n:"Chemická vazba a vaznost",take:5,b:[
+  S("Jak vzniká kovalentní chemická vazba?","sdílením elektronového páru mezi atomy",["spojením dvou jader","sdílením protonů","odtržením neutronu"],"Kovalentní vazba = atomy sdílejí elektronový pár (vazebný pár)."),
+  S("Díky kterým elektronům se atomy slučují do molekul?","nespárovaným elektronům ve valenční vrstvě",["elektronům v první vrstvě","spárovaným elektronům v jádře","všem elektronům najednou"],"Vazby tvoří nespárované (volné) elektrony ve valenční vrstvě."),
+  S("Kolik elektronů tvoří elektronový pár?","2",["1","4","8"],"Elektronový pár = 2 elektrony."),
+  S("Proč jsou vzácné plyny (např. neon) téměř nereaktivní?","mají ve valenční vrstvě všechny elektrony spárované",["nemají žádné elektrony","mají velké jádro","mají jen neutrony"],"Zaplněná valenční vrstva = všechny elektrony spárované = stabilita = nereaktivita."),
+  M("Které prvky patří mezi vzácné plyny?",["helium","neon","argon"],["kyslík","chlor","sodík"],"Vzácné plyny (18. skupina): He, Ne, Ar, Kr, Xe, Rn."),
+  S("Jak jsou rozmístěny elektrony neonu (Z = 10)?","2 + 8",["10 v jedné vrstvě","8 + 2","2 + 4 + 4"],"Neon: 2 elektrony v první vrstvě, 8 ve druhé (valenční). Je zaplněná, proto je neon stabilní.",atomSvg(10,true)),
+  S("Co je vaznost?","počet vazeb, které atom prvku může vytvořit",["počet protonů v jádře","počet atomů v molekule","rozdíl elektronegativit"],"Vaznost = kolik vazeb atom vytvoří. Určíme ji podle počtu nespárovaných valenčních elektronů."),
+  ()=>{const t=pick([["H","vodík",1],["O","kyslík",2],["N","dusík",3],["C","uhlík",4],["Cl","chlor",1],["F","fluor",1]]);
+    return S(`Jakou vaznost má ${t[1]} (${t[0]})?`,String(t[2]),["1","2","3","4"].filter(x=>x!==String(t[2])),`${t[1]} vytváří ${t[2]} ${t[2]===1?"vazbu":t[2]<5?"vazby":"vazeb"}, je ${["","jednovazný","dvojvazný","trojvazný","čtyřvazný"][t[2]]}. Např. H<sub>2</sub>O (O dvojvazný), NH<sub>3</sub> (N trojvazný), CH<sub>4</sub> (C čtyřvazný).`);},
+  S("Jaká vazba je v molekule N<sub>2</sub>?","trojná",["jednoduchá","dvojná","iontová"],"Dusík je trojvazný: N≡N je trojná vazba."),
+  S("Jaká vazba je v molekule O<sub>2</sub>?","dvojná",["jednoduchá","trojná","iontová"],"Kyslík je dvojvazný: O=O je dvojná vazba."),
+  S("Jaká vazba je v molekule H<sub>2</sub>?","jednoduchá",["dvojná","trojná","iontová"],"Vodík je jednovazný: H−H je jednoduchá vazba.")
+ ]},
+ typy:{n:"Elektronegativita a typy vazeb",take:8,b:[
+  S("Co je elektronegativita (X)?","schopnost atomu přitahovat vazebné elektrony",["počet elektronů v obalu","hmotnost atomu","náboj jádra"],"Elektronegativita = jak silně atom přitahuje elektrony vazby."),
+  S("Který prvek má nejvyšší elektronegativitu?","fluor",["cesium","vodík","helium"],"Nejvyšší elektronegativitu má fluor (4,0)."),
+  S("Který prvek má (téměř) nejnižší elektronegativitu?","cesium",["fluor","kyslík","chlor"],"Nejnižší elektronegativitu má cesium (0,7), stejně nízkou i francium."),
+  S("Jak určíme typ vazby?","podle rozdílu elektronegativit ΔX vázaných atomů",["podle počtu neutronů","podle barvy látky","podle počtu atomů v molekule"],"Typ vazby určuje rozdíl elektronegativit ΔX = větší X − menší X."),
+  S("Jaký je rozdíl elektronegativit u nepolární vazby?","do 0,4",["0,4 až 1,7","více než 1,7","přesně 2"],"Nepolární kovalentní vazba: ΔX do 0,4."),
+  S("Jaký je rozdíl elektronegativit u polární vazby?","0,4 až 1,7",["do 0,4","více než 1,7","vždy 0"],"Polární kovalentní vazba: ΔX od 0,4 do 1,7."),
+  S("Jaký je rozdíl elektronegativit u iontové vazby?","více než 1,7",["do 0,4","0,4 až 1,7","méně než 0"],"Iontová vazba: ΔX větší než 1,7."),
+  S("Co platí pro nepolární vazbu?","oba atomy přitahují vazebné elektrony stejně, pár je uprostřed",["jeden atom si elektron úplně vezme","vznikají ionty","vazebný pár je u jádra s menší X"],"U nepolární vazby jsou elektrony přitahovány z obou stran stejnou silou."),
+  M("Ve kterých molekulách je nepolární vazba?",["O<sub>2</sub>","Cl<sub>2</sub>","H<sub>2</sub>","CH<sub>4</sub>"],["HCl","H<sub>2</sub>O","NaCl"],"O<sub>2</sub>, Cl<sub>2</sub>, H<sub>2</sub> (stejné atomy, ΔX = 0) a CH<sub>4</sub> (ΔX ≈ 0,3) jsou nepolární."),
+  S("V čem se rozpouštějí nepolární látky?","v nepolárních rozpouštědlech, např. v benzínu",["jen ve vodě","v ničem","v roztoku soli"],"Podobné se rozpouští v podobném: nepolární látky v nepolárních rozpouštědlech (benzín)."),
+  S("V molekule HCl je chlor elektronegativnější. Jaký částečný náboj má?","částečný záporný δ−",["částečný kladný δ+","celý záporný náboj −1","žádný"],"Chlor přitahuje vazebný pár víc, je u něj δ− (částečný záporný). Vodík má δ+."),
+  S("Co znamená značka δ+ (delta plus)?","částečný kladný náboj",["celý kladný náboj","jeden proton navíc","neutrální atom"],"δ = částečný náboj u polární vazby. δ+ částečně kladný, δ− částečně záporný."),
+  S("V čem se rozpouštějí polární látky?","v polárních rozpouštědlech, např. ve vodě",["jen v benzínu","v oleji","nerozpouštějí se"],"Voda je polární rozpouštědlo, rozpouští polární a iontové látky."),
+  S("Proč se olej nerozpustí ve vodě?","olej je nepolární, voda polární",["olej je iontový","voda je nepolární","olej je těžší než voda"],"Nepolární olej se nerozpouští v polární vodě (podobné rozpouští podobné)."),
+  ()=>{const p=pick(PAIRS);const d=Math.round(Math.abs(X[p[0]]-X[p[1]])*10)/10;const k=kind(d);
+    return S(`Elektronegativita: ${p[0]} = ${dec(X[p[0]])}, ${p[1]} = ${dec(X[p[1]])}. Jaká vazba je v ${p[2]}?`,k,["nepolární kovalentní","polární kovalentní","iontová"].filter(x=>x!==k),`ΔX = ${dec(Math.max(X[p[0]],X[p[1]]))} − ${dec(Math.min(X[p[0]],X[p[1]]))} = ${dec(d)}. ${d<=0.4?"Do 0,4 = nepolární.":d<=1.7?"Od 0,4 do 1,7 = polární.":"Víc než 1,7 = iontová."}`);},
+  ()=>{const p=pick(PAIRS.filter(x=>x[0]!==x[1]));const d=Math.round(Math.abs(X[p[0]]-X[p[1]])*10)/10;
+    const w=[...new Set([Math.round((X[p[0]]+X[p[1]])*10)/10,Math.round((d+0.5)*10)/10,Math.round(Math.abs(d-0.3)*10)/10,Math.round((d+1)*10)/10])].filter(x=>x!==d).slice(0,3).map(dec);
+    return S(`Elektronegativita: ${p[0]} = ${dec(X[p[0]])}, ${p[1]} = ${dec(X[p[1]])}. Jaký je rozdíl ΔX?`,dec(d),w,`ΔX = větší − menší = ${dec(Math.max(X[p[0]],X[p[1]]))} − ${dec(Math.min(X[p[0]],X[p[1]]))} = ${dec(d)}.`);}
+ ]},
+ ionty:{n:"Iontová vazba a ionty",take:3,b:[
+  S("Co se děje u iontové vazby?","atom s vyšší elektronegativitou si elektron(y) přivlastní",["atomy sdílejí elektrony stejně","elektrony přejdou do jádra","vzniknou nové protony"],"Při ΔX > 1,7 si elektronegativnější atom elektron vezme úplně, vzniknou ionty."),
+  S("Co je kation?","kladně nabitý ion",["záporně nabitý ion","neutrální atom","částice v jádře"],"Kation (+) vznikne, když atom elektron ztratí, např. Na<sup>+</sup>."),
+  S("Co je anion?","záporně nabitý ion",["kladně nabitý ion","molekula vody","neutron"],"Anion (−) vznikne, když atom elektron přijme, např. Cl<sup>−</sup>."),
+  S("Co vznikne, když atom sodíku odevzdá 1 elektron?","kation Na<sup>+</sup>",["anion Na<sup>−</sup>","molekula Na<sub>2</sub>","atom chloru"],"Na → Na<sup>+</sup> + e<sup>−</sup>. Ztráta elektronu = kladný náboj."),
+  S("Co vznikne, když atom chloru přijme 1 elektron?","anion Cl<sup>−</sup>",["kation Cl<sup>+</sup>","molekula Cl<sub>2</sub>","atom sodíku"],"Cl + e<sup>−</sup> → Cl<sup>−</sup>. Přijetí elektronu = záporný náboj."),
+  S("Jaký ion vznikne z atomu hořčíku Mg, když odevzdá 2 elektrony?","Mg<sup>2+</sup>",["Mg<sup>2−</sup>","Mg<sup>+</sup>","Mg<sub>2</sub>"],"Mg → Mg<sup>2+</sup> + 2e<sup>−</sup>."),
+  S("Jaký ion vznikne z atomu kyslíku O, když přijme 2 elektrony?","O<sup>2−</sup>",["O<sup>2+</sup>","O<sub>2</sub>","O<sup>−</sup>"],"O + 2e<sup>−</sup> → O<sup>2−</sup>. Spolu s Mg<sup>2+</sup> tvoří MgO."),
+  S("Kolik elektronů má kation Na<sup>+</sup> (sodík má Z = 11)?","10",["11","12","1"],"Sodík má 11 elektronů, jeden odevzdal: 11 − 1 = 10."),
+  S("Kolik elektronů má anion Cl<sup>−</sup> (chlor má Z = 17)?","18",["17","16","7"],"Chlor má 17 elektronů, jeden přijal: 17 + 1 = 18."),
+  S("Jak jsou uspořádány iontové sloučeniny, např. NaCl?","v krystalové mřížce z kationtů a aniontů",["v samostatných molekulách NaCl","jako plyn","jako volné atomy"],"Iontové sloučeniny netvoří molekuly, ale krystaly (mřížku). Drží je přitahování kationtů a aniontů."),
+  M("Co platí pro iontové sloučeniny (např. kuchyňskou sůl)?",["jsou rozpustné ve vodě","jsou pevné, tvoří krystaly","mají vysokou teplotu tání"],["tvoří samostatné molekuly","rozpouštějí se v benzínu","vazebný pár je uprostřed"],"Iontové sloučeniny: krystaly, vysoká teplota tání, rozpustné ve vodě, roztok vede elektrický proud.")
+ ]},
+ psp:{n:"Periodická soustava prvků",take:4,b:[
+  S("Podle čeho jsou prvky řazeny v dnešní periodické soustavě (PSP)?","podle protonového čísla",["podle hmotnosti","podle abecedy","podle barvy"],"Dnešní PSP řadí prvky podle protonového čísla Z."),
+  S("Podle čeho řadil prvky Dmitrij Mendělejev?","podle atomové hmotnosti",["podle protonového čísla","podle elektronegativity","podle data objevu"],"Mendělejev (1869) řadil prvky podle atomové hmotnosti a vlastností."),
+  S("Kolik period (řádků) má periodická soustava?","7",["18","8","10"],"PSP má 7 period (řádků) a 18 skupin (sloupců)."),
+  S("Kolik skupin (sloupců) má periodická soustava?","18",["7","8","12"],"PSP má 18 skupin (sloupců)."),
+  S("Co udává číslo periody?","počet elektronových vrstev atomu",["počet valenčních elektronů","počet neutronů","elektronegativitu"],"Prvky ve 3. periodě mají 3 elektronové vrstvy."),
+  S("Co mají společného prvky ve stejné skupině?","stejný počet valenčních elektronů, a proto podobné vlastnosti",["stejnou hmotnost","stejný počet vrstev","stejné protonové číslo"],"Stejná skupina = stejně valenčních elektronů = podobné vlastnosti (např. Li, Na, K)."),
+  S("Co říká periodický zákon?","vlastnosti prvků se pravidelně opakují v závislosti na protonovém čísle",["všechny prvky mají stejné vlastnosti","prvky s větší hmotností jsou vždy kovy","každý prvek má 8 elektronů"],"Periodický zákon: vlastnosti prvků se periodicky (pravidelně) mění podle protonového čísla."),
+  S("Která dvojice prvků bude mít podobné vlastnosti?","sodík a draslík",["sodík a chlor","kyslík a neon","vodík a helium"],"Na i K jsou v 1. skupině (alkalické kovy), mají 1 valenční elektron."),
+  S("Jak se nazývá 17. skupina (F, Cl, Br, I)?","halogeny",["vzácné plyny","alkalické kovy","kovy alkalických zemin"],"17. skupina = halogeny, mají 7 valenčních elektronů."),
+  S("Jak se nazývá 1. skupina (Li, Na, K) bez vodíku?","alkalické kovy",["halogeny","vzácné plyny","přechodné kovy"],"1. skupina = alkalické kovy, mají 1 valenční elektron."),
+  ()=>{const Z=pick([1,2,3,6,8,10,11,12,13,16,17,18]);const p=shells(Z).length;return S("Ve které periodě je prvek na obrázku?",`v ${p}. periodě`,["v 1. periodě","v 2. periodě","v 3. periodě","v 4. periodě"].filter(x=>x!==`v ${p}. periodě`),`Atom má ${p} ${p===1?"vrstvu":"vrstvy"} elektronů, proto je v ${p}. periodě. Je to ${EL[Z][1]} (${EL[Z][0]}).`,atomSvg(Z));}
+ ]}
+};
+
+function build(item){
+  const b=typeof item==="function"?item():item;
+  if(b.m){const opts=shuffle([...b.right,...b.wrong]);return {q:b.q,opts,correct:b.right.map(r=>opts.indexOf(r)),multi:true,expl:b.e,svg:""};}
+  const opts=shuffle([b.c,...shuffle([...new Set(b.w)].filter(x=>x!==b.c)).slice(0,3)]);return {q:b.q,opts,correct:[opts.indexOf(b.c)],multi:false,expl:b.e,svg:b.svg||""};
+}
+
+/* ---------- přehled učiva ---------- */
+const ENROW=["H","Li","C","N","O","F","Na","Mg","S","Cl","K","Ca","Br","Cs"];
+function summary(){
+  app.innerHTML=`<button class="back" id="bk">← Zpět</button><h1>Přehled učiva</h1><p class="sub">Opravený a doplněný zápis</p>
+  <div class="card"><h2>Atom</h2>
+   <div class="hero">${atomSvg(11,true)}<div><p style="margin:0">Atom sodíku: 11 protonů v jádře, 11 elektronů ve vrstvách <b>2 + 8 + 1</b>. Oranžová vrstva je <b>valenční</b>.</p></div></div>
+   <table class="tbl"><tr><th>Částice</th><th>Náboj</th><th>Kde je</th></tr><tr><td>proton p<sup>+</sup></td><td>kladný +</td><td>jádro</td></tr><tr><td>neutron n<sup>0</sup></td><td>žádný 0</td><td>jádro</td></tr><tr><td>elektron e<sup>−</sup></td><td>záporný −</td><td>obal</td></tr></table>
+   <p>Atom je základní stavební částice hmoty, velký asi 10<sup>−10</sup> m. Protony a neutrony = <b>nukleony</b>.<br><b>Protonové číslo Z</b> = počet protonů = počet elektronů v neutrálním atomu. <b>Nukleonové číslo A</b> = protony + neutrony, neutrony = A − Z.<br>Vrstvy: první pojme 2 elektrony, druhá 8, třetí (u prvků do Z = 18) 8. <b>Valenční vrstva</b> = poslední vrstva, její elektrony tvoří vazby.</p>
+   <h3>Prvek, molekula, sloučenina</h3>
+   <p><b>Prvek</b> = látka z atomů se stejným protonovým číslem (O, Fe, Na). <b>Molekula</b> = 2 a více atomů spojených vazbou (O<sub>2</sub>, H<sub>2</sub>O). <b>Sloučenina</b> = látka z atomů alespoň 2 různých prvků (H<sub>2</sub>O, NaCl). O<sub>2</sub> je molekula, ale ne sloučenina.</p></div>
+  <div class="card"><h2>Chemická vazba</h2>
+   <p>Atomy se spojují pomocí <b>nespárovaných elektronů ve valenční vrstvě</b>. Kovalentní vazba = <b>sdílení elektronového páru</b> (2 elektrony).<br>Vzácné plyny (He, Ne, Ar…) mají všechny valenční elektrony spárované → stabilita → nereaktivita.</p>
+   <p><b>Vaznost</b> = počet vazeb, které atom vytvoří = počet nespárovaných valenčních elektronů: H 1, Cl 1, O 2, N 3, C 4.<br>Jednoduchá H−H, dvojná O=O, trojná N≡N.</p>
+   <h3>Elektronegativita X</h3>
+   <p>Schopnost atomu přitahovat vazebné elektrony. Nejvyšší <b>fluor 4,0</b>, nejnižší <b>cesium 0,7</b>. Typ vazby určuje rozdíl <b>ΔX</b> = větší X − menší X.</p>
+   <div class="en">${ENROW.map(s=>`<div>${s}<small>${dec(X[s])}</small></div>`).join("")}</div>
+   <table class="tbl"><tr><th>Vazba</th><th>ΔX</th><th>Co se děje</th><th>Příklad</th></tr>
+    <tr><td>nepolární</td><td>do 0,4</td><td>pár uprostřed, oba atomy táhnou stejně</td><td>O<sub>2</sub>, Cl<sub>2</sub>, H<sub>2</sub>, CH<sub>4</sub></td></tr>
+    <tr><td>polární</td><td>0,4 až 1,7</td><td>pár posunutý k atomu s větší X, vznikají částečné náboje δ+ a δ−</td><td>HCl, H<sub>2</sub>O, NH<sub>3</sub></td></tr>
+    <tr><td>iontová</td><td>nad 1,7</td><td>silnější atom si elektron vezme, vzniknou ionty</td><td>NaCl, MgO, KCl</td></tr></table>
+   <div class="note">Rozpustnost: <b>podobné rozpouští podobné</b>. Nepolární látky (olej) v nepolárních rozpouštědlech (benzín), polární a iontové látky ve vodě.</div>
+   <h3>Ionty</h3>
+   <p><b>Kation</b> = kladný ion (atom elektron ztratil): Na → Na<sup>+</sup> + e<sup>−</sup>, Mg → Mg<sup>2+</sup> + 2e<sup>−</sup>.<br><b>Anion</b> = záporný ion (atom elektron přijal): Cl + e<sup>−</sup> → Cl<sup>−</sup>, O + 2e<sup>−</sup> → O<sup>2−</sup>.<br>Iontové sloučeniny netvoří molekuly, ale <b>krystalovou mřížku</b> (NaCl), drží je přitahování kationtů a aniontů. Jsou pevné, mají vysokou teplotu tání, rozpouštějí se ve vodě a jejich roztok vede proud.</p></div>
+  <div class="card"><h2>Periodická soustava prvků</h2>
+   <p>Dnes jsou prvky seřazeny podle <b>protonového čísla</b>. Mendělejev (1869) je řadil podle <b>atomové hmotnosti</b>.<br><b>7 period</b> (řádky): číslo periody = počet elektronových vrstev. <b>18 skupin</b> (sloupce): prvky ve skupině mají stejně valenčních elektronů, a proto podobné vlastnosti.<br><b>Periodický zákon:</b> vlastnosti prvků se pravidelně opakují v závislosti na protonovém čísle.<br>Skupiny: 1. alkalické kovy (Li, Na, K), 17. halogeny (F, Cl, Br, I), 18. vzácné plyny (He, Ne, Ar).</p></div>
+  <button class="primary" id="go">Začít test</button>`;
+  bk.onclick=intro; go.onclick=()=>start(); window.scrollTo(0,0);
+}
+
+/* ---------- test ---------- */
+const TOTAL=Object.values(SEC).reduce((s,x)=>s+x.take,0);
+let test,idx,score,mistakes,chosen,answered,retry=false;
+function start(list){
+  retry=!!list;
+  test=list||Object.values(SEC).flatMap(s=>shuffle(s.b).slice(0,s.take).map(b=>({...build(b),sec:s.n})));
+  if(!list) test=shuffle(test);
+  idx=0;score=0;mistakes=[];renderQ(); if(!list)window.TestLog&&TestLog.start(); 
+}
+function intro(){
+  app.innerHTML=`<h1>Atom a chemická vazba</h1><p class="sub">Test z chemie</p>
+  <div class="card hero">${atomSvg(8,true)}<div><ul class="rules">
+   <li>${TOTAL} náhodných otázek, každý test je jiný.</li>
+   <li>Stavba atomu, prvky a sloučeniny, vazby, elektronegativita, ionty, PSP.</li>
+   <li>Když je správných odpovědí víc, je to napsané. Označ všechny a potvrď.</li>
+   <li>Na konci skóre, vysvětlení a opakování chyb.</li></ul></div></div>
+  <button class="ghost" id="sum">Nejdřív projít přehled učiva</button>
+  <button class="primary" id="go">Začít test</button>`;
+  sum.onclick=summary; go.onclick=()=>start(); window.scrollTo(0,0);
+}
+function renderQ(){
+  const t=test[idx],N=test.length;answered=false;chosen=new Set();
+  const two=!t.multi&&t.opts.length===4&&t.opts.every(o=>o.replace(/<[^>]+>/g,"").length<=14);
+  app.innerHTML=`<div class="top"><span>${retry?"Oprava chyb: ":""}Otázka ${idx+1} / ${N}</span><span class="score">${score} b.</span></div>
+  <div class="bar"><span style="width:${idx/N*100}%"></span></div>
+  <div class="card"><p class="q">${t.q}</p><p class="hint">${t.multi?"Více správných odpovědí. Označ všechny správné.":"Vyber jednu odpověď."}</p>${t.svg}
+  <div class="opts ${two?"two":""}">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+  <div id="fb"></div>${t.multi?`<button class="primary" id="confirm" disabled>Potvrdit odpověď</button>`:""}</div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+  if(t.multi) document.getElementById("confirm").onclick=evaluate;
+  window.scrollTo(0,0);
+}
+function choose(i,btn){
+  if(answered) return; const t=test[idx];
+  if(t.multi){chosen.has(i)?chosen.delete(i):chosen.add(i);btn.classList.toggle("sel");document.getElementById("confirm").disabled=!chosen.size;}
+  else{chosen=new Set([i]);evaluate();}
+}
+function evaluate(){
+  answered=true;const t=test[idx],r=new Set(t.correct);
+  const ok=r.size===chosen.size&&[...chosen].every(i=>r.has(i));
+  if(ok) score++; else mistakes.push({t,chosen:[...chosen]});
+  app.querySelectorAll(".opt").forEach((b,i)=>{b.classList.remove("sel");if(r.has(i))b.classList.add("ok");else if(chosen.has(i))b.classList.add("bad");b.disabled=true;});
+  app.querySelector(".score").textContent=`${score} b.`;
+  fb.innerHTML=`<p class="feedback ${ok?"ok":"bad"}">${ok?pick(["Správně!","Výborně!","Přesně tak!"]):"Tohle není správně."}</p><p style="margin:2px 0 0">${t.expl}</p>`;
+  const c=document.getElementById("confirm"); if(c) c.remove();
+  const n=document.createElement("button");n.className="primary";n.textContent=idx+1<test.length?"Další otázka":"Zobrazit výsledek";
+  n.onclick=()=>{idx++;idx<test.length?renderQ():results();};fb.after(n);n.focus({preventScroll:true});
+}
+function results(){
+  const N=test.length,p=score/N;
+  if(!retry)window.TestLog&&TestLog.finish({score,total:N,wrong:mistakes.map(m=>({n:test.indexOf(m.t)+1,q:m.t.q}))});
+  const g=retry?(mistakes.length?"Ještě pár chyb, zkus je znovu.":"Všechny chyby opravené!"):p>=0.9?"Výborně, jednička!":p>=0.75?"Chvalitebně, dvojka.":p>=0.5?"Dobře, trojka. Projdi si chyby.":p>=0.3?"Dostatečně, čtyřka. Zopakuj přehled učiva.":"Nedostatečně. Projdi přehled učiva a zkus to znovu.";
+  app.innerHTML=`<h1>${retry?"Oprava chyb":"Výsledek"}</h1><span class="big">${score} / ${N}</span><p class="grade">${g}</p>
+  ${mistakes.length?`<p class="q">Chyby a vysvětlení</p>`+mistakes.map(m=>`<div class="mistake"><p style="color:var(--muted);font-size:14px;font-weight:700">${m.t.sec}</p><p style="font-weight:800">${m.t.q}</p>${m.t.svg}
+   <p class="you">Tvoje odpověď: ${m.chosen.map(i=>m.t.opts[i]).join(", ")}</p><p class="right">Správně: ${m.t.correct.map(i=>m.t.opts[i]).join(", ")}</p><p>${m.t.expl}</p></div>`).join("")
+   +`<button class="primary" id="redo">Procvičit jen chyby (${mistakes.length})</button>`:`<p class="grade" style="color:var(--green)">Bez jediné chyby!</p>`}
+  <button class="ghost" id="again">Nový test</button><button class="ghost" id="sum">Přehled učiva</button>`;
+  const rd=document.getElementById("redo");
+  if(rd) rd.onclick=()=>{const opts=mistakes.map(m=>{const o=m.t.opts.map((x,i)=>({x,c:m.t.correct.includes(i)}));const s=shuffle(o);return {...m.t,opts:s.map(y=>y.x),correct:s.map((y,i)=>y.c?i:-1).filter(i=>i>=0)};});start(opts);};
+  again.onclick=()=>start(); sum.onclick=summary; window.scrollTo(0,0);
+}
+intro();
+}
+</script>
+</body>
+</html>

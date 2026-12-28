@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test: Česká republika a kraje</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F9FD; --line:#D3DEEF; --margin:#E5484D; --ink:#1E3A8A; --text:#1B2333;
+  --muted:#5B6578; --red:#C8202A; --green:#1F8A4C; --green-bg:#E3F5EA; --red-bg:#FDE7E8;
+  --btn:#FFFFFF; --btn-border:#B9C8E2; --sel:#DCE6F8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141B2D; --line:#24304A; --margin:#B23A3F; --ink:#9DB8FF; --text:#E8ECF5;
+    --muted:#9AA4B8; --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22;
+    --btn:#1B2440; --btn-border:#33406A; --sel:#28366A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141B2D; --line:#24304A; --margin:#B23A3F; --ink:#9DB8FF; --text:#E8ECF5;
+  --muted:#9AA4B8; --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22;
+  --btn:#1B2440; --btn-border:#33406A; --sel:#28366A; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(90deg,transparent 30px,var(--margin) 30px,var(--margin) 32px,transparent 32px),
+    repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);
+  color:var(--text);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.45;
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px 46px}
+h1{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;color:var(--red);
+  font-size:44px;line-height:1;margin:8px 0 4px;transform:rotate(-1.5deg);transform-origin:left}
+.sub{color:var(--ink);margin:0 0 24px;font-weight:700}
+.hand{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700}
+button{font:inherit;cursor:pointer}
+.primary{display:block;width:100%;padding:16px;border:0;border-radius:14px;
+  background:var(--ink);color:var(--paper);font-weight:800;font-size:19px;margin-top:18px}
+.primary:disabled{opacity:.35;cursor:default}
+.primary:focus-visible,.opt:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-weight:700;font-size:15px}
+.score{font-family:"Caveat",cursive;font-size:28px;color:var(--green)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 20px}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .3s}
+.q{font-size:22px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;padding:14px 14px;border:2px solid var(--btn-border);border-radius:12px;
+  background:var(--btn);color:var(--text);font-weight:700;min-height:54px;transition:background .15s}
+.opt.sel{background:var(--sel);border-color:var(--ink)}
+.opt.ok{background:var(--green-bg);border-color:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.ok::after{content:" ✓";color:var(--green)}
+.opt.bad::after{content:" ✗";color:var(--red)}
+.feedback{font-family:"Caveat",cursive;font-size:30px;margin:14px 0 0;min-height:36px}
+.feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)}
+.expl{margin:2px 0 0;color:var(--text)}
+.big{font-family:"Caveat",cursive;font-size:84px;line-height:1;color:var(--red);margin:10px 0 0;transform:rotate(-3deg);display:inline-block}
+.grade{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 24px}
+.mistake{border-left:4px solid var(--red);padding:8px 0 8px 12px;margin:0 0 16px}
+.mistake p{margin:2px 0}
+.mistake .mq{font-weight:800}
+.mistake .you{color:var(--red)}
+.mistake .right{color:var(--green);font-weight:700}
+.rules{padding-left:18px;margin:0 0 8px} .rules li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav style="max-width:560px;margin:0 auto;padding:14px 16px 0"><a href="../../../andy/" style="color:var(--ink);font-weight:700;text-decoration:none">← Andy: všechny testy</a></nav>
+<main id="app"></main>
+<script src="../../../assets/config.js"></script>
+<script src="../../../assets/log.js" data-child="andy" data-subject="Vlastivěda" data-test="Česká republika a kraje"></script>
+<script>
+// ---------- Data from the school notes ----------
+const K = {
+  plz:{n:"Plzeňský kraj",g:"Plzeňského kraje",l:"v Plzeňském kraji",i:"s Plzeňským krajem",m:"Plzeň"},
+  ust:{n:"Ústecký kraj",g:"Ústeckého kraje",l:"v Ústeckém kraji",i:"s Ústeckým krajem",m:"Ústí nad Labem"},
+  jc:{n:"Jihočeský kraj",g:"Jihočeského kraje",l:"v Jihočeském kraji",i:"s Jihočeským krajem",m:"České Budějovice"},
+  lib:{n:"Liberecký kraj",g:"Libereckého kraje",l:"v Libereckém kraji",i:"s Libereckým krajem",m:"Liberec"},
+  khk:{n:"Královéhradecký kraj",g:"Královéhradeckého kraje",l:"v Královéhradeckém kraji",i:"s Královéhradeckým krajem",m:"Hradec Králové"},
+  par:{n:"Pardubický kraj",g:"Pardubického kraje",l:"v Pardubickém kraji",i:"s Pardubickým krajem",m:"Pardubice"},
+  vys:{n:"Kraj Vysočina",g:"kraje Vysočina",l:"v kraji Vysočina",i:"s krajem Vysočina",m:"Jihlava"},
+  olo:{n:"Olomoucký kraj",g:"Olomouckého kraje",l:"v Olomouckém kraji",i:"s Olomouckým krajem",m:"Olomouc"},
+  jm:{n:"Jihomoravský kraj",g:"Jihomoravského kraje",l:"v Jihomoravském kraji",i:"s Jihomoravským krajem",m:"Brno"},
+  zl:{n:"Zlínský kraj",g:"Zlínského kraje",l:"ve Zlínském kraji",i:"se Zlínským krajem",m:"Zlín"},
+  msk:{n:"Moravskoslezský kraj",g:"Moravskoslezského kraje",l:"v Moravskoslezském kraji",i:"s Moravskoslezským krajem",m:"Ostrava"},
+  kv:{n:"Karlovarský kraj",g:"Karlovarského kraje",l:"v Karlovarském kraji",i:"s Karlovarským krajem",m:"Karlovy Vary"},
+  stc:{n:"Středočeský kraj",g:"Středočeského kraje",l:"ve Středočeském kraji",i:"se Středočeským krajem",m:"Praha"}
+};
+const NOTES = ["plz","ust","jc","lib","khk","par","vys","olo","jm","zl","msk"];
+const ALL = Object.keys(K);
+const ADJ = {
+  plz:["kv","ust","stc","jc"], ust:["kv","plz","stc","lib"], jc:["plz","stc","vys","jm"],
+  lib:["ust","stc","khk"], khk:["lib","stc","par"], par:["khk","stc","vys","jm","olo"],
+  vys:["jc","stc","par","jm"], olo:["par","jm","zl","msk"], jm:["jc","vys","par","olo","zl"],
+  zl:["olo","jm","msk"], msk:["olo","zl"], kv:["plz","ust"], stc:["plz","ust","lib","khk","par","vys","jc"]
+};
+// neighbours as written in the notes (used as correct answers)
+const ADJ_NOTES = {
+  plz:["kv","ust","stc","jc"], ust:["lib","stc","plz"], jc:["plz","stc","jm","vys"], lib:["ust","stc","khk"],
+  khk:["lib","par"], par:["vys","khk","stc"], vys:["par","jm","jc","stc"], olo:["par","jm","zl","msk"],
+  jm:["vys","par","olo","zl"], zl:["olo","jm","msk"], msk:["olo","zl"]
+};
+const STATES = {plz:["Německo"],ust:["Německo"],jc:["Německo","Rakousko"],lib:["Německo","Polsko"],
+  khk:["Polsko"],par:["Polsko"],olo:["Polsko"],jm:["Rakousko","Slovensko"],zl:["Slovensko"],msk:["Polsko","Slovensko"]};
+const STATE_POOL = ["Německo","Polsko","Rakousko","Slovensko","Maďarsko"];
+
+const BOD = {plz:"Velká Mokrůvka",jc:"Plechý",lib:"Kotel",khk:"Sněžka",par:"Králický Sněžník",
+  vys:"Javořice",olo:"Praděd",jm:"Durda",zl:"Čertův mlýn",msk:"Praděd"};
+
+const OSOBA = {plz:"František Křižík",ust:"František Adam Petřina",jc:"Jan Hus",khk:"Karel Čapek",
+  par:"Oskar Schindler",vys:"Gustav Mahler",olo:"Otto Wichterle",jm:"Tomáš Garrigue Masaryk",
+  zl:"Tomáš Baťa",msk:"Emil Zátopek"};
+
+// [text, kraje, kind]
+const FACTS = [
+  ["hrad Švihov",["plz"],"p"],["zámek Kozel",["plz"],"p"],["katedrála sv. Bartoloměje",["plz"],"p"],
+  ["Český les",["plz"],"n"],["Tříjezerní slať",["plz"],"n"],
+  ["hrad Hazmburk",["ust"],"p"],["klášter cisterciáků v Oseku",["ust"],"p"],
+  ["národní park České Švýcarsko",["ust"],"n"],["České středohoří",["ust"],"n"],["Pravčická brána",["ust"],"n"],
+  ["Český Krumlov",["jc"],"p"],["zámek Hluboká nad Vltavou",["jc"],"p"],["Lipno",["jc"],"d"],["Orlík",["jc"],"d"],
+  ["Šumava",["jc","plz"],"n"],["jaderná elektrárna Temelín",["jc"],"x"],
+  ["hrad Houska",["lib"],"p"],["zřícenina hradu Trosky",["lib"],"p"],["Jizerské hory",["lib"],"n"],["Lužické hory",["lib","ust"],"n"],
+  ["Jičín",["khk"],"p"],["zámek Opočno",["khk"],"p"],["hrad Kost",["khk"],"p"],["hrad Pecka",["khk"],"p"],
+  ["Český ráj",["khk","lib"],"n"],["Sněžka",["khk"],"n"],
+  ["Zelená brána v Pardubicích",["par"],"p"],["Svitavy",["par"],"p"],["Toulovcovy maštale (skalní útvary)",["par"],"n"],
+  ["přehrada Seč",["par"],"d0"],["Králický Sněžník",["par","olo"],"n"],
+  ["Třebíč",["vys"],"p"],["Zelená hora",["vys"],"p"],["Devět skal",["vys"],"n"],["Velký Špičák",["vys"],"n"],["Vír",["vys"],"d"],
+  ["Přerov",["olo"],"p"],["Šumperk",["olo"],"p"],["Prostějov",["olo"],"p"],["Jeseníky",["olo","msk"],"n"],["Rešovské vodopády",["olo"],"n"],
+  ["hrad Špilberk",["jm"],"p"],["katedrála sv. Petra a Pavla (Petrov)",["jm"],"p"],["Moravský kras",["jm"],"n"],
+  ["Pálava",["jm"],"n"],["Vranovská přehrada",["jm"],"d0"],
+  ["Kroměříž",["zl"],"p"],["Dolnomoravský úval",["zl","jm"],"n"],["Hornomoravský úval",["zl","olo"],"n"],
+  ["Vítkovice",["msk"],"p"],["zámek Hradec nad Moravicí",["msk"],"p"]
+];
+const RIVERS = {"Úhlava":["plz"],"Berounka":["plz","stc"],"Mže":["plz"],"Radbuza":["plz"],
+  "Vltava":["jc","stc"],"Otava":["jc","plz"],"Jizera":["lib","stc"],"Labe":["khk","par","stc","ust"],
+  "Orlice":["khk","par"],"Sázava":["vys","stc"],"Oslava":["vys","jm"],"Svratka":["vys","jm"],
+  "Jihlava":["vys","jm"],"Morava":["olo","zl","jm","par"],"Dřevnice":["zl"],"Dyje":["jm","vys","jc"]};
+const RIVERS_NOTES = {plz:["Úhlava","Berounka","Mže","Radbuza"],jc:["Vltava","Otava"],lib:["Jizera"],
+  khk:["Labe","Orlice"],vys:["Sázava","Oslava","Svratka","Jihlava"],olo:["Morava"],jm:["Dyje"],zl:["Morava","Dřevnice"]};
+
+// ---------- Helpers ----------
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+function single(q, correct, pool, expl){
+  const d = shuffle([...new Set(pool)].filter(x=>x!==correct)).slice(0,3);
+  const opts = shuffle([correct,...d]);
+  return {q, opts, correct:[opts.indexOf(correct)], multi:false, expl};
+}
+function multi(q, rightList, wrongList, expl){
+  const opts = shuffle([...rightList,...wrongList]);
+  return {q, opts, correct:rightList.map(r=>opts.indexOf(r)), multi:true, expl};
+}
+const krajList = ks => ks.map(k=>K[k].l).join(" a ");
+
+// ---------- Question bank (built fresh for every test) ----------
+function buildBank(){
+  const B = [];
+  // krajská města
+  for(const k of NOTES){
+    const pool = [...ALL.filter(x=>x!==k).map(x=>K[x].m),"Písek","Opava","Kladno"];
+    B.push(()=>single(`Které město je krajským městem ${K[k].g}?`, K[k].m, pool, `Krajské město ${K[k].g} je ${K[k].m}.`));
+    B.push(()=>{
+      const wrong = ALL.filter(x=>x!==k && x!=="stc").map(x=>K[x].n);
+      return single(`${K[k].m} je krajské město kraje:`, K[k].n, wrong, `${K[k].m} je krajské město ${K[k].g}.`);
+    });
+  }
+  // sousední kraje
+  for(const k of NOTES){
+    B.push(()=>{
+      const c = pick(ADJ_NOTES[k]);
+      const wrong = ALL.filter(x=>x!==k && !ADJ[k].includes(x)).map(x=>K[x].n);
+      return single(`Který kraj sousedí ${K[k].i}?`, K[c].n, wrong,
+        `${cap(K[k].n)} sousedí ${ADJ_NOTES[k].map(x=>K[x].i.replace(/^(s|se) /,"")).join(", ")}.`.replace(/sousedí /, `sousedí s: `));
+    });
+  }
+  // sousední státy krajů
+  for(const k in STATES){
+    B.push(()=>{
+      const c = pick(STATES[k]);
+      const wrong = STATE_POOL.filter(s=>!STATES[k].includes(s));
+      return single(`Se kterým státem sousedí ${K[k].n}?`, c, wrong,
+        `${cap(K[k].n)} sousedí se státem: ${STATES[k].join(" a ")}.`);
+    });
+  }
+  // nejvyšší body
+  for(const k in BOD){
+    B.push(()=>{
+      const pool = [...new Set(Object.values(BOD))];
+      return single(`Nejvyšší bod ${K[k].g} je:`, BOD[k], pool, `Nejvyšší bod ${K[k].g} je ${BOD[k]}.`);
+    });
+  }
+  // osobnosti oběma směry
+  for(const k in OSOBA){
+    B.push(()=>single(`Která osobnost patří ${(["vys","zl"].includes(k)?"ke ":"k ")}${K[k].g.replace(/kraje/,"kraji").replace("Zlínského","Zlínskému").replace("Plzeňského","Plzeňskému").replace("Ústeckého","Ústeckému").replace("Jihočeského","Jihočeskému").replace("Královéhradeckého","Královéhradeckému").replace("Pardubického","Pardubickému").replace("Olomouckého","Olomouckému").replace("Jihomoravského","Jihomoravskému").replace("Zlínského","Zlínskému").replace("Moravskoslezského","Moravskoslezskému")}?`,
+      OSOBA[k], Object.values(OSOBA), `${OSOBA[k]} patří ${K[k].l.replace(/^(v|ve) /,"do ").replace(/kém kraji$/,"kého kraje").replace(/ckém kraji$/,"ckého kraje").replace("kraji Vysočina","kraje Vysočina")}.`));
+    B.push(()=>single(`Se kterým krajem je spojena osobnost: ${OSOBA[k]}?`, K[k].n,
+      Object.keys(OSOBA).filter(x=>x!==k).map(x=>K[x].n), `${OSOBA[k]} je spojen ${K[k].i}.`));
+  }
+  // památky, příroda, přehrady
+  for(const [t,ks,kind] of FACTS){
+    B.push(()=>{
+      const c = pick(ks);
+      const wrong = NOTES.filter(x=>!ks.includes(x)).map(x=>K[x].n);
+      let q;
+      if(kind==="p") q = `Ve kterém kraji najdeš památku: ${t}?`;
+      else if(kind==="d") q = `Ve kterém kraji je přehrada ${t}?`;
+      else q = `Ve kterém kraji najdeš: ${t}?`;
+      return single(q, K[c].n, wrong, `${cap(t)} najdeš ${krajList(ks)}.`);
+    });
+  }
+  // řeky
+  for(const k in RIVERS_NOTES){
+    B.push(()=>{
+      const c = pick(RIVERS_NOTES[k]);
+      const wrong = Object.keys(RIVERS).filter(r=>!RIVERS[r].includes(k));
+      return single(`Která řeka teče ${K[k].l.replace(/^(v|ve) /,"").replace(/kém kraji$/,"kým krajem").replace("kraji Vysočina","krajem Vysočina")}?`,
+        c, wrong, `${cap(K[k].l.replace(/^(v|ve) /,"").replace(/kém kraji$/,"kým krajem").replace("kraji Vysočina","krajem Vysočina"))} tečou řeky: ${RIVERS_NOTES[k].join(", ")}.`);
+    });
+  }
+  // průmysl a zajímavosti
+  const IND = [
+    ["Ve kterém kraji je typické sklářství?",["lib"],"Sklářství je typické pro Liberecký kraj."],
+    ["Ve kterém kraji se vyrábí boty (obuvnický průmysl, firma Baťa)?",["zl"],"Obuvnický průmysl je typický pro Zlínský kraj (Tomáš Baťa)."],
+    ["Kde se vyrábějí tužky KOH-I-NOOR?",["jc"],"Tužky KOH-I-NOOR se vyrábějí v Jihočeském kraji (České Budějovice)."],
+    ["Který kraj je známý výrobou piva?",["plz"],"Pivo je typické pro Plzeňský kraj."],
+    ["Ve kterém kraji se těží uhlí?",["msk","ust"],"Uhlí se těží v Moravskoslezském a v Ústeckém kraji."],
+    ["Pro který kraj je typický chemický průmysl?",["par","ust"],"Chemický průmysl je typický pro Pardubický a Ústecký kraj."],
+    ["Pro který kraj je typický textilní průmysl?",["olo"],"Textilní průmysl je typický pro Olomoucký kraj."],
+    ["Pro který kraj je typické zpracování dřeva?",["vys"],"Zpracování dřeva je typické pro kraj Vysočina."],
+    ["Ve kterém kraji byla vynalezena kostka cukru?",["jc"],"Kostka cukru pochází z Jihočeského kraje (Dačice)."]
+  ];
+  for(const [q,ks,e] of IND){
+    B.push(()=>single(q, K[pick(ks)].n, NOTES.filter(x=>!ks.includes(x)).map(x=>K[x].n), e));
+  }
+  // obyvatelé a rozloha
+  B.push(()=>single("Který z těchto krajů má nejvíce obyvatel?","Jihomoravský kraj",["Liberecký kraj","Kraj Vysočina","Pardubický kraj","Zlínský kraj"],"Jihomoravský kraj má asi 1,2 milionu obyvatel, to je nejvíc z nabídky."));
+  B.push(()=>single("Který z těchto krajů je největší (má největší rozlohu)?","Jihočeský kraj",["Liberecký kraj","Zlínský kraj","Královéhradecký kraj","Pardubický kraj"],"Jihočeský kraj má přes 10 000 km², je z nabídky největší."));
+  B.push(()=>single("Který z těchto krajů je nejmenší (má nejmenší rozlohu)?","Liberecký kraj",["Plzeňský kraj","Kraj Vysočina","Olomoucký kraj","Jihomoravský kraj"],"Liberecký kraj má jen 3 163 km²."));
+  B.push(()=>single("Který z těchto krajů má nejméně obyvatel?","Liberecký kraj",["Moravskoslezský kraj","Jihomoravský kraj","Ústecký kraj","Olomoucký kraj"],"Liberecký kraj má asi 449 tisíc obyvatel."));
+  B.push(()=>single("Kolik obyvatel má přibližně Moravskoslezský kraj?","1,2 milionu",["300 tisíc","5 milionů","11 milionů"],"Moravskoslezský kraj má asi 1,19 milionu obyvatel."));
+  B.push(()=>single("Kolik obyvatel má přibližně Plzeňský kraj?","613 tisíc",["61 tisíc","2 miliony","11 milionů"],"Plzeňský kraj má 613 141 obyvatel."));
+  B.push(()=>single("Kolik obyvatel má přibližně Ústecký kraj?","800 tisíc",["80 tisíc","3 miliony","11 milionů"],"Ústecký kraj má 803 983 obyvatel."));
+  B.push(()=>single("Jakou rozlohu má Plzeňský kraj?","7 649 km²",["764 km²","76 490 km²","230 km²"],"Plzeňský kraj má rozlohu 7 649 km²."));
+  B.push(()=>single("Jakou rozlohu má město Brno?","230 km²",["23 km²","7 188 km²","2 300 km²"],"Brno má rozlohu asi 230 km², celý Jihomoravský kraj 7 188 km²."));
+  B.push(()=>single("Jak vysoká je hora Plechý, nejvyšší bod Jihočeského kraje?","1 378 m",["378 m","2 378 m","836 m"],"Plechý na Šumavě má 1 378 m."));
+  B.push(()=>single("Jak vysoká je Velká Mokrůvka na Šumavě?","1 370 m",["370 m","2 370 m","836 m"],"Velká Mokrůvka má 1 370 m."));
+  B.push(()=>single("V Plzni se stékají řeky Mže a Radbuza. Jak se jmenuje řeka, která tak vzniká?","Berounka",["Vltava","Otava","Úhlava"],"Soutokem Mže a Radbuzy (s Úhlavou a Úslavou) vzniká Berounka."));
+  B.push(()=>single("Kde najdeme Rešovské vodopády?","Olomoucký kraj",["Ústecký kraj","Plzeňský kraj","Zlínský kraj"],"Rešovské vodopády jsou v Olomouckém kraji (Jeseníky)."));
+
+  // ---------- Česká republika ----------
+  B.push(()=>single("Hlavní město České republiky je:","Praha",["Brno","Ostrava","Plzeň"],"Hlavní město ČR je Praha."));
+  B.push(()=>single("Kolik obyvatel má Česká republika?","skoro 11 milionů",["asi 1 milion","asi 50 milionů","asi 100 tisíc"],"V ČR žije skoro 11 milionů obyvatel."));
+  B.push(()=>single("Kdy vznikla Česká republika?","1. 1. 1993",["28. 10. 1918","17. 11. 1989","1. 5. 2004"],"Česká republika vznikla 1. 1. 1993."));
+  B.push(()=>single("Jak vznikla Česká republika?","rozdělením Československa na Česko a Slovensko",["odtržením od Rakouska","spojením Čech a Polska","válkou se Slovenskem"],"ČR vznikla 1. 1. 1993 pokojným rozdělením Československa na dva samostatné státy: Českou republiku a Slovensko."));
+  B.push(()=>single("Který stát vznikl 1. 1. 1993 spolu s Českou republikou?","Slovensko",["Polsko","Rakousko","Maďarsko"],"Rozdělením Československa vznikla Česká republika a Slovensko."));
+  B.push(()=>single("Kdo je současný prezident České republiky?","Petr Pavel",["Václav Havel","Miloš Zeman","Václav Klaus"],"Současný prezident ČR je Petr Pavel."));
+  B.push(()=>single("Kde leží Česká republika?","ve středu Evropy",["na severu Evropy","na jihu Evropy","v Asii"],"ČR leží ve středu Evropy."));
+  B.push(()=>single("Česká republika je vnitrozemský stát. Co to znamená?","nemá moře",["má jen hory","leží na ostrově","má hodně jezer"],"Vnitrozemský stát nemá moře."));
+  B.push(()=>single("Co je umělá hranice?","hranice vytvořená člověkem",["hranice tvořená horami","hranice tvořená řekou","hranice u moře"],"Umělá hranice je vytvořená člověkem. Přírodní hranici tvoří příroda (např. Šumava, Krkonoše)."));
+  B.push(()=>single("Které pohoří tvoří přírodní hranici ČR?","Šumava",["Moravský kras","Český ráj","Pálava"],"Přírodní hranici ČR tvoří například Šumava a Krkonoše."));
+  B.push(()=>single("Které pohoří tvoří přírodní hranici ČR s Polskem?","Krkonoše",["Šumava","České středohoří","Pálava"],"Krkonoše tvoří přírodní hranici s Polskem."));
+  B.push(()=>single("Na kolik historických částí je rozděleno území ČR?","3",["2","5","14"],"Území ČR má 3 historické části: Čechy, Moravu a Slezsko."));
+  B.push(()=>single("Jaký je úřední jazyk v ČR?","spisovná čeština",["nářečí","slovenština","němčina"],"Úředním jazykem je spisovná čeština."));
+  B.push(()=>single("Jak se jmenuje řeč, kterou lidé mluví jen v určité oblasti ČR?","nářečí",["spisovná čeština","cizí jazyk","hymna"],"V různých oblastech lidé používají nářečí a dodržují zvyky a tradice typické pro daný kraj."));
+  B.push(()=>single("Kolik státních symbolů má Česká republika?","7",["3","5","10"],"ČR má 7 státních symbolů."));
+  B.push(()=>single("Jak se jmenuje česká státní hymna?","Kde domov můj",["Ach synku, synku","Ovčáci čtveráci","Holka modrooká"],"Česká hymna se jmenuje Kde domov můj."));
+  B.push(()=>single("Jakou barvu má klín na české vlajce?","modrou",["červenou","bílou","zelenou"],"Na české vlajce je bílý pruh, červený pruh a modrý klín."));
+  B.push(()=>single("Co je trikolóra?","státní barvy: bílá, červená, modrá",["vlajka prezidenta","malý státní znak","státní pečeť"],"Trikolóra jsou státní barvy ČR: bílá, červená a modrá."));
+  B.push(()=>single("Který z těchto států NEsousedí s Českou republikou?","Maďarsko",["Německo","Polsko","Rakousko"],"ČR sousedí s Německem, Polskem, Rakouskem a Slovenskem. Maďarsko mezi sousedy nepatří."));
+
+  // ---------- Více správných odpovědí ----------
+  B.push(()=>multi("Mezi státní symboly ČR patří:",
+    ["vlajka ČR","malý státní znak","velký státní znak","vlajka prezidenta republiky","státní hymna","státní pečeť","státní barvy (trikolóra)"],
+    shuffle(["lipový list","Pražský hrad","svatováclavská koruna","česká koruna (peníze)","státní květina"]).slice(0,3),
+    "Státní symboly ČR: vlajka ČR, malý a velký státní znak, vlajka prezidenta, státní hymna, státní pečeť a státní barvy (trikolóra)."));
+  B.push(()=>multi("Se kterými státy sousedí Česká republika?",
+    ["Německo","Polsko","Rakousko","Slovensko"],["Maďarsko","Švýcarsko","Itálie","Francie"],
+    "ČR sousedí s Německem, Polskem, Rakouskem a Slovenskem."));
+  B.push(()=>multi("Které jsou historické části (země) ČR?",
+    ["Čechy","Morava","Slezsko"],["Slovensko","Bavorsko","Sasko"],
+    "Území ČR je rozděleno na 3 historické části: Čechy, Moravu a Slezsko."));
+  B.push(()=>multi("Které národnostní menšiny žijí v ČR (podle zápisu)?",
+    ["Slováci","Poláci","Němci"],["Francouzi","Španělé","Norové"],
+    "V ČR žijí Češi, Moravané, Slezané a příslušníci národnostních menšin: Slováci, Poláci, Němci."));
+  B.push(()=>multi("Které barvy jsou na české vlajce?",
+    ["bílá","červená","modrá"],["zelená","žlutá","černá"],
+    "Česká vlajka je bílá, červená a modrá."));
+  B.push(()=>multi("Které hory tvoří přírodní hranici ČR?",
+    ["Šumava","Krkonoše"],["Moravský kras","Pálava","Český ráj","České středohoří"],
+    "Přírodní hranici ČR tvoří například Šumava a Krkonoše."));
+  B.push(()=>multi("Se kterými kraji sousedí Zlínský kraj?",
+    ["Olomoucký kraj","Jihomoravský kraj","Moravskoslezský kraj"],["Plzeňský kraj","Liberecký kraj","Kraj Vysočina"],
+    "Zlínský kraj sousedí s Olomouckým, Jihomoravským a Moravskoslezským krajem (a se Slovenskem)."));
+  B.push(()=>multi("Které řeky tečou Plzeňským krajem?",
+    ["Úhlava","Berounka","Mže","Radbuza"],["Jizera","Dřevnice","Dyje"],
+    "Plzeňským krajem tečou Úhlava, Berounka, Mže a Radbuza."));
+  B.push(()=>multi("Které památky najdeš v Královéhradeckém kraji?",
+    ["Jičín","zámek Opočno","hrad Kost","hrad Pecka"],["hrad Špilberk","Kroměříž","hrad Švihov"],
+    "V Královéhradeckém kraji jsou Jičín, Opočno, hrad Kost a hrad Pecka."));
+  B.push(()=>multi("Které řeky tečou krajem Vysočina?",
+    ["Sázava","Oslava","Svratka","Jihlava"],["Jizera","Radbuza","Dřevnice"],
+    "Krajem Vysočina tečou Sázava, Oslava, Svratka a Jihlava."));
+  return B;
+}
+
+// ---------- App ----------
+const app = document.getElementById("app");
+const TOTAL = 30;
+let test, idx, score, mistakes, chosen, answered;
+
+function start(){
+  const bank = buildBank();
+  test = shuffle(bank).slice(0,TOTAL).map(f=>f());
+  idx=0; score=0; mistakes=[];window.TestLog&&TestLog.start();  answered=false; chosen=new Set();
+  renderQ();
+}
+
+function intro(){
+  app.innerHTML = `
+    <h1>Česká republika a kraje</h1>
+    <p class="sub">Test z vlastivědy, 4. třída</p>
+    <ul class="rules">
+      <li>${TOTAL} náhodných otázek z celého učiva.</li>
+      <li>U většiny otázek je jedna správná odpověď.</li>
+      <li>Když je správných odpovědí víc, je to napsané u otázky. Označ všechny a potvrď.</li>
+      <li>Za každou správnou odpověď máš 1 bod.</li>
+      <li>Na konci uvidíš skóre a vysvětlení chyb.</li>
+    </ul>
+    <button class="primary" id="go">Začít test</button>`;
+  document.getElementById("go").onclick = start;
+}
+
+function renderQ(){
+  const t = test[idx]; answered=false; chosen=new Set();
+  const short = t.opts.every(o=>o.length<=14) && t.opts.length===4;
+  app.innerHTML = `
+    <div class="top"><span>Otázka ${idx+1} / ${TOTAL}</span><span class="score">${score} b.</span></div>
+    <div class="bar"><span style="width:${idx/TOTAL*100}%"></span></div>
+    <p class="q">${t.q}</p>
+    <p class="hint">${t.multi ? "Více správných odpovědí. Označ všechny správné." : "Vyber jednu odpověď."}</p>
+    <div class="opts ${short?"two":""}">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+    <div id="fb"></div>
+    ${t.multi ? `<button class="primary" id="confirm" disabled>Potvrdit odpověď</button>` : ""}`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+  if(t.multi) document.getElementById("confirm").onclick = evaluate;
+  window.scrollTo(0,0);
+}
+
+function choose(i,btn){
+  if(answered) return;
+  const t = test[idx];
+  if(t.multi){
+    chosen.has(i) ? chosen.delete(i) : chosen.add(i);
+    btn.classList.toggle("sel");
+    document.getElementById("confirm").disabled = chosen.size===0;
+  } else { chosen=new Set([i]); evaluate(); }
+}
+
+function evaluate(){
+  answered=true;
+  const t = test[idx];
+  const right = new Set(t.correct);
+  const ok = right.size===chosen.size && [...chosen].every(i=>right.has(i));
+  if(ok) score++; else mistakes.push({t, chosen:[...chosen]});
+  app.querySelectorAll(".opt").forEach((b,i)=>{
+    b.classList.remove("sel");
+    if(right.has(i)) b.classList.add("ok");
+    else if(chosen.has(i)) b.classList.add("bad");
+    b.disabled = true;
+  });
+  app.querySelector(".score").textContent = `${score} b.`;
+  const fb = document.getElementById("fb");
+  fb.innerHTML = `<p class="feedback ${ok?"ok":"bad"}">${ok?pick(["Správně!","Výborně!","Super!","Přesně tak!"]):"Tohle není správně."}</p>
+    ${ok?"":`<p class="expl">${t.expl}</p>`}`;
+  const c = document.getElementById("confirm"); if(c) c.remove();
+  const next = document.createElement("button");
+  next.className="primary"; next.textContent = idx+1<TOTAL ? "Další otázka" : "Zobrazit výsledek";
+  next.onclick = ()=>{ idx++; idx<TOTAL ? renderQ() : results(); };
+  fb.after(next); next.focus({preventScroll:true});
+}
+
+function results(){
+  const pct = score/TOTAL;
+  window.TestLog&&TestLog.finish({score,total:TOTAL,wrong:mistakes.map(m=>({n:test.indexOf(m.t)+1,q:m.t.q}))});
+  const grade = pct>=0.9?"Výborně, jednička!":pct>=0.75?"Chvalitebně, dvojka.":pct>=0.5?"Dobře, trojka.":pct>=0.3?"Dostatečně, čtyřka. Zopakuj si zápisy.":"Nedostatečně. Projdi si sešit a zkus to znovu.";
+  app.innerHTML = `
+    <h1>Výsledek</h1>
+    <span class="big">${score} / ${TOTAL}</span>
+    <p class="grade">${grade}</p>
+    ${mistakes.length ? `<p class="q">Chyby a vysvětlení</p>` + mistakes.map(m=>`
+      <div class="mistake">
+        <p class="mq">${m.t.q}</p>
+        <p class="you">Tvoje odpověď: ${m.chosen.map(i=>m.t.opts[i]).join(", ")}</p>
+        <p class="right">Správně: ${m.t.correct.map(i=>m.t.opts[i]).join(", ")}</p>
+        <p>${m.t.expl}</p>
+      </div>`).join("") : `<p class="hand" style="font-size:30px;color:var(--green)">Bez jediné chyby!</p>`}
+    <button class="primary" id="again">Nový test</button>`;
+  document.getElementById("again").onclick = start;
+  window.scrollTo(0,0);
+}
+
+intro();
+</script>
+</body>
+</html>

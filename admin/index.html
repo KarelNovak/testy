@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Administrátor: výsledky testů</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="wide">
+<a class="back" href="../">← Úvod</a>
+<h1>Výsledky testů</h1>
+<form id="login"><label>PIN<input id="pin" type="password" autocomplete="current-password" required></label><button>Zobrazit</button></form>
+<p id="msg" role="status" class="msg"></p>
+<div id="data" hidden>
+<div class="filters">
+<label>Dítě<select id="fChild"></select></label>
+<label>Předmět<select id="fSubject"></select></label>
+<label>Test<select id="fTest"></select></label>
+</div>
+<div class="panel"><h2>Vývoj skóre (%)</h2><div class="legend" id="legend"></div><div id="chart"></div><div class="tip" id="tip" hidden></div></div>
+<div class="panel scroll"><table><thead><tr><th>Datum</th><th>Dítě</th><th>Předmět</th><th>Test</th><th class="num">Doba</th><th class="num">Body</th><th class="num">%</th><th>Chybné otázky</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+</main>
+<script src="../assets/config.js"></script>
+<script src="../assets/log.js"></script>
+<script src="../assets/admin.js"></script>
+</body>
+</html>

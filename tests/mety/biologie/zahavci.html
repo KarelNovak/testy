@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test z biologie: Houbovci a žahavci</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F9FC; --line:#D3E5EF; --ink:#0B5A7A; --text:#18282A; --muted:#5E7173; --accent:#E8590C;
+  --red:#C8202A; --green:#1F8A4C; --green-bg:#E3F5EA; --red-bg:#FDE7E8; --btn:#FFFFFF; --btn-border:#B3D2E2; --sel:#D6EAF4;
+  --card:#FFFFFF; --glass:#E6F2F7; --liquid:#9FD3E6; --flame:#F08C00;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10191A; --line:#1F2E30; --ink:#7FD9CC; --text:#E6EFEE; --muted:#97A9AA; --accent:#FF8A50;
+    --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22; --btn:#182426; --btn-border:#2C4245; --sel:#1F3A37;
+    --card:#152022; --glass:#1C2D33; --liquid:#2F6E86; --flame:#FFA94D; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10191A; --line:#1F2E30; --ink:#7FD9CC; --text:#E6EFEE; --muted:#97A9AA; --accent:#FF8A50;
+  --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22; --btn:#182426; --btn-border:#2C4245; --sel:#1F3A37;
+  --card:#152022; --glass:#1C2D33; --liquid:#2F6E86; --flame:#FFA94D; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);color:var(--text);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;color:var(--accent);font-size:44px;line-height:1;margin:8px 0 4px;transform:rotate(-1.5deg);transform-origin:left}
+.sub{color:var(--ink);margin:0 0 20px;font-weight:700}
+button{font:inherit;cursor:pointer}
+.primary{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:800;font-size:19px;margin-top:18px}
+.primary:disabled{opacity:.35;cursor:default}
+.primary:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-weight:700;font-size:15px}
+.score{font-family:"Caveat",cursive;font-size:28px;color:var(--green)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+.fig{display:block;width:100%;height:auto;margin:4px 0 12px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;padding:14px;border:2px solid var(--btn-border);border-radius:12px;background:var(--btn);color:var(--text);font-weight:700;min-height:54px}
+.opt.sel{background:var(--sel);border-color:var(--ink)}
+.opt.ok{background:var(--green-bg);border-color:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.ok::after{content:" ✓";color:var(--green)}
+.opt.bad::after{content:" ✗";color:var(--red)}
+.feedback{font-family:"Caveat",cursive;font-size:30px;margin:12px 0 0}
+.feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)}
+.expl{margin:2px 0 0}
+.big{font-family:"Caveat",cursive;font-size:84px;line-height:1;color:var(--accent);margin:10px 0 0;display:inline-block;transform:rotate(-3deg)}
+.grade{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 22px}
+.mistake{border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 14px}
+.mistake p{margin:2px 0} .mq{font-weight:800}
+.you{color:var(--red)} .right{color:var(--green);font-weight:800}
+.rules{padding-left:18px;margin:0} .rules li{margin:4px 0}
+svg .gl{fill:var(--glass);stroke:var(--text);stroke-width:2}
+svg .lq{fill:var(--liquid)}
+svg .ln{stroke:var(--text);stroke-width:2;fill:none}
+svg .fl{fill:var(--flame)}
+svg .pp{fill:var(--card);stroke:var(--text);stroke-width:1.5}
+svg .nb{fill:var(--accent)} svg .nt{fill:#fff;font:800 15px Nunito,system-ui,sans-serif}
+svg .dr{fill:var(--liquid)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav style="max-width:560px;margin:0 auto;padding:14px 16px 0"><a href="../../../mety/" style="color:var(--ink);font-weight:700;text-decoration:none">← Mety: všechny testy</a></nav>
+<main id="app"></main>
+<script src="../../../assets/config.js"></script>
+<script src="../../../assets/log.js" data-child="mety" data-subject="Biologie" data-test="Houbovci a žahavci"></script>
+<script>
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="12" class="nb"/><text x="${x}" y="${y+5}" text-anchor="middle" class="nt">${n}</text>`;
+
+/* ---------- question bank ---------- */
+const S=(q,c,w,e)=>({q,c,w,e,svg:""});
+const M=(q,right,wrong,e)=>({m:true,q,right,wrong,e});
+const BANK=[
+ // Diblastica obecně
+ S("Do jaké skupiny patří houbovci a žahavci?","Diblastica (dvojlistí živočichové)",["Triblastica (trojlistí)","prvoci","obratlovci"],"Houbovci a žahavci patří mezi Diblastica, živočichy se dvěma zárodečnými listy."),
+ S("Jaké dva zárodečné listy mají žahavci?","ektoderm a entoderm",["ektoderm a mezoderm","jen ektoderm","mezoderm a entoderm"],"Žahavci jsou vývojově na stupni gastruly: mají ektoderm a entoderm."),
+ S("Co je mezoglea?","rosolovitá hmota mezi ektodermem a entodermem",["trávicí dutina","žahavá buňka","vnější kostra z vápence"],"Mezoglea je rosolovitá hmota. U žahavců leží mezi ektodermem a entodermem."),
+ // houbovci
+ S("Kde žije většina houbovců?","v moři",["ve sladké vodě","na souši","v půdě"],"Houbovci jsou převážně mořští, někteří žijí i ve sladké vodě."),
+ S("Jak žijí houbovci?","přisedle, nepohybují se",["volně plavou","lezou po dně","létají"],"Houbovci žijí přisedle a nepohybují se."),
+ S("Čím je zpevněna mezoglea houbovců?","jehlicemi z SiO₂ nebo CaCO₃",["kostmi","chitinem","žahavými buňkami"],"Mezoglea houbovců je zpevněna jehlicemi z oxidu křemičitého SiO₂ nebo uhličitanu vápenatého CaCO₃."),
+ M("Z čeho mohou být jehlice houbovců?",["oxid křemičitý SiO₂","uhličitan vápenatý CaCO₃"],["chlorid sodný NaCl","železo","kost"],"Jehlice jsou z oxidu křemičitého (SiO₂) nebo uhličitanu vápenatého (CaCO₃)."),
+ S("Co jsou gemule?","shluk zárodečných buněk vzniklý vnitřním pučením",["žahavé buňky","jehlice z vápence","larvy medúz"],"Vnitřním pučením vzniká shluk zárodečných buněk, gemule."),
+ M("Jak se mohou houbovci rozmnožovat?",["vnějším pučením","vnitřním pučením (gemule)","pohlavně"],["dělením na dvě poloviny jako bakterie","výtrusy jako houby","metagenezí s medúzou"],"Houbovci se rozmnožují nepohlavně (vnějším i vnitřním pučením) i pohlavně, jsou hermafrodité."),
+ S("Co znamená, že živočich je hermafrodit?","je obojetník, má samčí i samičí pohlavní orgány",["nemá žádné pohlavní orgány","rozmnožuje se jen pučením","je vždy samička"],"Hermafrodit (obojetník) má samčí i samičí pohlavní orgány."),
+ M("Kteří živočichové patří mezi houbovce?",["houba voštinatá","houba pletená","houba rybničná","houba mycí","houba koňská"],["talířovka ušatá","nezmar hnědý","větevník mozkový"],"Houbovci: houba voštinatá, pletená, rybničná, mycí a koňská."),
+ S("Kde žije houba voštinatá?","v chladném moři",["v rybníce","v teplé řece","na souši"],"Houba voštinatá žije v chladném moři."),
+ S("Jaká houba se nazývá Venušin koš?","houba pletená",["houba koňská","houba mycí","houba rybničná"],"Houba pletená se nazývá Venušin koš."),
+ S("Který houbovec žije ve sladké vodě?","houba rybničná",["houba voštinatá","houba pletená","korál červený"],"Houba rybničná je sladkovodní houbovec."),
+ // žahavci stavba
+ S("Jak jsou souměrní žahavci?","paprsčitě (radiálně)",["dvoustranně","nesouměrně","jen shora dolů"],"Žahavci jsou paprsčitě (radiálně) souměrní."),
+ S("Kde žijí žahavci?","ve vodě",["na souši","v půdě","ve vzduchu"],"Žahavci jsou vodní živočichové."),
+ S("Co je láčka?","trávicí dutina",["žahavá buňka","orgán rovnováhy","vnější kostra"],"Láčka je trávicí dutina uvnitř těla žahavců."),
+ S("Jak se jmenují žahavé buňky?","knidy",["gemule","statocysty","planuly"],"Žahavé buňky na povrchu těla se jmenují knidy."),
+ S("Kde se nacházejí knidy (žahavé buňky)?","na povrchu těla",["uvnitř láčky","v mezoglei","jen v hlavě"],"Knidy jsou na povrchu těla, hlavně na chapadlech."),
+ M("Co najdeme v žahavé buňce (knidě)?",["stočené žahavé vlákno","vymršťovací zařízení","jádro"],["jehlice z SiO₂","statocysta","láčka"],"Žahavá buňka má jádro, stočené žahavé vlákno a vymršťovací zařízení."),
+ S("Jakou nervovou soustavu mají žahavci?","difúzní (rozptýlenou)",["trubicovitou s mozkem","žebříčkovitou","nemají žádnou"],"Žahavci mají difúzní (rozptýlenou) nervovou soustavu."),
+ S("Co znamená difúzní nervová soustava?","nervové buňky jsou rozptýlené po celém těle, bez mozku a centra",["mají velký mozek","nervy jsou jen v chapadlech","nervy tvoří míchu"],"Difúzní NS nemá mozek ani žádné centrum, nervové buňky jsou rozptýlené po celém těle."),
+ S("Jak žahavci dýchají?","celým povrchem těla",["žábrami","plícemi","vzdušnicemi"],"Dýchací soustava: dýchají celým povrchem těla."),
+ // metageneze
+ S("Jak se jmenuje rozmnožování žahavců se střídáním generací?","metageneze (rodozměna)",["gemule","strobilace","regenerace"],"Metageneze (rodozměna) je střídání pohlavní a nepohlavní generace."),
+ S("Co je metageneze?","střídání pohlavně a nepohlavně se rozmnožující generace",["dýchání celým tělem","dělení buňky na dvě","výroba jehlic"],"Při metagenezi se střídá nepohlavní generace (polyp) a pohlavní generace (medúza)."),
+ S("Která generace se rozmnožuje nepohlavně a je nepohyblivá?","polyp",["medúza","planula","zygota"],"Polyp je nepohyblivý a rozmnožuje se nepohlavně."),
+ S("Která generace se rozmnožuje pohlavně a je pohyblivá?","medúza",["polyp","gemule","houba"],"Medúza je pohyblivá a rozmnožuje se pohlavně."),
+ S("Jak se jmenuje larva, která vznikne ze zygoty u medúz?","planula",["gemule","knida","statocysta"],"Ze zygoty vznikne obrvená larva planula, která přisedne a změní se v polypa."),
+ S("Jak se jmenuje oddělování mladých medúz z polypa?","strobilace",["pučení","gemule","regenerace"],"Polyp se příčně dělí a odděluje mladé medúzy, to je strobilace."),
+ S("Jaké je správné pořadí metageneze?","medúza → zygota → planula → polyp → strobilace → mladá medúza",["polyp → medúza → planula → zygota → strobilace","planula → medúza → polyp → zygota → strobilace","zygota → medúza → polyp → planula → strobilace"],"Medúza se rozmnoží pohlavně, ze zygoty je planula, ta přisedne jako polyp a ten strobilací uvolní mladé medúzy."),
+ // nezmaři
+ S("Kde žijí nezmaři?","ve sladké vodě (i v ČR)",["jen v moři","na souši","v jeskyních bez vody"],"Nezmaři jsou drobní sladkovodní živočichové, žijí i v ČR."),
+ S("Jaké stádium mají nezmaři?","jen polypové",["jen medúzové","polypové i medúzové","žádné"],"Nezmaři mají jen polypové stádium a žijí přisedle."),
+ S("Čím jsou nezmaři známí?","velkou regenerační schopností",["obrovskou velikostí","vnější kostrou z vápence","žijí na souši"],"Nezmaři mají velkou regenerační schopnost, umí dorůst ztracené části těla."),
+ S("Jak se nezmaři živí?","jsou dravci",["jsou býložravci","živí se jen světlem","nepřijímají potravu"],"Nezmaři jsou dravci, kořist chytají chapadly se žahavými buňkami."),
+ S("S čím žije v symbióze nezmar zelený?","se zelenými řasami",["s rakem poustevníkem","s houbou mycí","s korály"],"Nezmar zelený žije v symbióze se zelenými řasami, které fotosyntézou vyrábí živiny a kyslík."),
+ M("Kteří živočichové jsou nezmaři?",["nezmar hnědý","nezmar zelený"],["talířovka ušatá","čtyřhranka","houba rybničná"],"Patří sem nezmar hnědý a nezmar zelený."),
+ S("Jak se nezmaři rozmnožují?","pohlavně i nepohlavně pučením",["jen pohlavně","jen gemulemi","jen metagenezí s medúzou"],"Nezmaři se rozmnožují pohlavně (jsou hermafrodité) i nepohlavně pučením."),
+ // medůzka sladkovodní
+ S("Která medúza žije i ve Vltavě?","medůzka sladkovodní",["talířovka ušatá","čtyřhranka","talířovka obrovská"],"Medůzka sladkovodní tvoří polypové i medůzové stádium a žije i ve Vltavě."),
+ S("Jaká stádia tvoří medůzka sladkovodní?","polypové i medůzové",["jen polypové","jen medůzové","žádné"],"Medůzka sladkovodní tvoří polypové i medůzové stádium."),
+ // medúzy
+ S("Jak se jmenuje soustava kanálků v láčce medúz k rozvodu živin?","gastrovaskulární soustava",["difúzní soustava","statocysta","metageneze"],"Láčka medúz obsahuje soustavu kanálků k rozvodu živin, gastrovaskulární soustavu."),
+ S("Co je statocysta?","orgán rovnováhy",["žahavá buňka","trávicí dutina","larva"],"Statocysta je orgán rovnováhy medúz."),
+ S("Co rozeznávají medúzy svými smysly?","jen světlo a tmu",["barvy a tvary","zvuky a hudbu","vůně"],"Medúzy rozeznávají pouze světlo a tmu, mají také statocystu (orgán rovnováhy)."),
+ S("Která medúza je nejrozšířenější?","talířovka ušatá",["talířovka obrovská","čtyřhranka","medůzka sladkovodní"],"Talířovka ušatá je nejrozšířenější medúza."),
+ S("Která medúza má zvon až 2 m a chapadla až 40 m?","talířovka obrovská",["talířovka ušatá","čtyřhranka","medůzka sladkovodní"],"Talířovka obrovská žije v chladných mořích, zvon až 2 m, chapadla až 40 m."),
+ S("Kde žije talířovka obrovská?","v chladných mořích",["v rybnících","v teplých řekách","ve Vltavě"],"Talířovka obrovská žije v chladných mořích."),
+ S("Která medúza se nazývá „mořská vosa“ a může zabít člověka?","čtyřhranka",["talířovka ušatá","talířovka obrovská","medůzka sladkovodní"],"Čtyřhranka (mořská vosa) žije v hejnech a může člověka i zabít."),
+ M("Které z těchto živočichů řadíme mezi medúzy?",["talířovka ušatá","talířovka obrovská","čtyřhranka"],["nezmar zelený","houba koňská","sasanka"],"Medúzy: talířovka ušatá, talířovka obrovská, čtyřhranka."),
+ // koráli
+ S("Kde žijí koráli?","v moři",["ve sladké vodě","na souši","v jeskyních"],"Koráli jsou mořští živočichové."),
+ S("Jak žijí koráli?","přisedle (jako polypové stádium)",["volně plavou jako medúzy","lezou po dně","žijí v půdě"],"Koráli žijí přisedle jako polypové stádium."),
+ S("Z čeho mají koráli vnější kostru?","z CaCO₃ (vápence) nebo koralinu",["z SiO₂ (písku)","z chitinu","z kostí"],"Koráli mají vnější kostru z uhličitanu vápenatého CaCO₃ (vápence) nebo z koralinu."),
+ S("Co je CaCO₃?","uhličitan vápenatý (vápenec)",["oxid křemičitý","chlorid sodný","voda"],"CaCO₃ je uhličitan vápenatý, vápenec."),
+ S("Co vytvářejí kolonie korálů?","korálové útesy a ostrovy",["jeskyně v horách","sopky","písečné pouště"],"Koráli tvoří kolonie, ze kterých vznikají korálové útesy a ostrovy."),
+ S("Kde je Velký bariérový útes?","u severovýchodního pobřeží Austrálie",["u pobřeží Grónska","ve Středozemním moři","u pobřeží Norska"],"Velký bariérový útes je na SV pobřeží Austrálie, tvoří ho větevníci."),
+ S("Kteří koráli tvoří Velký bariérový útes?","větevníci",["sasanky","nezmaři","houby mycí"],"Velký bariérový útes tvoří větevníci."),
+ M("Které živočichy řadíme mezi korály?",["korál červený","větevník mozkový","sasanka"],["talířovka ušatá","nezmar hnědý","houba pletená"],"Mezi korály patří korál červený, větevníci (např. větevník mozkový) a sasanky."),
+ S("Čím se sasanky liší od ostatních korálů?","netvoří vnější kostru",["žijí na souši","mají mozek","jsou to houbovci"],"Sasanky netvoří vnější kostru a často žijí v symbióze s korýši."),
+ S("S kým často žijí sasanky v symbióze?","s korýši (např. rakem poustevníkem)",["se zelenými řasami","s houbami","s rybami v řekách"],"Sasanky často žijí v symbióze s korýši, např. s rakem poustevníkem."),
+ S("Jak si pomáhají sasanka a rak poustevník?","rak sasanku nosí a sasanka ho chrání žahavými buňkami",["sasanka raka krmí rostlinami","rak staví sasance kostru","nijak si nepomáhají"],"Rak nosí sasanku na své ulitě a přenáší ji k potravě. Sasanka ho žahavými buňkami chrání před nepřáteli."),
+ // zařazení zástupců
+ ...[["houba koňská","houbovci"],["houba mycí","houbovci"],["nezmar hnědý","nezmaři"],["talířovka ušatá","medúzy"],["čtyřhranka","medúzy"],["větevník mozkový","koráli"],["sasanka","koráli"]].map(([x,g])=>
+   S(`Kam patří ${x}?`,g,["houbovci","nezmaři","medúzy","koráli"].filter(o=>o!==g),`${x.charAt(0).toUpperCase()+x.slice(1)} patří mezi ${g}.`))
+];
+
+function build(b){
+  if(b.m){const opts=shuffle([...b.right,...b.wrong]);return {q:b.q,opts,correct:b.right.map(r=>opts.indexOf(r)),multi:true,expl:b.e,svg:""};}
+  const opts=shuffle([b.c,...shuffle(b.w).slice(0,3)]);return {q:b.q,opts,correct:[opts.indexOf(b.c)],multi:false,expl:b.e,svg:b.svg};
+}
+
+/* ---------- app ---------- */
+const app=document.getElementById("app"); const TOTAL=30;
+let test,idx,score,mistakes,chosen,answered;
+function start(){
+  // max one question per picture type to avoid repetition
+  const list=shuffle(BANK).slice(0,TOTAL);
+  test=list.map(build); idx=0; score=0; mistakes=[];window.TestLog&&TestLog.start();  renderQ();
+}
+function intro(){
+  app.innerHTML=`<h1>Houbovci a žahavci</h1><p class="sub">Test z biologie: Diblastica</p>
+  <div class="card"><ul class="rules">
+   <li>${TOTAL} náhodných otázek z celého učiva, každý test je jiný.</li>
+   <li>Když je správných odpovědí víc, je to napsané u otázky. Označ všechny a potvrď.</li>
+   <li>Za správnou odpověď 1 bod.</li>
+   <li>Na konci uvidíš skóre a vysvětlení všech chyb.</li></ul></div>
+  <button class="primary" id="go">Začít test</button>`;
+  document.getElementById("go").onclick=start;
+}
+function renderQ(){
+  const t=test[idx]; answered=false; chosen=new Set();
+  const two=t.opts.length===4 && t.opts.every(o=>o.length<=14);
+  app.innerHTML=`<div class="top"><span>Otázka ${idx+1} / ${TOTAL}</span><span class="score">${score} b.</span></div>
+  <div class="bar"><span style="width:${idx/TOTAL*100}%"></span></div>
+  <div class="card"><p class="q">${t.q}</p><p class="hint">${t.multi?"Více správných odpovědí. Označ všechny správné.":"Vyber jednu odpověď."}</p>${t.svg}
+  <div class="opts ${two?"two":""}">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+  <div id="fb"></div>${t.multi?`<button class="primary" id="confirm" disabled>Potvrdit odpověď</button>`:""}</div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+  if(t.multi) document.getElementById("confirm").onclick=evaluate;
+  window.scrollTo(0,0);
+}
+function choose(i,btn){
+  if(answered) return; const t=test[idx];
+  if(t.multi){chosen.has(i)?chosen.delete(i):chosen.add(i);btn.classList.toggle("sel");document.getElementById("confirm").disabled=!chosen.size;}
+  else{chosen=new Set([i]);evaluate();}
+}
+function evaluate(){
+  answered=true; const t=test[idx]; const r=new Set(t.correct);
+  const ok=r.size===chosen.size&&[...chosen].every(i=>r.has(i));
+  if(ok) score++; else mistakes.push({t,chosen:[...chosen]});
+  app.querySelectorAll(".opt").forEach((b,i)=>{b.classList.remove("sel"); if(r.has(i))b.classList.add("ok"); else if(chosen.has(i))b.classList.add("bad"); b.disabled=true;});
+  app.querySelector(".score").textContent=`${score} b.`;
+  const fb=document.getElementById("fb");
+  fb.innerHTML=`<p class="feedback ${ok?"ok":"bad"}">${ok?pick(["Správně!","Výborně!","Super!","Přesně tak!"]):"Tohle není správně."}</p>${ok?"":`<p class="expl">${t.expl}</p>`}`;
+  const c=document.getElementById("confirm"); if(c) c.remove();
+  const n=document.createElement("button"); n.className="primary"; n.textContent=idx+1<TOTAL?"Další otázka":"Zobrazit výsledek";
+  n.onclick=()=>{idx++; idx<TOTAL?renderQ():results();}; fb.after(n); n.focus({preventScroll:true});
+}
+function results(){
+  const p=score/TOTAL;
+  window.TestLog&&TestLog.finish({score,total:TOTAL,wrong:mistakes.map(m=>({n:test.indexOf(m.t)+1,q:m.t.q}))});
+  const g=p>=0.9?"Výborně, jednička!":p>=0.75?"Chvalitebně, dvojka.":p>=0.5?"Dobře, trojka.":p>=0.3?"Dostatečně, čtyřka. Zopakuj si zápis.":"Nedostatečně. Projdi si zápis a zkus to znovu.";
+  app.innerHTML=`<h1>Výsledek</h1><span class="big">${score} / ${TOTAL}</span><p class="grade">${g}</p>
+  ${mistakes.length?`<p class="q">Chyby a vysvětlení</p>`+mistakes.map(m=>`<div class="mistake"><p class="mq">${m.t.q}</p>${m.t.svg}
+   <p class="you">Tvoje odpověď: ${m.chosen.map(i=>m.t.opts[i]).join(", ")}</p><p class="right">Správně: ${m.t.correct.map(i=>m.t.opts[i]).join(", ")}</p><p>${m.t.expl}</p></div>`).join(""):`<p class="grade" style="color:var(--green)">Bez jediné chyby!</p>`}
+  <button class="primary" id="again">Nový test</button>`;
+  document.getElementById("again").onclick=start; window.scrollTo(0,0);
+}
+intro();
+</script>
+</body>
+</html>

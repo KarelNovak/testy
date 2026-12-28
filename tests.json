@@ -1,0 +1,90 @@
+[
+  {
+    "child": "mety",
+    "subject": "Angličtina",
+    "title": "Review 6: Material world",
+    "description": "Unit 6, 8 částí, 55 bodů",
+    "file": "tests/mety/anglictina/review6.html",
+    "added": "2026-11-15"
+  },
+  {
+    "child": "mety",
+    "subject": "Biologie",
+    "title": "Houbovci a žahavci",
+    "description": "Diblastica, 30 otázek",
+    "file": "tests/mety/biologie/zahavci.html",
+    "added": "2026-11-15"
+  },
+  {
+    "child": "mety",
+    "subject": "Biologie",
+    "title": "Ploštěnci a hlísti",
+    "description": "Triblastica, 30 otázek",
+    "file": "tests/mety/biologie/plostenci-hlisti.html",
+    "added": "2026-11-19"
+  },
+  {
+    "child": "mety",
+    "subject": "Biologie",
+    "title": "Měkkýši",
+    "description": "Plži, mlži a hlavonožci, přehled učiva a 30 otázek",
+    "file": "tests/mety/biologie/mekkysi.html",
+    "added": "2026-12-15"
+  },
+  {
+    "child": "mety",
+    "subject": "Chemie",
+    "title": "Směsi a oddělování složek",
+    "description": "30 otázek",
+    "file": "tests/mety/chemie/smesi.html",
+    "added": "2026-11-15"
+  },
+  {
+    "child": "mety",
+    "subject": "Chemie",
+    "title": "Atom a chemická vazba",
+    "description": "Vazby, ionty a periodická soustava, přehled učiva a 30 otázek",
+    "file": "tests/mety/chemie/atom-vazby.html",
+    "added": "2026-12-14"
+  },
+  {
+    "child": "andy",
+    "subject": "Angličtina",
+    "title": "Unit 3: Welcome to my school",
+    "description": "Kartičky, gramatika a test na 20 otázek",
+    "file": "tests/andy/anglictina/unit3.html",
+    "added": "2026-11-19"
+  },
+  {
+    "child": "andy",
+    "subject": "Angličtina",
+    "title": "Unit 3 + 4: School and Timetable",
+    "description": "Slovíčka, gramatika, hodiny a test na 30 otázek",
+    "file": "tests/andy/anglictina/unit3-4.html",
+    "added": "2026-12-28"
+  },
+  {
+    "child": "andy",
+    "subject": "Vlastivěda",
+    "title": "Česká republika a kraje",
+    "description": "Města, sousedé, památky, řeky a symboly, 30 otázek",
+    "file": "tests/andy/vlastiveda/kraje-cr.html",
+    "added": "2026-11-15"
+  },
+  {
+    "child": "andy",
+    "subject": "Matematika",
+    "title": "Přímka, polopřímka, úsečka",
+    "description": "Měření a kolmice, 30 otázek",
+    "file": "tests/andy/matematika/primka-usecka.html",
+    "added": "2026-11-15"
+  },
+  {
+    "child": "andy",
+    "subject": "Matematika",
+    "title": "Rovnice s x",
+    "description": "30 příkladů s řešením",
+    "pdf": "tests/andy/matematika/rovnice.pdf",
+    "added": "2026-12-21"
+  }
+]

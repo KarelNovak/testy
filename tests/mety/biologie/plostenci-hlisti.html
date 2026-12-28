@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test z biologie: Ploštěnci a hlísti</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F8F6F2; --line:#E6DFD3; --ink:#6B2E3F; --text:#18282A; --muted:#5E7173; --accent:#B0413E;
+  --red:#C8202A; --green:#1F8A4C; --green-bg:#E3F5EA; --red-bg:#FDE7E8; --btn:#FFFFFF; --btn-border:#D9C8C0; --sel:#F1E2DD;
+  --card:#FFFFFF; --glass:#E6F2F7; --liquid:#9FD3E6; --flame:#F08C00;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10191A; --line:#1F2E30; --ink:#7FD9CC; --text:#E6EFEE; --muted:#97A9AA; --accent:#FF8A50;
+    --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22; --btn:#182426; --btn-border:#2C4245; --sel:#1F3A37;
+    --card:#152022; --glass:#1C2D33; --liquid:#2F6E86; --flame:#FFA94D; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10191A; --line:#1F2E30; --ink:#7FD9CC; --text:#E6EFEE; --muted:#97A9AA; --accent:#FF8A50;
+  --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22; --btn:#182426; --btn-border:#2C4245; --sel:#1F3A37;
+  --card:#152022; --glass:#1C2D33; --liquid:#2F6E86; --flame:#FFA94D; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);color:var(--text);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;color:var(--accent);font-size:44px;line-height:1;margin:8px 0 4px;transform:rotate(-1.5deg);transform-origin:left}
+.sub{color:var(--ink);margin:0 0 20px;font-weight:700}
+button{font:inherit;cursor:pointer}
+.primary{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:800;font-size:19px;margin-top:18px}
+.primary:disabled{opacity:.35;cursor:default}
+.primary:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-weight:700;font-size:15px}
+.score{font-family:"Caveat",cursive;font-size:28px;color:var(--green)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+.fig{display:block;width:100%;height:auto;margin:4px 0 12px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;padding:14px;border:2px solid var(--btn-border);border-radius:12px;background:var(--btn);color:var(--text);font-weight:700;min-height:54px}
+.opt.sel{background:var(--sel);border-color:var(--ink)}
+.opt.ok{background:var(--green-bg);border-color:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.ok::after{content:" ✓";color:var(--green)}
+.opt.bad::after{content:" ✗";color:var(--red)}
+.feedback{font-family:"Caveat",cursive;font-size:30px;margin:12px 0 0}
+.feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)}
+.expl{margin:2px 0 0}
+.big{font-family:"Caveat",cursive;font-size:84px;line-height:1;color:var(--accent);margin:10px 0 0;display:inline-block;transform:rotate(-3deg)}
+.grade{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 22px}
+.mistake{border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 14px}
+.mistake p{margin:2px 0} .mq{font-weight:800}
+.you{color:var(--red)} .right{color:var(--green);font-weight:800}
+.rules{padding-left:18px;margin:0} .rules li{margin:4px 0}
+svg .gl{fill:var(--glass);stroke:var(--text);stroke-width:2}
+svg .lq{fill:var(--liquid)}
+svg .ln{stroke:var(--text);stroke-width:2;fill:none}
+svg .fl{fill:var(--flame)}
+svg .pp{fill:var(--card);stroke:var(--text);stroke-width:1.5}
+svg .nb{fill:var(--accent)} svg .nt{fill:#fff;font:800 15px Nunito,system-ui,sans-serif}
+svg .dr{fill:var(--liquid)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav style="max-width:560px;margin:0 auto;padding:14px 16px 0"><a href="../../../mety/" style="color:var(--ink);font-weight:700;text-decoration:none">← Mety: všechny testy</a></nav>
+<main id="app"></main>
+<script src="../../../assets/config.js"></script>
+<script src="../../../assets/log.js" data-child="mety" data-subject="Biologie" data-test="Ploštěnci a hlísti"></script>
+<script>
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="12" class="nb"/><text x="${x}" y="${y+5}" text-anchor="middle" class="nt">${n}</text>`;
+
+/* ---------- question bank ---------- */
+const S=(q,c,w,e)=>({q,c,w,e,svg:""});
+const M=(q,right,wrong,e)=>({m:true,q,right,wrong,e});
+const BANK=[
+ // Triblastica
+ S("Kolika zárodečnými listy je tvořeno tělo Triblastic?","třemi",["dvěma","jedním","čtyřmi"],"Triblastica mají 3 zárodečné listy: ektoderm, mezoderm a entoderm."),
+ M("Které zárodečné listy mají Triblastica?",["ektoderm","mezoderm","entoderm"],["mezoglea","parenchym","kutikula"],"Ektoderm, mezoderm a entoderm. Mezoglea je rosolovitá hmota u žahavců."),
+ S("Který zárodečný list Triblastica mají navíc oproti Diblastica?","mezoderm",["ektoderm","entoderm","mezoglea"],"Diblastica mají jen ektoderm a entoderm, Triblastica navíc mezoderm."),
+ S("Co vytváří mezoderm?","druhotnou tělní dutinu",["láčku","žahavé buňky","jehlice"],"Mezoderm vytváří druhotnou tělní dutinu."),
+ M("Jaké typy tělní dutiny rozlišujeme podle stupně vývoje?",["schizocoel","pseudocoel","coelom"],["láčka","gemule","planula"],"Tělní dutina může být schizocoel, pseudocoel nebo coelom."),
+ // Prvoústí
+ S("Co se u prvoústých vyvinulo z prvoúst gastruly?","ústní otvor",["řitní otvor","vylučovací otvor","žádný otvor"],"U prvoústých se z prvoúst vyvinul ústní otvor."),
+ S("Kde se u prvoústých prolomil řitní otvor?","na opačné straně těla",["vedle úst","uprostřed zad","nikde"],"Řitní otvor se prolomil na opačné straně těla."),
+ // Ploštěnci obecně
+ S("Jaké tělo mají ploštěnci?","ploché",["válcovité","článkované s nohama","kulovité"],"Ploštěnci (Plathelminthes) mají ploché tělo."),
+ S("Jaký typ tělní dutiny mají ploštěnci?","schizocoel",["coelom","pseudocoel","láčku"],"Ploštěnci mají schizocoel vyplněný neuspořádanými buňkami (parenchymem)."),
+ S("Čím je vyplněna tělní dutina ploštěnců?","parenchymem (neuspořádanými buňkami)",["vzduchem","vodou","mezogleou"],"Tělní dutina ploštěnců je vyplněna neuspořádanými buňkami, parenchymem."),
+ S("Jak se ploštěnci pohybují?","pomocí podélných a okružních svalů",["pomocí nohou","pomocí bičíku","nepohybují se"],"Pohyb pomocí podélných a okružních svalů."),
+ S("Jakou trávicí soustavu mají ploštěnci?","neprůchozí (jen 1 otvor)",["průchozí (ústa a řitní otvor)","žádnou","dvě trávicí trubice"],"TS je neprůchozí: jediný otvor slouží k přijímání potravy i vyvrhování zbytků."),
+ S("Jak dýchají ploštěnci?","celým povrchem těla",["žábrami","plícemi","vzdušnicemi"],"DS: dýchají celým povrchem těla."),
+ S("Jakou vylučovací soustavu mají ploštěnci?","plaménkové buňky (protonefridie)",["ledviny","metanefridie","nemají žádnou"],"Ploštěnci mají evolučně poprvé vylučovací soustavu: plaménkové buňky (protonefridie)."),
+ S("U kterých živočichů se evolučně poprvé objevuje vylučovací soustava?","u ploštěnců",["u žahavců","u houbovců","u hlístů"],"Vylučovací soustava (protonefridie) se poprvé objevuje u ploštěnců."),
+ S("K čemu slouží plaménkové buňky (protonefridie)?","k vylučování odpadních látek a nadbytečné vody",["k dýchání","k trávení potravy","k pohybu"],"Protonefridie odvádějí z těla odpadní látky a nadbytečnou vodu."),
+ S("Jakou nervovou soustavu mají ploštěnci?","provazcovitou",["difúzní (rozptýlenou)","trubicovitou","žádnou"],"Ploštěnci mají provazcovitou nervovou soustavu."),
+ M("Co tvoří provazcovitou nervovou soustavu?",["ganglia (nervové uzliny)","podélné nervy","příčné nervy (spojky)"],["mozek a mícha","rozptýlené buňky bez center","statocysty"],"Provazcovitá NS: ganglia v přední části, podélné nervové provazce a příčné spojky."),
+ M("Které třídy patří do kmene ploštěnci?",["ploštěnky","motolice","tasemnice"],["škrkavky","nezmaři","měkkýši"],"Ploštěnci: ploštěnky, motolice a tasemnice."),
+ S("Která třída ploštěnců NEJSOU parazité?","ploštěnky",["motolice","tasemnice","všechny jsou parazité"],"Ploštěnky jsou volně žijící, motolice a tasemnice jsou parazité."),
+ // Ploštěnky
+ S("Kde žijí ploštěnky?","ve vodě nebo ve vlhké půdě",["jen v těle člověka","v poušti","ve vzduchu"],"Ploštěnky jsou volně žijící, žijí ve vodě nebo ve vlhké půdě."),
+ S("Jak velké jsou ploštěnky?","milimetry až centimetry",["metry","desítky metrů","jen mikrometry"],"Velikost ploštěnek je mm až cm."),
+ S("Co mají ploštěnky v hlavové části?","smyslové laloky a primitivní oči",["přísavky a háčky","žábry","tykadla a kusadla"],"Smyslové laloky (hmat) a primitivní oči."),
+ S("Co rozeznávají primitivní oči ploštěnek?","jen světlo a tmu",["barvy","tvary předmětů","pohyb na dálku"],"Primitivní oči rozeznávají pouze světlo a tmu."),
+ S("Jaký vývoj mají sladkovodní ploštěnky?","přímý: vajíčko → mladá ploštěnka (bez larvy)",["nepřímý přes larvu","přes boubel","přes onkosféru"],"Sladkovodní ploštěnky mají přímý vývoj bez larvy."),
+ S("Jaký vývoj mají mořské ploštěnky?","nepřímý: vajíčko → larva → dospělec",["přímý bez larvy","přes boubel v praseti","žádný"],"Mořské ploštěnky mají nepřímý vývoj přes larvu."),
+ S("Co znamená nepřímý vývoj?","jedinec se vyvíjí přes larvu",["mládě vypadá hned jako dospělec","rozmnožuje se pučením","nemá vajíčka"],"Nepřímý vývoj = nejdřív larva, pak dospělec. Přímý = bez larvy."),
+ S("Kde žije ploštěnka mléčná?","pod kameny v potocích a říčkách",["v těle ovce","v tenkém střevě člověka","v moři na útesech"],"Ploštěnka mléčná žije pod kameny v potocích a říčkách."),
+ S("Co znamená, že ploštěnky jsou hermafrodité?","jsou obojetníci",["jsou parazité","mají oddělená pohlaví","nemají pohlaví"],"Hermafrodit = obojetník, má samčí i samičí pohlavní orgány."),
+ // Motolice
+ S("Jak žijí motolice?","jako parazité, často střídají hostitele",["volně ve vodě","na souši pod kameny","jako dravci"],"Motolice jsou parazité a často střídají hostitele."),
+ S("Co je kutikula?","ochranná vrstva na pokožce",["trávicí dutina","přísavka","larva"],"Kutikula je ochranná vrstva, chrání parazita například před trávicími šťávami hostitele."),
+ S("Jaké smysly mají motolice?","jen chemoreceptory",["oči a uši","smyslové laloky a oči","statocysty"],"Motolice nemají smyslové orgány, pouze chemoreceptory."),
+ M("Jaké přísavky mají motolice?",["břišní","ústní"],["ocasní","zádovou","boční"],"Motolice mají přísavku břišní a ústní (v místě ústního otvoru)."),
+ S("Kde parazituje motolice jaterní?","ve žlučovodech obratlovců (hlavně ovcí)",["v tenkém střevě člověka","pod kůží","v mízních cévách"],"Motolice jaterní parazituje ve žlučovodech obratlovců, hlavně ovcí."),
+ S("Kdo je mezihostitelem motolice jaterní?","vodní plž bahnatka",["prase","hovězí dobytek","komár"],"Mezihostitelem motolice jaterní je vodní plž bahnatka."),
+ S("Co způsobuje krevnička močová?","těžké záněty močového měchýře",["elefantiázu","svědění konečníku","nechutenství"],"Krevnička močová způsobuje těžké záněty močového měchýře."),
+ S("Co znamená gonochorista?","živočich s odděleným pohlavím (samec a samice)",["obojetník","parazit","živočich bez pohlaví"],"Gonochorista má oddělená pohlaví. Opak je hermafrodit (obojetník)."),
+ S("Co znamená pohlavní dimorfismus?","samec a samice se od sebe vzhledem liší",["samec a samice vypadají stejně","živočich je obojetník","živočich má dvě hlavy"],"Pohlavní dimorfismus = samec a samice se liší, např. velikostí."),
+ // Tasemnice
+ S("Jak žijí tasemnice?","jako endoparazité (uvnitř hostitele)",["volně ve vodě","na kůži hostitele","jako dravci"],"Tasemnice jsou endoparazité, žijí uvnitř těla hostitele."),
+ S("Co má tasemnice na hlavičce?","přísavky a háčky",["oči a tykadla","žábry","smyslové laloky"],"Hlavička tasemnice má přísavky a háčky."),
+ S("Čím jsou vyplněny poslední články tasemnice?","vajíčky",["potravou","vzduchem","svaly"],"Tělo tvoří mnoho článků, poslední jsou vyplněny vajíčky."),
+ S("Jak tasemnice přijímají potravu?","celým povrchem těla",["ústy a střevem","přísavkami do žaludku","nepřijímají potravu"],"Tasemnice nemají trávicí soustavu, potravu přijímají celým povrchem těla."),
+ S("Jaké podmínky dokážou tasemnice přežít?","anaerobní (bez kyslíku)",["jen v čisté vodě","jen na slunci","jen ve vzduchu"],"Tasemnice přežijí i anaerobní podmínky, tedy bez kyslíku."),
+ S("Jak se rozmnožují tasemnice?","jsou hermafrodité s možným samooplozením",["jen pučením","jsou gonochoristé","dělením"],"Tasemnice jsou hermafrodité a mohou se oplodit samy."),
+ S("Jak dlouhá je tasemnice dlouhočlenná?","2 až 3 m",["až 10 m","15 cm","1 mm"],"Tasemnice dlouhočlenná měří 2 až 3 m."),
+ S("Jak dlouhá může být tasemnice bezbranná?","až 10 m",["2 až 3 m","15 cm","až 1 m"],"Tasemnice bezbranná je dlouhá až 10 m."),
+ S("Kde parazituje tasemnice dlouhočlenná?","v tenkém střevě člověka",["ve žlučovodech ovcí","pod kůží","v močovém měchýři"],"Tasemnice dlouhočlenná parazituje v tenkém střevě člověka."),
+ S("Kdo je mezihostitelem tasemnice dlouhočlenné?","prase",["hovězí dobytek","plž bahnatka","ovce"],"Vajíčko tasemnice dlouhočlenné pozře prase."),
+ S("Kdo je mezihostitelem tasemnice bezbranné?","hovězí dobytek",["prase","plž bahnatka","komár"],"Mezihostitelem tasemnice bezbranné je hovězí dobytek."),
+ S("Čím se liší hlavička tasemnice bezbranné?","nemá háčky",["nemá přísavky","má oči","má tykadla"],"Tasemnice bezbranná má hlavičku bez háčků, proto „bezbranná“."),
+ S("Jak se jmenuje larva tasemnice, která vznikne z vajíčka v mezihostiteli?","onkosféra",["boubel","planula","gemule"],"Z vajíčka se v mezihostiteli vylíhne larva onkosféra."),
+ S("Jak se jmenuje zapouzdřená larva tasemnice ve svalech?","boubel",["onkosféra","planula","kutikula"],"Onkosféra se krví dostane do svalů, kde se zapouzdří jako boubel."),
+ S("Jaké je správné pořadí životního cyklu tasemnice dlouhočlenné?","vajíčko ve výkalech → pozře prase → onkosféra → boubel ve svalech → maso → člověk",["boubel → vajíčko → prase → člověk → onkosféra","člověk → onkosféra → vajíčko → boubel → prase","prase → člověk → boubel → vajíčko → onkosféra"],"Vajíčko se výkaly dostane ven, pozře ho prase, vznikne onkosféra, ve svalech boubel, nakaženým masem se dostane do člověka."),
+ S("Jak se člověk nakazí tasemnicí?","snědením nakaženého, nedostatečně tepelně upraveného masa",["pitím čisté vody","dotykem kamene v potoce","bodnutím komára"],"Boubel ve svalech se do člověka dostane nakaženým masem."),
+ // Hlísti
+ S("Jaké tělo mají hlísti?","protáhlé, válcovité se zúženými konci",["ploché","článkované s krunýřem","kulovité"],"Hlísti mají protáhlé válcovité tělo se zúženými konci."),
+ S("Jaký typ tělní dutiny mají hlísti?","pseudocoel",["schizocoel","coelom","láčku"],"Hlísti mají pseudocoel."),
+ S("Jakou pokožku mají hlísti?","s kutikulou",["s jehlicemi","se šupinami","s peřím"],"Hlísti jsou často parazité a mají pokožku s kutikulou."),
+ S("Jakou trávicí soustavu mají hlísti?","průchozí: ústní otvor → hltan → střevo → řitní otvor",["neprůchozí s jedním otvorem","žádnou","láčku"],"Hlísti mají průchozí trávicí soustavu."),
+ S("Čím se liší trávicí soustava hlístů od ploštěnců?","hlísti mají průchozí, ploštěnci neprůchozí",["hlísti nemají žádnou","je stejná","ploštěnci mají průchozí"],"Ploštěnci mají jeden otvor (neprůchozí), hlísti ústa i řitní otvor (průchozí)."),
+ S("Které soustavy hlísti NEMAJÍ?","cévní a dýchací",["trávicí a nervovou","vylučovací a nervovou","rozmnožovací"],"Hlísti nemají cévní (CS) ani dýchací (DS) soustavu."),
+ S("Jakou vylučovací soustavu mají hlísti?","protonefridie",["ledviny","láčku","žádnou"],"VS hlístů tvoří protonefridie."),
+ S("Jak se rozmnožují hlísti?","gonochoristé s pohlavní dimorfií",["hermafrodité","jen pučením","gemulemi"],"Hlísti jsou gonochoristé s pohlavní dimorfií, samci jsou drobnější."),
+ S("Kdo je u hlístů menší?","samec",["samice","jsou stejní","mláďata jsou větší"],"U hlístů jsou samci drobnější než samice."),
+ S("Jak dlouhá je škrkavka dětská?","asi 15 cm",["2 až 3 m","až 1 m","1 mm"],"Škrkavka dětská měří asi 15 cm."),
+ S("Kde parazituje škrkavka dětská?","v tenkém střevě",["v tlustém střevě","pod kůží","v mízních cévách"],"Škrkavka dětská parazituje v tenkém střevě."),
+ S("Jak se dostanou vajíčka škrkavky do těla?","například nemytou zeleninou",["bodnutím komára","nakaženým vepřovým masem","dýcháním"],"Vajíčka škrkavky se do těla dostanou např. nemytou zeleninou."),
+ S("Jaké potíže způsobuje škrkavka dětská?","trávicí (nechutenství, zvracení)",["otoky končetin","záněty močového měchýře","svědění kůže na rukou"],"Škrkavka vyvolává trávicí problémy: nechutenství, zvracení."),
+ S("Kde žije roup dětský?","hlavně v tlustém střevě dětí",["v tenkém střevě dospělých","pod kůží","ve žlučovodech"],"Roup dětský žije hlavně v tlustém střevě dětí."),
+ S("Jaký vývoj má roup dětský?","přímý",["nepřímý přes larvu","přes boubel","přes onkosféru"],"Roup dětský má přímý vývoj, škrkavka nepřímý."),
+ S("Proč u roupů dochází k autoinfekci?","samičky v noci kladou vajíčka u konečníku, to svědí a dítě si vajíčka znovu zanese do úst",["kvůli nemytému masu","přes komáry","přes vodu z potoka"],"Samičky kladou v noci vajíčka v okolí konečníku, to svědí a vajíčka se rukama dostanou znovu do úst."),
+ S("Jakou nemoc způsobuje vlasovec mízní?","elefantiázu (otoky orgánů)",["záněty močového měchýře","nechutenství","svědění konečníku"],"Vlasovec mízní ucpává mízní cévy, vznikají otoky (elefantiáza)."),
+ S("Kde se vyskytuje hlavně vlasovec mízní?","v tropech",["v Česku v potocích","v Arktidě","na poušti"],"Vlasovec mízní se vyskytuje hlavně v tropech."),
+ S("Který hlíst žije pod kůží člověka a je ve znaku lékařů?","vlasovec medinský",["vlasovec mízní","škrkavka dětská","roup dětský"],"Samice vlasovce medinského (až 1 m) žije pod kůží člověka, je ve znaku lékařů."),
+ S("Čeho jsou parazity háďátko řepné a pšeničné?","rostlin",["člověka","ovcí","prasat"],"Háďátka parazitují na rostlinách (řepa, pšenice)."),
+ // zařazení
+ ...[["tasemnice bezbranná","ploštěnci"],["motolice jaterní","ploštěnci"],["ploštěnka mléčná","ploštěnci"],["krevnička močová","ploštěnci"],["škrkavka dětská","hlísti"],["roup dětský","hlísti"],["vlasovec mízní","hlísti"],["háďátko řepné","hlísti"]].map(([x,g])=>
+   S(`Do kterého kmene patří ${x}?`,g,["ploštěnci","hlísti","žahavci","houbovci"].filter(o=>o!==g),`${x.charAt(0).toUpperCase()+x.slice(1)} patří mezi ${g}.`)),
+ // korály (zajímavosti ze zápisu)
+ S("Se kterými organismy spolupracují koráli?","s řasami",["s tasemnicemi","s motolicemi","s prasaty"],"Koráli spolupracují (žijí v symbióze) s řasami."),
+ S("Čím se živí koráli?","loví plankton",["parazitují v člověku","jedí řepu","nepřijímají potravu"],"Koráli loví plankton."),
+ S("Jak pomáhají korálové útesy pobřeží?","chrání pláže před erozí a tlumí vlny",["vyrábějí písek do pouští","zvyšují vlny","nijak"],"Korálové útesy chrání pláže před erozí a tlumí vlny."),
+ // měkkýši
+ S("Jaký typ tělní dutiny mají měkkýši?","pravou tělní dutinu (coelom)",["pseudocoel","schizocoel","láčku"],"Měkkýši (Mollusca) mají pravou tělní dutinu, coelom."),
+ S("Jaké tělo mají měkkýši?","měkké, nečlánkované",["tvrdé, článkované","ploché s háčky","válcovité se zúženými konci"],"Měkkýši mají měkké nečlánkované tělo.")
+];
+
+function build(b){
+  if(b.m){const opts=shuffle([...b.right,...b.wrong]);return {q:b.q,opts,correct:b.right.map(r=>opts.indexOf(r)),multi:true,expl:b.e,svg:""};}
+  const opts=shuffle([b.c,...shuffle(b.w).slice(0,3)]);return {q:b.q,opts,correct:[opts.indexOf(b.c)],multi:false,expl:b.e,svg:b.svg};
+}
+
+/* ---------- app ---------- */
+const app=document.getElementById("app"); const TOTAL=30;
+let test,idx,score,mistakes,chosen,answered;
+function start(){
+  // max one question per picture type to avoid repetition
+  const list=shuffle(BANK).slice(0,TOTAL);
+  test=list.map(build); idx=0; score=0; mistakes=[];window.TestLog&&TestLog.start();  renderQ();
+}
+function intro(){
+  app.innerHTML=`<h1>Ploštěnci a hlísti</h1><p class="sub">Test z biologie: Triblastica, prvoústí</p>
+  <div class="card"><ul class="rules">
+   <li>${TOTAL} náhodných otázek z celého učiva, každý test je jiný.</li>
+   <li>Když je správných odpovědí víc, je to napsané u otázky. Označ všechny a potvrď.</li>
+   <li>Za správnou odpověď 1 bod.</li>
+   <li>Na konci uvidíš skóre a vysvětlení všech chyb.</li></ul></div>
+  <button class="primary" id="go">Začít test</button>`;
+  document.getElementById("go").onclick=start;
+}
+function renderQ(){
+  const t=test[idx]; answered=false; chosen=new Set();
+  const two=t.opts.length===4 && t.opts.every(o=>o.length<=14);
+  app.innerHTML=`<div class="top"><span>Otázka ${idx+1} / ${TOTAL}</span><span class="score">${score} b.</span></div>
+  <div class="bar"><span style="width:${idx/TOTAL*100}%"></span></div>
+  <div class="card"><p class="q">${t.q}</p><p class="hint">${t.multi?"Více správných odpovědí. Označ všechny správné.":"Vyber jednu odpověď."}</p>${t.svg}
+  <div class="opts ${two?"two":""}">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+  <div id="fb"></div>${t.multi?`<button class="primary" id="confirm" disabled>Potvrdit odpověď</button>`:""}</div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+  if(t.multi) document.getElementById("confirm").onclick=evaluate;
+  window.scrollTo(0,0);
+}
+function choose(i,btn){
+  if(answered) return; const t=test[idx];
+  if(t.multi){chosen.has(i)?chosen.delete(i):chosen.add(i);btn.classList.toggle("sel");document.getElementById("confirm").disabled=!chosen.size;}
+  else{chosen=new Set([i]);evaluate();}
+}
+function evaluate(){
+  answered=true; const t=test[idx]; const r=new Set(t.correct);
+  const ok=r.size===chosen.size&&[...chosen].every(i=>r.has(i));
+  if(ok) score++; else mistakes.push({t,chosen:[...chosen]});
+  app.querySelectorAll(".opt").forEach((b,i)=>{b.classList.remove("sel"); if(r.has(i))b.classList.add("ok"); else if(chosen.has(i))b.classList.add("bad"); b.disabled=true;});
+  app.querySelector(".score").textContent=`${score} b.`;
+  const fb=document.getElementById("fb");
+  fb.innerHTML=`<p class="feedback ${ok?"ok":"bad"}">${ok?pick(["Správně!","Výborně!","Super!","Přesně tak!"]):"Tohle není správně."}</p>${ok?"":`<p class="expl">${t.expl}</p>`}`;
+  const c=document.getElementById("confirm"); if(c) c.remove();
+  const n=document.createElement("button"); n.className="primary"; n.textContent=idx+1<TOTAL?"Další otázka":"Zobrazit výsledek";
+  n.onclick=()=>{idx++; idx<TOTAL?renderQ():results();}; fb.after(n); n.focus({preventScroll:true});
+}
+function results(){
+  const p=score/TOTAL;
+  window.TestLog&&TestLog.finish({score,total:TOTAL,wrong:mistakes.map(m=>({n:test.indexOf(m.t)+1,q:m.t.q}))});
+  const g=p>=0.9?"Výborně, jednička!":p>=0.75?"Chvalitebně, dvojka.":p>=0.5?"Dobře, trojka.":p>=0.3?"Dostatečně, čtyřka. Zopakuj si zápis.":"Nedostatečně. Projdi si zápis a zkus to znovu.";
+  app.innerHTML=`<h1>Výsledek</h1><span class="big">${score} / ${TOTAL}</span><p class="grade">${g}</p>
+  ${mistakes.length?`<p class="q">Chyby a vysvětlení</p>`+mistakes.map(m=>`<div class="mistake"><p class="mq">${m.t.q}</p>${m.t.svg}
+   <p class="you">Tvoje odpověď: ${m.chosen.map(i=>m.t.opts[i]).join(", ")}</p><p class="right">Správně: ${m.t.correct.map(i=>m.t.opts[i]).join(", ")}</p><p>${m.t.expl}</p></div>`).join(""):`<p class="grade" style="color:var(--green)">Bez jediné chyby!</p>`}
+  <button class="primary" id="again">Nový test</button>`;
+  document.getElementById("again").onclick=start; window.scrollTo(0,0);
+}
+intro();
+</script>
+</body>
+</html>

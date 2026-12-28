@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test: přímka, polopřímka, úsečka</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAFBFD; --grid:#E1E8F2; --ink:#1E3A8A; --text:#1B2333; --muted:#6A7488;
+  --fig:#B3263A; --aux:#9AA3B5; --ruler:#CFE8C9; --ruler-ink:#2F5D2A;
+  --red:#C8202A; --green:#1F8A4C; --green-bg:#E3F5EA; --red-bg:#FDE7E8;
+  --btn:#FFFFFF; --btn-border:#B9C8E2; --card:#FFFFFF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#131A2B; --grid:#1E2840; --ink:#9DB8FF; --text:#E8ECF5; --muted:#9AA4B8;
+    --fig:#FF7A8A; --aux:#6C7790; --ruler:#24402A; --ruler-ink:#A8DDA0;
+    --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22;
+    --btn:#1B2440; --btn-border:#33406A; --card:#182036; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131A2B; --grid:#1E2840; --ink:#9DB8FF; --text:#E8ECF5; --muted:#9AA4B8;
+  --fig:#FF7A8A; --aux:#6C7790; --ruler:#24402A; --ruler-ink:#A8DDA0;
+  --red:#FF7A80; --green:#5BD48E; --green-bg:#16352A; --red-bg:#3E1C22;
+  --btn:#1B2440; --btn-border:#33406A; --card:#182036; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:20px 20px;
+  color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;
+}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;color:var(--fig);font-size:42px;line-height:1;margin:8px 0 4px;transform:rotate(-1.5deg);transform-origin:left}
+.sub{color:var(--ink);margin:0 0 20px;font-weight:700}
+button{font:inherit;cursor:pointer}
+.primary{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:800;font-size:19px;margin-top:18px}
+.primary:focus-visible,.opt:focus-visible{outline:3px solid var(--fig);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-weight:700;font-size:15px}
+.score{font-family:"Caveat",cursive;font-size:28px;color:var(--green)}
+.bar{height:8px;background:var(--grid);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:16px;padding:14px}
+.q{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 10px}
+.fig{display:block;width:100%;height:auto;margin:4px 0 12px;background:var(--card);border-radius:10px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;padding:14px;border:2px solid var(--btn-border);border-radius:12px;background:var(--btn);color:var(--text);font-weight:800;min-height:54px;font-size:18px}
+.opt.ok{background:var(--green-bg);border-color:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.ok::after{content:" ✓";color:var(--green)}
+.opt.bad::after{content:" ✗";color:var(--red)}
+.feedback{font-family:"Caveat",cursive;font-size:30px;margin:12px 0 0}
+.feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)}
+.expl{margin:2px 0 0}
+.big{font-family:"Caveat",cursive;font-size:84px;line-height:1;color:var(--fig);margin:10px 0 0;display:inline-block;transform:rotate(-3deg)}
+.grade{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 22px}
+.mistake{border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 14px}
+.mistake p{margin:2px 0} .mq{font-weight:800}
+.you{color:var(--red)} .right{color:var(--green);font-weight:800}
+.rules{padding-left:18px;margin:0} .rules li{margin:4px 0}
+svg .f{stroke:var(--fig);stroke-width:3;fill:none;stroke-linecap:round}
+svg .a{stroke:var(--aux);stroke-width:2;fill:none;stroke-dasharray:4 5}
+svg .t{stroke:var(--text);stroke-width:2}
+svg .l{fill:var(--text);font:800 17px Nunito,system-ui,sans-serif}
+svg .lb{fill:var(--ink);font:800 15px Nunito,system-ui,sans-serif}
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+svg .ar{fill:var(--aux)}
+svg .ru{fill:var(--ruler);stroke:var(--ruler-ink);stroke-width:1}
+svg .rt{stroke:var(--ruler-ink);stroke-width:1}
+svg .rn{fill:var(--ruler-ink);font:700 11px Nunito,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav style="max-width:560px;margin:0 auto;padding:14px 16px 0"><a href="../../../andy/" style="color:var(--ink);font-weight:700;text-decoration:none">← Andy: všechny testy</a></nav>
+<main id="app"></main>
+<script src="../../../assets/config.js"></script>
+<script src="../../../assets/log.js" data-child="andy" data-subject="Matematika" data-test="Přímka, polopřímka, úsečka"></script>
+<script>
+/* ---------- helpers ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const LET="ABCDEFGHKLMNPRSTUVXY".split("");
+const letters=n=>shuffle(LET).slice(0,n);
+const RAY="↦", LINE="↔";
+const fmt=mm=>{const c=Math.floor(mm/10),m=mm%10;return c&&m?`${c} cm ${m} mm`:c?`${c} cm`:`${m} mm`;};
+function Q(q,opts,correct,expl,svg=""){const o=shuffle(opts);return {q,opts:o,correct:o.indexOf(correct),expl,svg};}
+function YN(q,yes,expl,svg=""){return {q,opts:["ano","ne"],correct:yes?0:1,expl,svg};}
+
+/* ---------- SVG drawing ---------- */
+let mid=0;
+function lineSvg({kind,pts,dir="r",tilt=0,boxes=null,name=null,base=false}){
+  // kind: line | ray | seg ; pts: [{x,label,off}] off = distance from line (0 = on line)
+  const W=340,H=130,cy=70,k=Math.tan(tilt);
+  const Y=x=>cy+(x-W/2)*k;
+  const id="m"+(++mid);
+  const xs=[pts[0].x,pts[1].x]; // first two points define the figure
+  let s=`<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="obrázek"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ar"/></marker></defs>`;
+  const seg=(x1,x2,c,m1,m2)=>`<line x1="${x1}" y1="${Y(x1)}" x2="${x2}" y2="${Y(x2)}" class="${c}" ${m1?`marker-start="url(#${id})"`:""} ${m2?`marker-end="url(#${id})"`:""}/>`;
+  const L=40,R=300;
+  if(base) s+=`<line x1="14" y1="${Y(14)}" x2="326" y2="${Y(326)}" stroke="var(--text)" stroke-width="1.5"/>`;
+  if(kind==="line"){ s+=seg(L,R,"f")+seg(L,12,"a",0,1)+seg(R,328,"a",0,1); }
+  if(kind==="ray"){
+    const st=dir==="r"?Math.min(...xs):Math.max(...xs);
+    if(dir==="r") s+=seg(st,R,"f")+seg(R,328,"a",0,1);
+    else s+=seg(L,st,"f")+seg(L,12,"a",0,1);
+  }
+  if(kind==="seg"){ const a=Math.min(...xs),b=Math.max(...xs); s+=seg(a,b,"f"); }
+  if(name) s+=`<text x="${R-6}" y="${Y(R)-12}" class="l" text-anchor="end">${name}</text>`;
+  for(const p of pts){
+    const y=Y(p.x)-(p.off||0);
+    if(p.off){ s+=`<path d="M${p.x-6},${y-6} L${p.x+6},${y+6} M${p.x+6},${y-6} L${p.x-6},${y+6}" class="t"/>`; s+=`<text x="${p.x+10}" y="${y-6}" class="l">${p.label}</text>`; }
+    else { s+=`<line x1="${p.x}" y1="${y-9}" x2="${p.x}" y2="${y+9}" class="t"/>`; if(p.label) s+=`<text x="${p.x}" y="${y+30}" class="l" text-anchor="middle">${p.label}</text>`; }
+  }
+  if(boxes){ boxes.forEach((b,i)=>{const y=Y(b)+18; s+=`<rect x="${b-12}" y="${y}" width="24" height="22" rx="4" class="bx"/><text x="${b}" y="${y+16}" class="lb" text-anchor="middle">${i+1}</text>`;}); }
+  return s+"</svg>";
+}
+function rulerSvg(aMm,bMm,A="A",B="B"){
+  const s0=18,k=2.6,W=350,H=118;
+  const X=mm=>s0+mm*k;
+  let s=`<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="úsečka a pravítko">`;
+  s+=`<line x1="${X(aMm)}" y1="34" x2="${X(bMm)}" y2="34" class="f"/>`;
+  for(const [m,l] of [[aMm,A],[bMm,B]]) s+=`<line x1="${X(m)}" y1="24" x2="${X(m)}" y2="44" class="t"/><text x="${X(m)}" y="18" class="l" text-anchor="middle">${l}</text>`;
+  s+=`<rect x="6" y="50" width="${W-12}" height="56" rx="4" class="ru"/>`;
+  for(let m=0;m<=124;m++){const h=m%10===0?18:m%5===0?12:7; s+=`<line x1="${X(m)}" y1="50" x2="${X(m)}" y2="${50+h}" class="rt"/>`; if(m%10===0) s+=`<text x="${X(m)}" y="86" class="rn" text-anchor="middle">${m/10}</text>`;}
+  return s+"</svg>";
+}
+function perpSvg(kase,C="C"){
+  // kase: perpOn, perpOff, slantOn, parallel
+  const W=340,H=180; let s=`<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="přímky p a r">`;
+  const ry=120; s+=`<line x1="20" y1="${ry}" x2="320" y2="${ry}" class="t"/><text x="314" y="${ry-8}" class="l" text-anchor="end">r</text>`;
+  let cx,cy;
+  if(kase==="parallel"){ s+=`<line x1="20" y1="60" x2="320" y2="60" class="f"/><text x="314" y="52" class="l" text-anchor="end">p</text>`; cx=150;cy=60; }
+  else{
+    const ang=kase==="slantOn"?pick([62,118]):90, rad=ang*Math.PI/180, ix=170;
+    const dx=Math.cos(rad), dy=Math.sin(rad);
+    const x1=ix+dx*25, y1=ry+dy*25, x2=ix-dx*115, y2=ry-dy*115;
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="f"/><text x="${x2+10}" y="${y2+8}" class="l">p</text>`;
+    cx=ix-dx*65; cy=ry-dy*65; if(kase==="perpOff"){cx+=pick([-34,34]);}
+  }
+  s+=`<path d="M${cx-6},${cy-6} L${cx+6},${cy+6} M${cx+6},${cy-6} L${cx-6},${cy+6}" class="t"/><text x="${cx+10}" y="${cy-8}" class="l">${C}</text>`;
+  return s+"</svg>";
+}
+
+/* ---------- question generators ---------- */
+const TF=[
+ ["Přímka nemá začátek ani konec.",1,"Přímka je nekonečně dlouhá, nemá začátek ani konec."],
+ ["Délku přímky lze změřit.",0,"Přímka je nekonečná, její délku změřit nelze."],
+ ["Polopřímka má počáteční bod.",1,"Polopřímka má začátek (počáteční bod), ale nemá konec."],
+ ["Délku polopřímky lze změřit.",0,"Polopřímka nemá konec, proto její délku změřit nelze."],
+ ["Úsečka má dva krajní body.",1,"Úsečka je část přímky a má vždy dva krajní body."],
+ ["Délku úsečky lze změřit.",1,"Úsečka má začátek i konec, proto její délku změřit lze."],
+ ["Počáteční bod je součástí polopřímky.",1,"Počáteční bod patří k polopřímce."],
+ ["Krajní body jsou součástí úsečky.",1,"Krajní body patří k úsečce."],
+ ["Přímka má krajní body.",0,"Přímka nemá krajní body, je nekonečná na obě strany."],
+ ["Úsečka může být delší než přímka.",0,"Přímka je nekonečně dlouhá, úsečka nikdy nemůže být delší."],
+ ["Jedna úsečka může mít více než dva krajní body.",0,"Úsečka má vždy přesně dva krajní body."],
+ ["Polopřímku můžeme popsat pomocí dvou krajních bodů.",0,"Polopřímka má jen jeden krajní (počáteční) bod. Zapisujeme ji počátečním bodem a dalším bodem, např. ↦AB."],
+ ["Úsečky mohou být různě dlouhé.",1,"Každá úsečka má svou délku, úsečky mohou být různě dlouhé."],
+ ["Přímku můžeme zapsat malým písmenem, např. p.",1,"Přímky zapisujeme malým písmenem (p), nebo pomocí dvou bodů (↔AB)."],
+ ["Body popisujeme malými písmeny.",0,"Body popisujeme VELKÝMI tiskacími písmeny (A, B, C)."],
+ ["Polopřímka je část přímky.",1,"Polopřímka je část přímky, která má počáteční bod."],
+ ["Úsečka je část přímky.",1,"Úsečka je část přímky se dvěma krajními body."],
+ ["Kolmice svírá s přímkou pravý úhel.",1,"Kolmice je přímka, která protíná jinou přímku a svírá s ní pravý úhel."],
+ ["Při měření úsečky přikládáme ke krajnímu bodu na pravítku číslo 1.",0,"Ke krajnímu bodu přikládáme přesně NULU na pravítku."],
+ ["Zápis ↦AB a ↦BA znamená stejnou polopřímku.",0,"U polopřímky záleží na pořadí. ↦AB začíná v bodě A, ↦BA začíná v bodě B."],
+ ["Zápis ↔AB a ↔BA znamená stejnou přímku.",1,"Přímka nemá začátek, ↔AB a ↔BA je stejná přímka."]
+];
+let usedTF=new Set();
+function gTF(){
+  const free=TF.map((t,i)=>i).filter(i=>!usedTF.has(i)); const i=pick(free.length?free:TF.map((t,i)=>i)); usedTF.add(i);
+  const [s,y,e]=TF[i]; return YN(`Je pravda? ${s}`,y,e);
+}
+function gFigure(){
+  const [P,R]=letters(2); const kind=pick(["line","ray","seg"]); const dir=pick(["r","l"]);
+  const x1=rnd(90,130),x2=rnd(200,240);
+  const svg=lineSvg({kind,pts:[{x:x1,label:P},{x:x2,label:R}],dir,tilt:(Math.random()-.5)*.25});
+  let corr, expl;
+  if(kind==="line"){corr=LINE+P+R; expl=`Čára pokračuje na obě strany bez konce, je to přímka ${LINE}${P}${R}.`;}
+  if(kind==="seg"){corr=P+R; expl=`Čára má dva krajní body ${P} a ${R}, je to úsečka ${P}${R}.`;}
+  if(kind==="ray"){const st=dir==="r"?P:R, ot=dir==="r"?R:P; corr=RAY+st+ot; expl=`Čára začíná v bodě ${st} a pokračuje bez konce přes bod ${ot}. Je to polopřímka ${RAY}${st}${ot} (počáteční bod píšeme první).`;}
+  if(Math.random()<.5){
+    return Q("Který zápis odpovídá barevně znázorněné čáře?",[LINE+P+R,P+R,RAY+P+R,RAY+R+P],corr,expl,svg);
+  }
+  const nm={line:"přímka",ray:"polopřímka",seg:"úsečka"}[kind];
+  const e2={line:"Čára pokračuje na obě strany bez konce, je to přímka.",ray:"Čára má počáteční bod a na druhou stranu pokračuje bez konce, je to polopřímka.",seg:"Čára má dva krajní body, je to úsečka."}[kind];
+  return Q("Co je na obrázku barevně znázorněno?",["přímka","polopřímka","úsečka"],nm,e2,svg);
+}
+function gRead(){
+  const [P,R]=letters(2); const t=pick(["line","ray","seg","small"]);
+  const z={line:[LINE+P+R,"přímka"],ray:[RAY+P+R,"polopřímka"],seg:["úsečka "+P+R,"úsečka"],small:["p","přímka"]}[t];
+  if(t==="seg") return Q(`Jak zapíšeme úsečku s krajními body ${P} a ${R}?`,[P+R,LINE+P+R,RAY+P+R,"|"+P+R+"|"],P+R,`Úsečku zapisujeme jen jejími krajními body: ${P}${R}. Zápis |${P}${R}| je délka úsečky.`);
+  if(t==="small") return Q("Co může označovat malé písmeno, např. p?",["přímku","bod","úsečku","délku úsečky"],"přímku","Přímku zapisujeme malým písmenem, např. přímka p. Body označujeme velkými písmeny.");
+  return Q(`Jak čteme zápis ${z[0]}?`,[`přímka ${P}${R}`,`polopřímka ${P}${R}`,`úsečka ${P}${R}`,`délka ${P}${R}`],`${z[1]} ${P}${R}`,`${LINE} znamená přímku, ${RAY} znamená polopřímku. ${z[0]} čteme „${z[1]} ${P}${R}“.`);
+}
+function gWrite(){
+  const [P,R]=letters(2); const t=rnd(0,5);
+  if(t===0) return Q(`Jak zapíšeme polopřímku s počátečním bodem ${P}, která prochází bodem ${R}?`,[RAY+P+R,RAY+R+P,LINE+P+R,P+R],RAY+P+R,`Polopřímku zapisujeme znakem ${RAY}, nejdřív počáteční bod, pak další bod: ${RAY}${P}${R}.`);
+  if(t===1) return Q(`Jak zapíšeme přímku, která prochází body ${P} a ${R}?`,[LINE+P+R,RAY+P+R,P+R,"|"+P+R+"|"],LINE+P+R,`Přímku zapisujeme znakem ${LINE} a dvěma body, které na ní leží: ${LINE}${P}${R}.`);
+  if(t===2) return Q(`Jak zapíšeme délku úsečky ${P}${R}?`,["|"+P+R+"|",P+R,LINE+P+R,RAY+P+R],"|"+P+R+"|",`Délku úsečky zapisujeme mezi svislé čáry: |${P}${R}|.`);
+  const p=pick(["p","k","q","m"]);
+  if(t===3) return Q(`Bod ${P} leží na přímce ${p}. Jak to zapíšeme?`,[`${P} ∈ ${p}`,`${P} ∉ ${p}`,`${p} ∈ ${P}`,`${P} ⊥ ${p}`],`${P} ∈ ${p}`,`Leží zapisujeme znakem ∈: ${P} ∈ ${p}.`);
+  if(t===4){const [G,H,T]=letters(3); return Q(`Bod ${T} neleží na úsečce ${G}${H}. Jak to zapíšeme?`,[`${T} ∉ ${G}${H}`,`${T} ∈ ${G}${H}`,`${G}${H} ∉ ${T}`,`${T} ⊥ ${G}${H}`],`${T} ∉ ${G}${H}`,`Neleží zapisujeme znakem ∉: ${T} ∉ ${G}${H}.`);}
+  const [c,d]=shuffle(["a","b","c","d","k","m","p","r"]).slice(0,2);
+  return Q(`Přímka ${c} je kolmá k přímce ${d}. Jak to zapíšeme?`,[`${c} ⊥ ${d}`,`${c} ∈ ${d}`,`${c} ∉ ${d}`,`${c} = ${d}`],`${c} ⊥ ${d}`,`Kolmost zapisujeme znakem ⊥: ${c} ⊥ ${d}.`);
+}
+function gMember(){
+  const kind=pick(["seg","ray","line"]); const tilt=(Math.random()-.5)*.2;
+  if(kind==="line"){
+    const [A,T]=letters(2); const p=pick(["p","k","q"]); const onL=Math.random()<.5;
+    const svg=lineSvg({kind:"line",pts:[{x:rnd(90,230),label:onL?T:A},{x:rnd(110,220),label:onL?A:T,off:rnd(28,40)}],tilt,name:p});
+    return YN(`Platí ${T} ∈ ${p}?`,onL,onL?`Bod ${T} je na přímce ${p}, proto ${T} ∈ ${p}.`:`Bod ${T} je mimo přímku ${p}, proto ${T} ∉ ${p}.`,svg);
+  }
+  if(kind==="seg"){
+    const [G,H,M,O,P]=letters(5); const gx=110,hx=220; const left=Math.random()<.5;
+    const ox=left?rnd(45,80):rnd(250,285);
+    const svg=lineSvg({kind:"seg",pts:[{x:gx,label:G},{x:hx,label:H},{x:rnd(140,190),label:M},{x:ox,label:O},{x:rnd(130,200),label:P,off:34}],tilt,base:true});
+    const t=pick([M,O,P,O]);
+    const yes=t===M;
+    const e=t===M?`Bod ${M} je mezi krajními body ${G} a ${H}, proto ${M} ∈ ${G}${H}.`:t===O?`Bod ${O} je sice na stejné čáře, ale mimo úsečku (za krajním bodem). Proto ${O} ∉ ${G}${H}.`:`Bod ${P} je mimo čáru, proto ${P} ∉ ${G}${H}.`;
+    if(Math.random()<.5) return Q(`Který bod leží na úsečce ${G}${H}?`,[M,O,P],M,`Na úsečce leží jen bod ${M}. Bod ${O} je za krajním bodem a bod ${P} je mimo čáru.`,svg);
+    return YN(`Platí ${t} ∈ ${G}${H}?`,yes,e,svg);
+  }
+  // ray
+  const [S,R,Z,L,Y]=letters(5); const dir=pick(["r","l"]);
+  const sx=dir==="r"?120:220, rx=dir==="r"?180:160;
+  const zx=dir==="r"?rnd(45,85):rnd(255,290), lx=dir==="r"?rnd(235,285):rnd(50,105);
+  const svg=lineSvg({kind:"ray",dir,pts:[{x:sx,label:S},{x:rx,label:R},{x:zx,label:Z},{x:lx,label:L},{x:rnd(130,200),label:Y,off:34}],tilt,base:true});
+  const t=pick([Z,L,Y,Z]);
+  const yes=t===L;
+  const e=t===L?`Polopřímka ${RAY}${S}${R} pokračuje za bod ${R} bez konce, proto ${L} ∈ ${RAY}${S}${R}.`:t===Z?`Bod ${Z} je před počátečním bodem ${S}. Polopřímka ${RAY}${S}${R} jde jen od ${S} směrem k ${R}, proto ${Z} ∉ ${RAY}${S}${R}.`:`Bod ${Y} je mimo čáru, proto ${Y} ∉ ${RAY}${S}${R}.`;
+  return YN(`Platí ${t} ∈ ${RAY}${S}${R}?`,yes,e,svg);
+}
+function gBoxes(){
+  const [M,N]=letters(2); const dir=pick(["r","l"]); const b1=rnd(100,130), b2=rnd(200,235);
+  const svg=lineSvg({kind:"ray",dir,pts:[{x:b1,label:""},{x:b2,label:""}],boxes:[b1,b2],tilt:(Math.random()-.5)*.2});
+  const startBox=dir==="r"?1:2;
+  const ask=pick([1,2]); const ans=ask===startBox?M:N;
+  return Q(`Na obrázku je polopřímka ${RAY}${M}${N}. Který bod patří do políčka ${ask}?`,[M,N],ans,`V zápisu ${RAY}${M}${N} je první počáteční bod ${M}. Polopřímka začíná u políčka ${startBox}, tam patří ${M}. Do políčka ${3-startBox} patří ${N}.`,svg);
+}
+function gRuler(){
+  const v=rnd(0,2);
+  const L=rnd(12,98); const [A,B]=letters(2);
+  if(v===0){
+    const opts=[fmt(L),fmt(L+10),fmt(Math.max(L-10,3)===L?L+20:Math.max(L-10,3)),fmt(L+1)];
+    return Q(`Jak dlouhá je úsečka ${A}${B}?`,[...new Set(opts)],fmt(L),`Bod ${A} je u nuly, bod ${B} u čísla ${fmt(L)}. Proto |${A}${B}| = ${fmt(L)} = ${L} mm.`,rulerSvg(0,L,A,B));
+  }
+  if(v===1){
+    const off=pick([10,20]); const L2=Math.min(L,95);
+    return Q(`Jak dlouhá je úsečka ${A}${B}? Pozor, kde je bod ${A}.`,[...new Set([fmt(L2),fmt(L2+off),fmt(L2-1>0?L2-1:L2+2),fmt(L2+off+1)])],fmt(L2),`Bod ${A} není u nuly, ale u čísla ${off/10}. Délka je rozdíl: ${fmt(L2+off)} − ${fmt(off)} = ${fmt(L2)}. Proto se má k bodu přikládat nula.`,rulerSvg(off,L2+off,A,B));
+  }
+  const claim=Math.random()<.5?L:pick([L+10,L+1,Math.abs(L-1)]);
+  return YN(`Platí |${A}${B}| = ${fmt(claim)}?`,claim===L,`Na pravítku je ${A} u nuly a ${B} u ${fmt(L)}. Správně |${A}${B}| = ${fmt(L)} (${L} mm).`,rulerSvg(0,L,A,B));
+}
+function gConvert(){
+  const v=rnd(0,4);
+  if(v===0){const c=rnd(2,15),m=rnd(1,9),r=c*10+m; return Q(`Kolik je ${c} cm ${m} mm v milimetrech?`,[`${r} mm`,`${c+m} mm`,`${c*100+m} mm`,`${r+10} mm`],`${r} mm`,`1 cm = 10 mm. ${c} cm = ${c*10} mm, + ${m} mm = ${r} mm.`);}
+  if(v===1){const r=rnd(21,99); const sw=r%10!==Math.floor(r/10)?`${r%10} cm ${Math.floor(r/10)} mm`:fmt(r-10); return Q(`Kolik je ${r} mm?`,[fmt(r),sw,fmt(r+10),`${r} cm`],fmt(r),`10 mm = 1 cm. ${r} mm = ${fmt(r)}.`);}
+  if(v===2){const c=rnd(0,9),m=rnd(1,9),r=100+c*10+m; return Q(`Kolik je 1 dm ${c} cm ${m} mm v milimetrech?`,[`${r} mm`,`${1+c+m} mm`,`${10+c*10+m} mm`,`${r+100} mm`],`${r} mm`,`1 dm = 100 mm, 1 cm = 10 mm. 100 + ${c*10} + ${m} = ${r} mm.`);}
+  if(v===3){const c=rnd(2,15); return Q(`Kolik milimetrů je ${c} cm?`,[`${c*10} mm`,`${c} mm`,`${c*100} mm`,`${c+10} mm`],`${c*10} mm`,`1 cm = 10 mm, proto ${c} cm = ${c*10} mm.`);}
+  const d=rnd(1,5); return Q(`Kolik centimetrů je ${d} dm?`,[`${d*10} cm`,`${d} cm`,`${d*100} cm`,`${d+10} cm`],`${d*10} cm`,`1 dm = 10 cm, proto ${d} dm = ${d*10} cm.`);
+}
+function gCompare(){
+  const ls=shuffle([...Array(60).keys()].map(i=>i+21)).slice(0,3);
+  const [a,b,c]=letters(6).reduce((r,x,i)=>{if(i%2===0)r.push(x);else r[r.length-1]+=x;return r;},[]);
+  const names=[a,b,c]; const show=ls.map(l=>Math.random()<.5?`${l} mm`:fmt(l));
+  const longest=Math.random()<.5; const target=longest?Math.max(...ls):Math.min(...ls); const idx=ls.indexOf(target);
+  const txt=names.map((n,i)=>`|${n}| = ${show[i]}`).join(", ");
+  return Q(`Která úsečka je ${longest?"nejdelší":"nejkratší"}? ${txt}`,names,names[idx],`Převedeme na mm: ${names.map((n,i)=>`${n} = ${ls[i]} mm`).join(", ")}. ${longest?"Nejdelší":"Nejkratší"} je ${names[idx]}.`);
+}
+function gPerp(){
+  const kase=pick(["perpOn","perpOff","slantOn","parallel"]); const C=pick(["C","A","S","T"]);
+  const svg=perpSvg(kase,C);
+  const e={perpOn:`Přímka p svírá s r pravý úhel a bod ${C} na ní leží. Ano.`,
+    perpOff:`Přímka p je kolmá k r, ale bod ${C} na ní neleží. Proto ne.`,
+    slantOn:`Bod ${C} na přímce p leží, ale p nesvírá s r pravý úhel, je šikmá. Proto ne.`,
+    parallel:`Přímka p přímku r vůbec neprotíná (je rovnoběžná), nemůže být kolmice. Proto ne.`}[kase];
+  if(Math.random()<.35 && kase!=="perpOff") return YN("Je přímka p kolmá k přímce r?",kase==="perpOn",kase==="perpOn"?"Přímky svírají pravý úhel, jsou kolmé.":kase==="slantOn"?"Přímky se protínají, ale ne v pravém úhlu.":"Přímky se neprotínají, jsou rovnoběžné.",svg);
+  return YN(`Je přímka p kolmá k přímce r a prochází bodem ${C}?`,kase==="perpOn",e,svg);
+}
+const FACTS=[
+ ()=>Q("Kolmice je přímka, která svírá s jinou přímkou:",["pravý úhel","ostrý úhel","tupý úhel","žádný úhel"],"pravý úhel","Kolmice protíná jinou přímku a svírá s ní pravý úhel."),
+ ()=>Q("Čím rýsujeme kolmici?",["trojúhelníkem s ryskou","kružítkem","jen od ruky","úhloměrem a kružítkem"],"trojúhelníkem s ryskou","Kolmici rýsujeme pomocí trojúhelníku s ryskou."),
+ ()=>Q("Jak označujeme body?",["křížkem nebo krátkou čárou na čáře","velkým kolečkem","šipkou","hvězdičkou"],"křížkem nebo krátkou čárou na čáře","Body vyznačujeme křížkem, na čáře krátkou čárou. Body jsou i tam, kde se čáry protínají nebo lomí."),
+ ()=>Q("Jak popisujeme body?",["velkými tiskacími písmeny","malými písmeny","číslicemi","psacím písmem"],"velkými tiskacími písmeny","Body popisujeme velkými tiskacími písmeny, např. A, B, C."),
+ ()=>Q("V jakých jednotkách nejčastěji měříme délku úsečky?",["mm, cm a dm","km a m","kg a g","l a ml"],"mm, cm a dm","Délku úsečky nejčastěji měříme v milimetrech, centimetrech a decimetrech."),
+ ()=>Q("Co je délka úsečky?",["vzdálenost mezi krajními body","počet bodů na úsečce","šířka čáry","délka celé přímky"],"vzdálenost mezi krajními body","Délka úsečky je vzdálenost mezi jejími krajními body."),
+ ()=>Q("U které z těchto čar můžeme změřit délku?",["u úsečky","u přímky","u polopřímky"],"u úsečky","Změřit lze jen úsečku, protože má začátek i konec."),
+ ()=>Q("Která čára má začátek, ale nemá konec?",["polopřímka","přímka","úsečka"],"polopřímka","Polopřímka má počáteční bod a pokračuje bez konce.")
+];
+let usedF=new Set();
+function gFact(){const free=FACTS.map((f,i)=>i).filter(i=>!usedF.has(i)); const i=pick(free.length?free:[0,1,2,3,4,5,6,7]); usedF.add(i); return FACTS[i]();}
+
+const GEN=[[gTF,6],[gFigure,4],[gRead,3],[gWrite,4],[gMember,5],[gBoxes,2],[gRuler,4],[gConvert,4],[gCompare,2],[gPerp,3],[gFact,3]];
+
+/* ---------- app ---------- */
+const app=document.getElementById("app"); const TOTAL=30;
+let test,idx,score,mistakes,answered;
+function start(){
+  usedTF=new Set(); usedF=new Set();
+  const pool=shuffle(GEN.flatMap(([g,n])=>Array(n).fill(g))).slice(0,TOTAL);
+  test=pool.map(g=>g()); idx=0; score=0; mistakes=[];window.TestLog&&TestLog.start();  renderQ();
+}
+function intro(){
+  app.innerHTML=`<h1>Přímka, polopřímka, úsečka</h1>
+  <p class="sub">Test z matematiky: body, délka úsečky, kolmice</p>
+  <div class="card"><ul class="rules">
+    <li>${TOTAL} náhodných otázek, každý test je jiný.</li>
+    <li>Pozorně si prohlédni obrázek, někdy jde o detail (kde začíná čára, kde je nula na pravítku).</li>
+    <li>Za správnou odpověď 1 bod.</li>
+    <li>Na konci uvidíš skóre a vysvětlení všech chyb.</li>
+  </ul></div>
+  <button class="primary" id="go">Začít test</button>`;
+  document.getElementById("go").onclick=start;
+}
+function renderQ(){
+  const t=test[idx]; answered=false;
+  const two=t.opts.length<=4 && t.opts.every(o=>o.length<=10);
+  app.innerHTML=`<div class="top"><span>Otázka ${idx+1} / ${TOTAL}</span><span class="score">${score} b.</span></div>
+  <div class="bar"><span style="width:${idx/TOTAL*100}%"></span></div>
+  <div class="card"><p class="q">${t.q}</p>${t.svg}
+  <div class="opts ${two?"two":""}">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  window.scrollTo(0,0);
+}
+function answer(i){
+  if(answered) return; answered=true;
+  const t=test[idx]; const ok=i===t.correct;
+  if(ok) score++; else mistakes.push({t,chosen:i});
+  app.querySelectorAll(".opt").forEach((b,k)=>{ if(k===t.correct) b.classList.add("ok"); else if(k===i) b.classList.add("bad"); b.disabled=true; });
+  app.querySelector(".score").textContent=`${score} b.`;
+  const fb=document.getElementById("fb");
+  fb.innerHTML=`<p class="feedback ${ok?"ok":"bad"}">${ok?pick(["Správně!","Výborně!","Super!","Přesně tak!"]):"Tohle není správně."}</p>${ok?"":`<p class="expl">${t.expl}</p>`}`;
+  const n=document.createElement("button"); n.className="primary"; n.textContent=idx+1<TOTAL?"Další otázka":"Zobrazit výsledek";
+  n.onclick=()=>{idx++; idx<TOTAL?renderQ():results();}; fb.after(n); n.focus({preventScroll:true});
+}
+function results(){
+  const p=score/TOTAL;
+  window.TestLog&&TestLog.finish({score,total:TOTAL,wrong:mistakes.map(m=>({n:test.indexOf(m.t)+1,q:m.t.q}))});
+  const g=p>=0.9?"Výborně, jednička!":p>=0.75?"Chvalitebně, dvojka.":p>=0.5?"Dobře, trojka.":p>=0.3?"Dostatečně, čtyřka. Zopakuj si učivo.":"Nedostatečně. Projdi si učebnici a zkus to znovu.";
+  app.innerHTML=`<h1>Výsledek</h1><span class="big">${score} / ${TOTAL}</span><p class="grade">${g}</p>
+  ${mistakes.length?`<p class="q">Chyby a vysvětlení</p>`+mistakes.map(m=>`<div class="mistake"><p class="mq">${m.t.q}</p>${m.t.svg}
+    <p class="you">Tvoje odpověď: ${m.t.opts[m.chosen]}</p><p class="right">Správně: ${m.t.opts[m.t.correct]}</p><p>${m.t.expl}</p></div>`).join(""):`<p class="grade" style="color:var(--green)">Bez jediné chyby!</p>`}
+  <button class="primary" id="again">Nový test</button>`;
+  document.getElementById("again").onclick=start; window.scrollTo(0,0);
+}
+intro();
+</script>
+</body>
+</html>
